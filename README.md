@@ -1,27 +1,40 @@
 # Ludver Packaging
 
-The global company website at [ludver.com](https://ludver.com/). One site serves all markets, with offices in San Francisco, Vancouver, and Linyi, Shandong. It covers containers, closures, pouches, cartons, labels, protective packaging and warehouse supplies. Equipment projects have a secondary enquiry path.
+The global company website at [ludver.com](https://ludver.com/), hosted on GitHub Pages as requested. One site serves all markets, with offices in San Francisco, Vancouver and Linyi, Shandong.
 
-## Hosting and development
+## Structure and publishing
 
-GitHub Pages publishes the `main` branch from the repository root. Preserve `CNAME` (`ludver.com`) and `.nojekyll`. No build step or external frontend dependencies are required.
+The repository contains49 indexable static pages plus a custom404: homepage, packaging directory,8 families,32 example formats, industry overview/3 applications, process, about and quote pages. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
+
+GitHub Pages publishes `main` from the repository root. Preserve `CNAME` and `.nojekyll`. The user explicitly requested continuing with GitHub hosting after being informed of its commercial-use restrictions. Do not migrate hosting or change DNS without a new instruction.
+
+Edit `catalogue-data.json` for product-family/format content, `site-source/home-hero.html` for the approved homepage hero, and `tools/build_site.py` for shared layouts and other page content. Regenerate the committed HTML and browser data after source changes:
 
 ```sh
-python3 -m http.server 8765 --bind 127.0.0.1
+python3 tools/build_site.py
+python3 tools/check_site.py
+node tests/request-core.cjs
+python3 -m http.server 8775 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8765/`. Page content is in `index.html`, styles in `assets/styles.css`, and interactions in `assets/site.js`. Bump the asset query versions in `index.html` when updating CSS or JavaScript.
+Open `http://127.0.0.1:8775/`. Generated HTML, `assets/catalogue-data.js` and `sitemap.xml` are committed so Pages needs no build step. Python's standard library is sufficient. Core brand styles are in `assets/styles.css`; multi-page/catalogue styles are in `assets/catalogue.css`. Bump `VERSION` in the generator when changing served CSS/JS/data.
 
-## Enquiries
+## Catalogue and enquiries
 
-The guided project brief opens a Gmail draft or the visitor's email app. It **does not send a message**, upload attachments, or submit/store form content on a server. Visitors review, attach references, and send the email themselves. No browser storage or analytics are used by this site.
+The catalogue is an illustrative format library, not an inventory feed or a list of qualified stock SKUs. LD references identify example formats for enquiries. Exact materials, dimensions, compatibility, documentation, samples, quantities and terms must be confirmed for the specific application. New products need an appropriate concept or permitted supplier image at `assets/catalogue/{slug}.webp`, plus the relevant category image.
 
-The recipient and subject are configured in `site-config.js`; the blank Gmail link in `index.html` provides a matching fallback when JavaScript is unavailable. Keep that fallback current if the configuration changes. No phone number or email address is displayed in the page copy.
+Search and family filters work in the browser. Selected format references, quantities and draft form fields persist across pages in this browser tab using `sessionStorage`. The quote page explains this and provides a control to clear saved form fields. Nothing is saved on a website server. The quote page allows reviewing/removing selections, entering quantities and preparing one email brief.
 
-## Brand and content
+Enquiries open a Gmail draft or the visitor's email app. They **do not send a message**, upload attachments or submit/store form content on a website backend. Visitors review, attach references and send their email themselves. Long briefs can be copied in full rather than truncated to fit an email-handler URL. A blank Gmail link remains available without JavaScript. No site analytics or cookies are installed by the site.
 
-The logo is the existing Ludver Packaging logo. The hero and social-preview image are an AI-generated photorealistic packaging concept, with the heading and product callouts embedded directly in the image. The small industry illustrations also show example formats, not customer work. Neither represents a photograph of a customer order. No competitor assets are used.
+The recipient and subject are configured in `site-config.js`. The static fallback Gmail URL is in `tools/build_site.py`; keep it in sync if the address changes. Keep the existing Northam recipient until the Ludver alias is verified and tested. No phone or email address is displayed in page copy.
 
-Do not imply owned factories, local inventory, warehousing services, certifications, or customer endorsements without verification. Office locations do not imply a warehouse or manufacturing site. Quotation, material qualification, order quantities and delivery terms are project-specific.
+`assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover32 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
 
-The client machinery proposal is maintained separately in `Prabhnoor/ludver-machinery` at `machinery.ludver.com`. Never copy private proposal source, internal strategy, customer details or prospect lists into this public repository.
+## Imagery and claims
+
+The existing logo is retained. The approved hero and the8 category/32 format images are AI-generated illustrative packaging concepts, not photographs of customer orders or evidence of technical specifications. Category sheets and their four crops use the same product order as `catalogue-data.json`. Full-resolution originals, prompts and image provenance are preserved outside this public repository in the dated Ludver website work folder. Local-model experiments remain outside the website and require user quality approval.
+
+Do not imply owned factories, local inventory, warehousing services, certifications, performance, MOQ/lead-time guarantees or customer endorsements without verification. Office locations do not imply a warehouse or manufacturing site.
+
+The private client machinery proposal remains separate in `Prabhnoor/ludver-machinery` at `machinery.ludver.com`. Never copy its source, internal strategy, client information, supplier identities or prospect lists into this public repository. No competitor assets are used.
