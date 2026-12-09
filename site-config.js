@@ -1,4 +1,4 @@
 window.LUDVER_SITE = Object.freeze({
   enquiryAddress: "prabhnoor@northamltd.com",
-  enquirySubject: "[LUDVER] Custom Packaging Inquiry"
+  enquirySubject: "[LUDVER] Packaging Project",
 });
