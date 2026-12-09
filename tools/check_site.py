@@ -6,9 +6,10 @@ from collections import Counter
 import json,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
- def __init__(self):super().__init__();self.ids=[];self.links=[];self.assets=[];self.h1=0;self.canonical=[]
+ def __init__(self):super().__init__();self.ids=[];self.links=[];self.assets=[];self.h1=0;self.canonical=[];self.meta={}
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
+  if tag=='meta':self.meta.setdefault(a.get('property') or a.get('name'),[]).append(a.get('content'))
   if 'id' in a:self.ids.append(a['id'])
   if tag=='h1':self.h1+=1
   if tag=='a' and 'href' in a:self.links.append(a['href'])
@@ -26,6 +27,10 @@ for file in ROOT.rglob('*.html'):
  assert p.h1==1,(str(file),'H1 count',p.h1)
  assert all(n==1 for n in Counter(p.ids).values()),('Duplicate IDs',str(file))
  assert len(p.canonical)==1,('Canonical missing',str(file))
+ assert p.meta.get('og:image')==['https://ludver.com/assets/ludver-share-logo-v1.png'],('Share logo missing or duplicated',str(file))
+ assert p.meta.get('twitter:image')==p.meta['og:image'],('Share images disagree',str(file))
+ assert p.meta.get('og:image:type')==['image/png'] and p.meta.get('og:image:width')==['1200'] and p.meta.get('og:image:height')==['630'],('Share image metadata',str(file))
+ assert p.meta.get('og:image:alt') and 'logo' in p.meta['og:image:alt'][0].lower(),('Share image alt',str(file))
 config=(ROOT/'site-config.js').read_text()
 email=re.search(r'enquiryAddress:\s*"([^"]+)"',config).group(1)
 for file,p in pages.items():
@@ -48,5 +53,7 @@ data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in d
 assert len(data['categories'])==8 and len(products)==32
 assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==40
 assert (ROOT/'CNAME').read_text().strip()=='ludver.com' and (ROOT/'.nojekyll').is_file()
+share_image=(ROOT/'assets/ludver-share-logo-v1.png').read_bytes()
+assert share_image[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(share_image[16:20],'big')==1200 and int.from_bytes(share_image[20:24],'big')==630,'Share logo dimensions'
 assert not any('Triumph' in f.read_text() or '$500k' in f.read_text() for f in pages)
-print('PASS: all50 HTML pages, one H1 and unique IDs per page, local links/anchors/assets,49 unique canonical sitemap URLs,32 formats/40 images, Pages files and public-copy screen.')
+print('PASS: all50 HTML pages, unique headings/IDs, local links/assets,49 sitemap URLs,32 formats/40 catalogue images, consistent1200x630 share logo, Pages files and public-copy screen.')
