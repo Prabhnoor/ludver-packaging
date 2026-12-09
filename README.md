@@ -20,7 +20,7 @@ The recipient and subject are configured in `site-config.js`; the blank Gmail li
 
 ## Brand and content
 
-The logo is the existing Ludver Packaging logo. The inline packaging illustrations show example formats, not customer work. The social-preview asset is the existing original AI-generated generic packaging concept, not a photograph of an order. No competitor assets are used.
+The logo is the existing Ludver Packaging logo. The hero and social-preview image are an AI-generated photorealistic packaging concept, with the heading and product callouts embedded directly in the image. The small industry illustrations also show example formats, not customer work. Neither represents a photograph of a customer order. No competitor assets are used.
 
 Do not imply owned factories, local inventory, warehousing services, certifications, or customer endorsements without verification. Office locations do not imply a warehouse or manufacturing site. Quotation, material qualification, order quantities and delivery terms are project-specific.
 

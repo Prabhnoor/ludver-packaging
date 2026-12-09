@@ -26,14 +26,14 @@
     <meta property="og:url" content="https://ludver.com/" />
     <meta
       property="og:image"
-      content="https://ludver.com/assets/packaging-hero.webp"
+      content="https://ludver.com/assets/packaging-photo-captioned-1400.webp"
     />
     <meta
       property="og:image:alt"
-      content="Illustrative green, kraft and ivory packaging formats"
+      content="Photorealistic packaging concept with captions for flexible packaging, containers, labels and cartons"
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="assets/styles.css?v=global-20261208" />
+    <link rel="stylesheet" href="assets/styles.css?v=photo-20261208" />
     <script src="site-config.js?v=global-20261208" defer></script>
     <script src="assets/site.js?v=global-20261208" defer></script>
   </head>
@@ -85,151 +85,21 @@
               run.
             </p>
           </div>
-          <div
-            class="hero-art"
-            role="img"
-            aria-label="Illustrative packaging family with a food pouch, jar, labels and carton"
-          >
-            <div class="art-label">Formats that work together.</div>
-            <svg
-              viewBox="0 0 500 450"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <defs>
-                <pattern
-                  id="grid"
-                  width="30"
-                  height="30"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path
-                    d="M30 0H0V30"
-                    fill="none"
-                    stroke="#cbd1bd"
-                    stroke-width=".5"
-                  />
-                </pattern>
-              </defs>
-              <rect width="500" height="450" fill="url(#grid)" />
-              <ellipse cx="248" cy="367" rx="183" ry="23" fill="#d0d4c1" />
-              <path
-                d="m65 279 132-45 113 57-133 48Z"
-                fill="#c89b61"
-                stroke="#375b3b"
-              />
-              <path
-                d="M65 279v54l112 57v-51Zm112 60v51l133-49v-50Z"
-                fill="#b78a53"
-                stroke="#375b3b"
-              />
-              <text
-                x="92"
-                y="329"
-                font-family="sans-serif"
-                font-size="16"
-                font-weight="700"
-                fill="#073b2a"
-                transform="rotate(27 92 329)"
-              >
-                LUDVER
-              </text>
-              <path
-                d="M150 118h112l-7 55 14 128q-56 26-124 0l12-128Z"
-                fill="#184d35"
-                stroke="#315b3a"
-                stroke-width="2"
-              />
-              <path d="M153 130h106m-105 9h105" stroke="#d8dfc8" />
-              <rect x="168" y="182" width="76" height="79" fill="#f5f1e8" />
-              <text
-                x="178"
-                y="214"
-                font-size="12"
-                font-family="serif"
-                fill="#073b2a"
-              >
-                CONSIDERED
-              </text>
-              <path d="M179 230h53m-53 8h37" stroke="#8c9b83" />
-              <rect
-                x="309"
-                y="186"
-                width="91"
-                height="135"
-                rx="17"
-                fill="#cebb88"
-                fill-opacity=".8"
-                stroke="#375b3b"
-              />
-              <path d="M322 184v-16h65v16" fill="#d9d1b4" stroke="#375b3b" />
-              <rect
-                x="306"
-                y="154"
-                width="98"
-                height="23"
-                rx="4"
-                fill="#325a3d"
-                stroke="#375b3b"
-              />
-              <path
-                d="M315 159v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13m8-13v13"
-                stroke="#819274"
-              />
-              <rect x="321" y="225" width="67" height="58" fill="#f5f1e8" />
-              <path d="M333 240h42m-42 10h42m-42 10h27" stroke="#48694b" />
-              <ellipse
-                cx="88"
-                cy="199"
-                rx="35"
-                ry="14"
-                fill="#f5f1e8"
-                stroke="#48694b"
-              />
-              <path
-                d="M53 199v43c0 18 70 18 70 0v-43c0 18-70 18-70 0Z"
-                fill="#d8dccc"
-                stroke="#48694b"
-              />
-              <ellipse cx="88" cy="198" rx="13" ry="5" fill="#9dac8f" />
-              <path d="M124 225h33v22h-33" fill="#f5f1e8" stroke="#48694b" />
-              <path
-                d="m272 115 77-30m56 154 51-18M101 271l-50-16"
-                stroke="#6a805d"
-              />
-              <text
-                x="345"
-                y="72"
-                font-size="10"
-                font-family="sans-serif"
-                fill="#375b3b"
-              >
-                FLEXIBLE
-              </text>
-              <text
-                x="414"
-                y="212"
-                font-size="10"
-                font-family="sans-serif"
-                fill="#375b3b"
-              >
-                RIGID
-              </text>
-              <text
-                x="22"
-                y="248"
-                font-size="10"
-                font-family="sans-serif"
-                fill="#375b3b"
-              >
-                LABELS
-              </text>
-            </svg>
-            <div class="art-foot">
-              <span>Illustrative packaging formats</span
-              ><span>01 / PACKAGING SYSTEM</span>
-            </div>
-          </div>
+          <figure class="hero-photo">
+            <img
+              src="assets/packaging-photo-captioned-1400.webp"
+              srcset="
+                assets/packaging-photo-captioned-800.webp   800w,
+                assets/packaging-photo-captioned-1400.webp 1400w
+              "
+              sizes="(max-width: 680px) calc(100vw - 44px), (max-width: 850px) calc(100vw - 56px), 50vw"
+              width="1400"
+              height="1120"
+              alt="Packaging concept — formats that work together: a flexible pouch, glass container, label roll and Ludver kraft carton, with captions on the photo."
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
         </div>
         <div class="rule principles">
           <p>
@@ -298,10 +168,7 @@
               <p class="tags">
                 Food manufacturers · Co-packers · Growing brands
               </p>
-              <a
-                class="project-link"
-                href="#quote"
-                data-family=""
+              <a class="project-link" href="#quote" data-family=""
                 >Discuss food packaging <span aria-hidden="true">↗</span></a
               >
             </article>
@@ -348,10 +215,7 @@
                 view.
               </p>
               <p class="tags">Personal care · Home fragrance · Gift programs</p>
-              <a
-                class="project-link"
-                href="#quote"
-                data-family=""
+              <a class="project-link" href="#quote" data-family=""
                 >Discuss beauty &amp; home <span aria-hidden="true">↗</span></a
               >
             </article>
@@ -381,10 +245,7 @@
               <p class="tags">
                 Consumer goods · Industrial parts · Collectibles
               </p>
-              <a
-                class="project-link"
-                href="#quote"
-                data-family=""
+              <a class="project-link" href="#quote" data-family=""
                 >Discuss product protection <span aria-hidden="true">↗</span></a
               >
             </article>
@@ -749,7 +610,7 @@
           Custom packaging · Containers · Flexible packaging · Labels ·
           Protective supplies<br />San Francisco, USA · Vancouver, Canada ·
           Linyi, Shandong, China<br /><span class="illustration-note"
-            >Packaging illustrations show example formats, not customer
+            >Packaging imagery shows illustrative concepts, not customer
             work.</span
           >
         </p>

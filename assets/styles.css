@@ -162,37 +162,16 @@ h1 em {
   font-size: 12px;
   color: #65715e;
 }
-.hero-art {
-  background: #e7e6d9;
-  min-height: 464px;
-  position: relative;
-  border: 1px solid #d5d7c6;
-  overflow: hidden;
+.hero-photo {
+  margin: 0;
+  min-width: 0;
 }
-.art-label {
-  position: absolute;
-  left: 24px;
-  top: 20px;
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-.hero-art svg {
-  width: 100%;
-  height: 440px;
+.hero-photo img {
   display: block;
-}
-.art-foot {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 18px;
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #bdc7b5;
-  padding-top: 10px;
-  font-size: 10px;
-  color: #4e6148;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d8d9cc;
+  background: #efe4d3;
 }
 .rule {
   border-top: 1px solid var(--line);
@@ -492,12 +471,6 @@ footer {
   .hero {
     gap: 28px;
   }
-  .hero-art {
-    min-height: 420px;
-  }
-  .hero-art svg {
-    height: 400px;
-  }
   .section-head {
     gap: 30px;
   }
@@ -557,12 +530,6 @@ footer {
   }
   h1 {
     font-size: 47px;
-  }
-  .hero-art {
-    min-height: 350px;
-  }
-  .hero-art svg {
-    height: 340px;
   }
   .eyebrow {
     font-size: 10px;
@@ -629,9 +596,6 @@ footer {
   }
   .actions .btn {
     width: 100%;
-  }
-  .art-foot {
-    font-size: 9px;
   }
   .quote {
     gap: 30px;
@@ -713,12 +677,6 @@ h1 em {
   padding-top: 66px;
   padding-bottom: 56px;
   gap: 52px;
-}
-.hero-art {
-  min-height: 470px;
-}
-.hero-art svg {
-  height: 454px;
 }
 .hero .lede {
   max-width: 48ch;
@@ -893,12 +851,6 @@ summary {
   .hero {
     gap: 30px;
   }
-  .hero-art {
-    min-height: 430px;
-  }
-  .hero-art svg {
-    height: 410px;
-  }
   .quote {
     gap: 44px;
   }
@@ -918,12 +870,6 @@ summary {
   h1 {
     max-width: 680px;
     font-size: 60px;
-  }
-  .hero-art {
-    min-height: 430px;
-  }
-  .hero-art svg {
-    height: 410px;
   }
   .navlinks {
     gap: 18px;
@@ -978,22 +924,6 @@ summary {
     font-size: 9px;
     letter-spacing: 0.1em;
   }
-  .hero-art {
-    min-height: 344px;
-  }
-  .hero-art svg {
-    height: 330px;
-  }
-  .hero-art .art-label {
-    left: 18px;
-    top: 16px;
-    font-size: 9px;
-  }
-  .art-foot {
-    left: 18px;
-    right: 18px;
-    font-size: 8px;
-  }
   .hero .actions {
     margin-bottom: 14px;
   }
@@ -1042,15 +972,6 @@ summary {
   .navlinks a.nav-cta {
     gap: 8px;
     padding-inline: 10px;
-  }
-  .hero-art {
-    min-height: 310px;
-  }
-  .hero-art svg {
-    height: 300px;
-  }
-  .art-foot span:last-child {
-    display: none;
   }
   .process {
     grid-template-columns: 1fr;
