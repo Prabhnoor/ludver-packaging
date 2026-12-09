@@ -11,6 +11,11 @@ const products = new Map(
   data.categories.flatMap((c) => c.products).map((p) => [p.id, p]),
 );
 const ids = new Set(products.keys());
+const config = fs.readFileSync(
+  require("node:path").join(__dirname, "../site-config.js"),
+  "utf8",
+);
+const email = /enquiryAddress:\s*"([^"]+)"/.exec(config)[1];
 const [first, second] = [...ids];
 assert.deepEqual(core.normalise(null, ids), []);
 assert.deepEqual(
@@ -48,11 +53,7 @@ assert.ok(body.includes("Quantity per order: 50,000"));
 assert.ok(body.includes("Company: " + values.company));
 assert.ok(body.includes(values.details));
 assert.ok(body.includes("Estimated annual usage: To be discussed"));
-const urls = core.draftURLs(
-  "prabhnoor@northamltd.com",
-  "[LUDVER] Packaging Project",
-  body,
-);
+const urls = core.draftURLs(email, "[LUDVER] Packaging Project", body);
 for (const url of Object.values(urls)) {
   const parsed = new URL(url);
   assert.equal(parsed.searchParams.get("body"), body);
@@ -61,10 +62,7 @@ for (const url of Object.values(urls)) {
     "[LUDVER] Packaging Project",
   );
 }
-assert.equal(
-  new URL(urls.gmail).searchParams.get("to"),
-  "prabhnoor@northamltd.com",
-);
+assert.equal(new URL(urls.gmail).searchParams.get("to"), email);
 assert.throws(() => core.draftURLs("wrong\naddress", "subject", "body"));
 const all = core.normalise(
   [...ids].map((id) => ({ id, quantity: "1,000" })),

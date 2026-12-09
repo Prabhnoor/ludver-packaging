@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urljoin,urlsplit,unquote
+from urllib.parse import urljoin,urlsplit,unquote,parse_qs
 from collections import Counter
-import json,xml.etree.ElementTree as ET
+import json,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.ids=[];self.links=[];self.assets=[];self.h1=0;self.canonical=[]
@@ -26,7 +26,12 @@ for file in ROOT.rglob('*.html'):
  assert p.h1==1,(str(file),'H1 count',p.h1)
  assert all(n==1 for n in Counter(p.ids).values()),('Duplicate IDs',str(file))
  assert len(p.canonical)==1,('Canonical missing',str(file))
+config=(ROOT/'site-config.js').read_text()
+email=re.search(r'enquiryAddress:\s*"([^"]+)"',config).group(1)
 for file,p in pages.items():
+ for href in p.links:
+  if href.startswith('https://mail.google.com/mail/'):
+   assert parse_qs(urlsplit(href).query).get('to')==[email],('Enquiry fallback mismatch',str(file))
  route='/'+file.relative_to(ROOT).as_posix()
  for value in p.links+p.assets:
   url=urlsplit(urljoin('https://ludver.com'+route,value))

@@ -27,7 +27,7 @@ Search and family filters work in the browser. Selected format references, quant
 
 Enquiries open a Gmail draft or the visitor's email app. They **do not send a message**, upload attachments or submit/store form content on a website backend. Visitors review, attach references and send their email themselves. Long briefs can be copied in full rather than truncated to fit an email-handler URL. A blank Gmail link remains available without JavaScript. No site analytics or cookies are installed by the site.
 
-The recipient and subject are configured in `site-config.js`. The static fallback Gmail URL is in `tools/build_site.py`; keep it in sync if the address changes. Keep the existing Northam recipient until the Ludver alias is verified and tested. No phone or email address is displayed in page copy.
+The recipient and subject are configured in `site-config.js`. The generator derives the static fallback Gmail URL from that same configuration; regenerate pages after changing the address. The configured Ludver alias shares the existing Northam mailbox; domain verification, Gmail activation and alias setup are managed separately from the website. No phone or email address is displayed in page copy.
 
 `assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover32 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
 
