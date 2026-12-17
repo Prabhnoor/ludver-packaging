@@ -115,7 +115,7 @@ portfolio=(ROOT/'portfolio/index.html').read_text().split('<main',1)[1].split('<
 assert 'id="projects"' in portfolio and '>Ludver Projects</h1>' in portfolio
 assert 'id="partners"' not in portfolio and 'partner showcase' not in portfolio.lower()
 assert 'href="/quote/?mode=match"' in portfolio
-images=re.findall(r'src="/assets/portfolio/([^"]+\.webp)"',portfolio)
+images=re.findall(r'src="/assets/portfolio/([^"?]+\.webp)(?:\?[^"]+)?"',portfolio)
 captions=re.findall(r'<figcaption><strong>[^<]+</strong><span>[^<]+</span></figcaption>',portfolio)
 assert len(captions)==len(images)==len(set(images))==portfolio.count('<figure>')>0
 assert set(images)=={f.name for f in (ROOT/'assets/portfolio').glob('*.webp')}

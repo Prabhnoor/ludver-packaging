@@ -9,13 +9,13 @@ LUDVER_PROJECTS = [
      'A curved wine label with a black upper panel and a bright vermilion band.'),
     ('royal', 'Royal', 'Presentation Box', (1440, 1080),
      'A cosmetics box with a faceted peach pattern and a crowned monogram on the lid.'),
-    ('artika', 'Artika', 'Printed Retail Box', (1200, 1200),
+    ('artika', 'Artika', 'Printed Retail Box', (1200, 900),
      'Black retail box for an Artika Sonolok four-pack of acoustic wall panels.'),
-    ('fedon', 'Fedon', 'Pancake Flow Wrap', (554, 554),
+    ('fedon', 'Fedon', 'Pancake Flow Wrap', (560, 420),
      'Green wrapper with crimped ends around a hazelnut cream pancake.'),
-    ('orika-pouch', 'Orika', 'Resealable Stand-Up Pouch', (1000, 1000),
+    ('orika-pouch', 'Orika', 'Resealable Stand-Up Pouch', (1440, 1080),
      'Red Orika Meat Masala pouch with a white slider closure across the top.'),
-    ('orika-jars', 'Orika', 'Seasoning Jars', (2000, 2000),
+    ('orika-jars', 'Orika', 'Seasoning Jars', (1600, 1200),
      'Three Mexican seasoning jars with lime-green caps and illustrated labels.'),
     ('dd', 'DD Juice', 'Juice Labels', (1380, 1035),
      'Two juice label designs shown side by side with illustrations of hibiscus and ginger.'),
@@ -90,7 +90,7 @@ def render_portfolio():
     for key, brand, product, (width, height), description in LUDVER_PROJECTS:
         loading = 'eager' if len(cards) < 3 else 'lazy'
         cards.append(f"""<figure>
-          <img class="work-photo" src="/assets/portfolio/{e(key)}.webp" width="{width}" height="{height}"
+          <img class="work-photo" src="/assets/portfolio/{e(key)}.webp?v=studio1" width="{width}" height="{height}"
                loading="{loading}" alt="{e(description)}">
           <figcaption><strong>{e(brand)}</strong><span>{e(product)}</span></figcaption>
         </figure>""")
