@@ -5,26 +5,47 @@
 
   const menu = document.querySelector(".page-nav");
   const menuToggle = document.querySelector(".menu-toggle");
-  if (menu && menuToggle) {
+  const packaging = menu?.querySelector(".packaging-menu");
+  const trigger = packaging?.querySelector("summary");
+  if (menu && menuToggle && packaging && trigger) {
     menu.dataset.enhanced = "true";
     menuToggle.hidden = false;
     const closeMenu = () => {
+      packaging.open = false;
       menu.classList.remove("is-open");
       menuToggle.setAttribute("aria-expanded", "false");
     };
     menuToggle.addEventListener("click", () => {
-      const open = menu.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(open));
+      if (menu.classList.contains("is-open")) return closeMenu();
+      menu.classList.add("is-open");
+      menuToggle.setAttribute("aria-expanded", "true");
+    });
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      packaging.open = true;
+      packaging.querySelector("a").focus();
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+      if (event.key !== "Escape") return;
+      if (packaging.open) {
+        packaging.open = false;
+        trigger.focus();
+      } else if (menu.classList.contains("is-open")) {
         closeMenu();
         menuToggle.focus();
       }
     });
-    document.addEventListener("click", (event) => {
+    const dismissOutside = (event) => {
+      if (!packaging.contains(event.target)) packaging.open = false;
       if (!menu.contains(event.target) && !menuToggle.contains(event.target))
         closeMenu();
+    };
+    document.addEventListener("click", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    matchMedia("(max-width: 900px)").addEventListener("change", closeMenu);
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) closeMenu();
     });
   }
 
@@ -161,12 +182,20 @@
       filters.elements.category.value = category;
     const apply = () => {
       const search = filters.elements.search.value.trim().toLowerCase();
+      // Match short terms at word starts so “tin” skips “coating” and “printing”.
+      const tokens = (value) => value.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      const terms = tokens(search);
       const family = filters.elements.category.value;
       let visible = 0;
       cards.forEach((card) => {
+        const words = tokens(card.dataset.search);
         const show =
           (!family || card.dataset.category === family) &&
-          (!search || card.dataset.search.includes(search));
+          terms.every((term) =>
+            term.length <= 3
+              ? words.some((word) => word.startsWith(term))
+              : card.dataset.search.includes(term),
+          );
         card.hidden = !show;
         if (show) visible++;
       });

@@ -4,7 +4,7 @@ The global company website at [ludver.com](https://ludver.com/), hosted on GitHu
 
 ## Structure and publishing
 
-The repository contains49 indexable static pages plus a custom404: homepage, packaging directory,8 families,32 example formats, industry overview/3 applications, process, about and quote pages. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
+The repository contains 54 indexable static pages plus a custom 404: homepage, packaging directory, 9 families, 36 example formats, industry overview/3 applications, process, about and quote pages. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
 
 GitHub Pages publishes `main` from the repository root. Preserve `CNAME` and `.nojekyll`. The user explicitly requested continuing with GitHub hosting after being informed of its commercial-use restrictions. Do not migrate hosting or change DNS without a new instruction.
 
@@ -23,17 +23,17 @@ Open `http://127.0.0.1:8775/`. Generated HTML, `assets/catalogue-data.js` and `s
 
 The catalogue is an illustrative format library, not an inventory feed or a list of qualified stock SKUs. LD references identify example formats for enquiries. Exact materials, dimensions, compatibility, documentation, samples, quantities and terms must be confirmed for the specific application. New products need an appropriate concept or permitted supplier image at `assets/catalogue/{slug}.webp`, plus the relevant category image.
 
-Search and family filters work in the browser. Selected format references, quantities and draft form fields persist across pages in this browser tab using `sessionStorage`. The quote page explains this and provides a control to clear saved form fields. Nothing is saved on a website server. The quote page allows reviewing/removing selections, entering quantities and preparing one email brief.
+The Packaging disclosure uses the same family order as the catalogue and the first format image for each menu thumbnail. It works with native HTML. JavaScript adds mobile navigation, outside dismissal, Arrow Down and Escape. Search and family filters work in the browser. Selected format references, quantities and draft form fields persist across pages in this browser tab using `sessionStorage`. The quote page explains this and provides a control to clear saved form fields. Nothing is saved on a website server. The quote page allows reviewing/removing selections, entering quantities and preparing one email brief.
 
 Enquiries open a Gmail draft or the visitor's email app. They **do not send a message**, upload attachments or submit/store form content on a website backend. Visitors review, attach references and send their email themselves. Long briefs can be copied in full rather than truncated to fit an email-handler URL. A blank Gmail link remains available without JavaScript. No site analytics or cookies are installed by the site.
 
 The recipient and subject are configured in `site-config.js`. The generator derives the static fallback Gmail URL from that same configuration; regenerate pages after changing the address. The configured Ludver alias shares the existing Northam mailbox; domain verification, Gmail activation and alias setup are managed separately from the website. No phone or email address is displayed in page copy.
 
-`assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover32 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
+`assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover 36 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
 
 ## Imagery and claims
 
-The existing logo is retained. The approved hero and the8 category/32 format images are AI-generated illustrative packaging concepts, not photographs of customer orders or evidence of technical specifications. Category sheets and their four crops use the same product order as `catalogue-data.json`. Full-resolution originals, prompts and image provenance are preserved outside this public repository in the dated Ludver website work folder. Local-model experiments remain outside the website and require user quality approval.
+The existing logo is retained. The approved hero and the 9 category/36 format images are AI-generated illustrative packaging concepts, not photographs of customer orders or evidence of technical specifications. Category sheets and their four crops use the same product order as `catalogue-data.json`. Full-resolution originals, prompts and image provenance are preserved outside this public repository in the dated Ludver website work folder. The four new tins use local FLUX.2-klein-4B concepts. Exact prompts, alternative styles and originals stay in the dated tin study outside this repository.
 
 Do not imply owned factories, local inventory, warehousing services, certifications, performance, MOQ/lead-time guarantees or customer endorsements without verification. Office locations do not imply a warehouse or manufacturing site.
 

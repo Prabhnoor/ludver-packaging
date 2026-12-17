@@ -7,13 +7,11 @@
       .slice(0, max);
   function normalise(entries, validIDs) {
     const seen = new Set();
-    return (Array.isArray(entries) ? entries : [])
-      .flatMap((entry) => {
-        if (!entry || !validIDs.has(entry.id) || seen.has(entry.id)) return [];
-        seen.add(entry.id);
-        return [{ id: entry.id, quantity: clean(entry.quantity, 70) }];
-      })
-      .slice(0, 32);
+    return (Array.isArray(entries) ? entries : []).flatMap((entry) => {
+      if (!entry || !validIDs.has(entry.id) || seen.has(entry.id)) return [];
+      seen.add(entry.id);
+      return [{ id: entry.id, quantity: clean(entry.quantity, 70) }];
+    });
   }
   function add(entries, id, validIDs) {
     return normalise([...entries, { id, quantity: "" }], validIDs);

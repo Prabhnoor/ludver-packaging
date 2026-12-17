@@ -68,10 +68,12 @@ const all = core.normalise(
   [...ids].map((id) => ({ id, quantity: "1,000" })),
   ids,
 );
-assert.equal(all.length, 32);
+assert.equal(all.length, 36);
+assert.equal(all.length, ids.size);
+assert.ok(all.some(({ id }) => id === "LD-T04"));
 const full = core.brief(all, products, values);
 for (const id of ids) assert.ok(full.includes(id + " — "));
 assert.ok(!core.brief([], products, {}).includes("SELECTED EXAMPLE FORMATS"));
 console.log(
-  "PASS: malformed/duplicate request storage, all32 format references, quantity limits, optional fields and Unicode/newline-safe Gmail/mailto drafts. No email opened or sent.",
+  "PASS: malformed/duplicate request storage, all 36 format references, quantity limits, optional fields and Unicode/newline-safe Gmail/mailto drafts. No email opened or sent.",
 );

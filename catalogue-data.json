@@ -113,6 +113,64 @@
       ]
     },
     {
+      "id": "tin-containers",
+      "title": "Tin containers",
+      "shortTitle": "Tins",
+      "searchTerms": ["metal tins", "tin boxes"],
+      "formatsHeading": "Which tin fits your product?",
+      "description": "Compare round, rectangular, square and oval tins for tea, confectionery and gifts. Choose the shape around what goes inside, then plan the lid, insert and artwork.",
+      "intro": "Start with the packed dimensions of your product. For food, tell us whether it touches the tin or sits inside a sealed pouch or tray.",
+      "materials": ["Tinplate steel and lid finish", "Interior coating or separate inner pack", "Printed, lacquered or embossed surfaces"],
+      "applications": ["Tea and dry goods", "Confectionery and biscuits", "Retail gift sets"],
+      "questions": [
+        "What are the dimensions of the contents, including any pouch, tray or insert?",
+        "Will food touch the tin directly? Tell us what documentation and sample checks you need.",
+        "What quantity do you need for each design, and where and when should it arrive?"
+      ],
+      "products": [
+        {
+          "id": "LD-T01",
+          "slug": "round-tea-tin",
+          "name": "Round tea tin",
+          "summary": "A tall, cylindrical tin for loose-leaf tea or a sealed refill pouch. Check the opening against a filled pouch and leave room for the lid to seat without catching the top seal.",
+          "material": "Tinplate steel with a fitted metal lid. Confirm the interior finish and whether the product needs a separate barrier pack.",
+          "applications": ["Tea and herbal blends", "Dry ingredients in refill pouches"],
+          "options": ["Inside diameter and usable height below the lid", "Slip lid depth and opening effort", "Wraparound print or a label with clearance at the seam"],
+          "quoteQuestions": ["What is the fill weight and how much space does it take up?", "Will the tea touch the tin or sit in a sealed pouch?", "Do you need room for a scoop or a folded pouch seal?"]
+        },
+        {
+          "id": "LD-T02",
+          "slug": "rectangular-gift-tin",
+          "name": "Rectangular gift tin",
+          "summary": "A rectangular tin for biscuits, chocolates or a gift assortment laid out in rows. Size the tray first so the corner radius and lid leave enough room for each piece.",
+          "material": "Tinplate steel with a lift-off lid. Specify the tray or divider material separately.",
+          "applications": ["Biscuit and cookie assortments", "Boxed chocolates", "Seasonal gift sets"],
+          "options": ["Internal length, width and corner radius", "Single or stacked trays with a lift tab", "Printed or embossed lid with a plain or decorated base"],
+          "quoteQuestions": ["How many pieces fit in each row and layer?", "Can you share a tray drawing or the largest wrapped piece?", "Which parts of the design change between seasonal runs?"]
+        },
+        {
+          "id": "LD-T03",
+          "slug": "square-canister-tin",
+          "name": "Square tin canister",
+          "summary": "An upright square tin with four flat panels for product artwork. Measure the shelf footprint with the lid on and check that the filled bag clears all four corners.",
+          "material": "Tinplate steel with a formed metal lid. Select an interior coating or inner bag to suit the contents.",
+          "applications": ["Tea sachets and dry blends", "Wrapped sweets", "Retail collections"],
+          "options": ["Outside width and height including the lid", "Corner radius and clear opening for the inner bag", "Panel artwork, seam position and contrasting lid colour"],
+          "quoteQuestions": ["How much shelf space is available per canister?", "What are the dimensions of the filled bag or sachet stack?", "Which panel faces the customer and where should the seam sit?"]
+        },
+        {
+          "id": "LD-T04",
+          "slug": "oval-tin",
+          "name": "Oval tin",
+          "summary": "A low oval tin for wrapped sweets, small accessories or keepsakes. A paper template of the base helps check how the pieces fit where the ends curve inward.",
+          "material": "Formed tinplate steel with a matching lid. Confirm the finish against the contents and any insert.",
+          "applications": ["Wrapped confectionery", "Small accessories and keepsake gifts"],
+          "options": ["Length and width at the widest points", "Curved insert profile and clearance under the lid", "Lid print area and embossed detail"],
+          "quoteQuestions": ["Can you send an outline of the product or the filled tray?", "What clearance do you need at the curved ends?", "Should we compare existing tooling with a custom shape for your quantity?"]
+        }
+      ]
+    },
+    {
       "id": "closures-seals",
       "title": "Closures and seals",
       "shortTitle": "Closures",
