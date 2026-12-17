@@ -49,11 +49,11 @@ ARTICLES = [
 ('custom-tins-tea-confectionery','custom-tins','18 August 2026','Metal packaging',
 'Custom tins for tea and confectionery',
 'An embossed lid makes a strong first impression. The second impression comes when someone opens the tin and sees how the product sits inside.',
-'A deep green tea tin with gold decoration beside loose tea leaves','T08 T05 T06',
+'A deep green tea tin with gold decoration beside loose tea leaves','T08 T05 T02',
 'What will sit inside the tin, including any bag or tray?',
 [
 ('Choose the inner pack first','Measure a filled tea bag with the folded top in place. For chocolates, measure the tray at its widest flange and include any pad above it. Ask the team responsible for product quality to confirm the required barrier and food-contact documentation for each layer.'),
-('Match the opening to the ritual','A loose lid lifts away for a generous view of an assortment. A hinge keeps the lid with a pocket tin. A window can showcase a biscuit, but its rim cuts into the view. Open each sample one-handed and check that the lid clears the inner pack.'),
+('Match the opening to the ritual','A loose lid lifts away for a generous view of an assortment. A second lid can sit just above a folded tea bag. A window can showcase a biscuit, but its rim cuts into the view. Open each sample one-handed and check that the lid clears the inner pack.'),
 ('Price an existing shape','Ask which round, rectangular or square tools are available near your target dimensions. Compare two approaches on the same quantity, one using an existing body with custom print and one with a new profile. Separate any embossing tool from the body tooling in the quote.'),
 ('Approve the assembled sample','Check where the artwork meets the seam and whether the lid hides the top of the design. If the mark on the lid must face the front, specify the orientation and who will align it during packing.')],
 ('A seasonal edition','For a winter tea collection, try one decorated tin with interchangeable printed sleeves. Compare the sleeve cost and assembly time with separate printed tins for each flavour. Count what you could reuse after the season ends.')),

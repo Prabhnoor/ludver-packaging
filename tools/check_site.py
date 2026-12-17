@@ -56,18 +56,18 @@ for file,p in pages.items():
   assert target.is_file(),('Missing local link/asset',str(file),value,str(target))
   if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,('Missing anchor',str(file),value)
 urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==97 and len(set(urls))==97,('Sitemap',len(urls))
-assert len(pages)==98,('Generated pages',len(pages))
+assert len(urls)==96 and len(set(urls))==96,('Sitemap',len(urls))
+assert len(pages)==97,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
-assert len(data['categories'])==9 and len(products)==64
-assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==73
+assert len(data['categories'])==9 and len(products)==63
+assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==72
 container_urls=['/packaging/'+slug+'/' for slug in ('glass-containers','plastic-containers','tin-containers','closures-seals')]
 expected_menu=['/packaging/']+container_urls+['/packaging/'+slug+'/' for slug in ('pouches-rollstock','cartons-boxes','labels','protective-packaging')]
 assert 'https://ludver.com/packaging/warehouse-supplies/' in urls
 for file,page in pages.items():
  assert 'containers-heading' in page.ids and page.container_links==container_urls,('Containers group',file)
  assert page.menu_links==expected_menu,('Packaging menu',file)
-assert [len(c['products']) for c in data['categories']]==[10,7,8,7,9,6,5,8,4]
+assert [len(c['products']) for c in data['categories']]==[10,7,7,7,9,6,5,8,4]
 assert len({p['sampleCheck'] for p in products if p.get('sampleCheck')})==18
 for product in products:
  content=(ROOT/'formats'/product['slug']/'index.html').read_text()
@@ -111,4 +111,4 @@ featured=re.findall(r'class="spotlight-item" href="/formats/([^/]+)/"',home)
 assert len(set(featured))==len(featured)==6
 assert len({c['id'] for c in data['categories'] for item in c['products'] if item['slug'] in featured})==6
 assert home.index('class="rule principles"') < home.index('id="featured"') < home.index('category-grid home-families')
-print('PASS: 98 pages, 97 sitemap entries, grouped menus with eight links plus full catalogue, 64 formats, 73 catalogue images, local links, brand cards and Pages files.')
+print('PASS: 97 pages, 96 sitemap entries, grouped menus with eight links plus full catalogue, 63 formats, 72 catalogue images, local links, brand cards and Pages files.')

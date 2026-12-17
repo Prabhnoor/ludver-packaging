@@ -297,17 +297,6 @@
           "quoteQuestions": ["What should be visible through the window?", "Will a separate inner pack touch the product?", "How high is the filled tray at its tallest point?"]
         },
         {
-          "id": "LD-T06",
-          "aliases": "mint candy pocket flip top metal box",
-          "slug": "hinged-tin",
-          "name": "Hinged pocket tin",
-          "summary": "A small metal case with an attached lid for frequent opening. Test the catch after repeated use and allow room for the hinge inside the display carton.",
-          "material": "Formed metal with project-specific coating",
-          "applications": ["Wrapped mints", "Small accessories"],
-          "options": ["Corner radius and depth", "Hinge position and catch", "Printed or embossed lid"],
-          "quoteQuestions": ["What goes inside each tin?", "How should the lid open and close?", "What finish should the sample match?"]
-        },
-        {
           "id": "LD-T07",
           "aliases": "aluminum aluminium balm travel cosmetic lip salve threaded",
           "slug": "aluminium-tin",

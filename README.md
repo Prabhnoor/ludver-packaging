@@ -4,7 +4,7 @@ The global company website at [ludver.com](https://ludver.com/), hosted on GitHu
 
 ## Structure and publishing
 
-The repository contains 97 indexable static pages plus a custom 404: homepage, packaging directory, 9 families, 64 example formats, industry overview/3 applications, process, about and quote pages, portfolio, FAQ, two buying guides and a collection of ten articles with an index. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
+The repository contains 96 indexable static pages plus a custom 404: homepage, packaging directory, 9 families, 63 example formats, industry overview/3 applications, process, about and quote pages, portfolio, FAQ, two buying guides and a collection of ten articles with an index. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
 
 GitHub Pages publishes `main` from the repository root. Preserve `CNAME` and `.nojekyll`. The user explicitly requested continuing with GitHub hosting after being informed of its commercial-use restrictions. Do not migrate hosting or change DNS without a new instruction.
 
@@ -29,11 +29,11 @@ Enquiries open a Gmail draft or the visitor's email app. They **do not send a me
 
 The recipient and subject are configured in `site-config.js`. The generator derives the static fallback Gmail URL from that same configuration; regenerate pages after changing the address. The configured Ludver alias shares the existing Northam mailbox; domain verification, Gmail activation and alias setup are managed separately from the website. No phone or email address is displayed in page copy.
 
-`assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover 64 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
+`assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover 63 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
 
 ## Imagery and claims
 
-The existing logo is retained. The approved hero and the 9 category/64 format images are AI-generated illustrative packaging concepts, not photographs of customer orders or evidence of technical specifications. Category sheets illustrate the original four examples in each family. The 28 additional concept formats and ten editorial scenes were generated locally with FLUX.2-klein-4B. Full-resolution originals, prompts and image provenance are preserved outside this public repository in the dated Ludver website work folder. The four new tins use local FLUX.2-klein-4B concepts. Exact prompts, alternative styles and originals stay in the dated tin study outside this repository.
+The existing logo is retained. The approved hero and the 9 category/63 format images are AI-generated illustrative packaging concepts, not photographs of customer orders or evidence of technical specifications. Category sheets illustrate the original four examples in each family. The 27 additional concept formats and ten editorial scenes were generated locally with FLUX.2-klein-4B. Full-resolution originals, prompts and image provenance are preserved outside this public repository in the dated Ludver website work folder. The four new tins use local FLUX.2-klein-4B concepts. Exact prompts, alternative styles and originals stay in the dated tin study outside this repository.
 
 Do not imply owned factories, local inventory, warehousing services, certifications, performance, MOQ/lead-time guarantees or customer endorsements without verification. Office locations do not imply a warehouse or manufacturing site.
 
