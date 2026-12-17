@@ -4,7 +4,7 @@ The global company website at [ludver.com](https://ludver.com/), hosted on GitHu
 
 ## Structure and publishing
 
-The repository contains 95 indexable static pages plus a custom 404: homepage, packaging directory, 9 families, 62 example formats, industry overview/3 applications, process, about and quote pages, portfolio, FAQ, two buying guides and a collection of ten articles with an index. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
+The repository contains 97 indexable static pages plus a custom 404: homepage, packaging directory, 9 families, 62 example formats, industry overview/3 applications, process, about and quote pages, portfolio, FAQ, privacy policy, terms and conditions, two buying guides and a collection of ten articles with an index. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
 
 GitHub Pages publishes `main` from the repository root. Preserve `CNAME` and `.nojekyll`. The user explicitly requested continuing with GitHub hosting after being informed of its commercial-use restrictions. Do not migrate hosting or change DNS without a new instruction.
 
@@ -42,6 +42,10 @@ The private client machinery proposal remains separate in `Prabhnoor/ludver-mach
 ## Editing resources
 
 The 2026 collection uses editorial dates only. Edit the ten records in `tools/articles.py` with a full-size WebP and a 600px thumbnail per scene under `assets/articles`. Brands are illustrative concepts.
+
+## Website policies
+
+Edit the website policies in `tools/legal_pages.py` and review the effective date before publishing. The contact address comes from `site-config.js`. Review the privacy wording whenever the hosting, analytics, storage or quote process changes.
 
 ## Portfolio
 

@@ -3,6 +3,13 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  const policyIndex = document.querySelector(".policy-index");
+  if (policyIndex) {
+    const compact = matchMedia("(max-width: 760px), (max-height: 540px)");
+    policyIndex.open = !compact.matches;
+    compact.addEventListener("change", () => { policyIndex.open = !compact.matches; });
+  }
+
   // A failed lazy image can remain broken after a transient request failure.
   // Give local catalogue photos one fresh request, including failures before defer ran.
   const retryPhoto = (img) => {

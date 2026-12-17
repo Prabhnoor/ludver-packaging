@@ -140,3 +140,47 @@
   .global-nav .site-brand { width: 142px; }
   .global-nav { padding-inline: 24px; gap: 12px; }
 }
+
+/* Sitewide legal links and policy pages. */
+.footer-legal { flex-shrink: 0; }
+.footer-legal small { display: block; }
+.footer-legal nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--forest);
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+.policy { padding-block: clamp(32px, 5vw, 72px) 80px; }
+.policy > .eyebrow { margin-bottom: 16px; }
+.policy h1 { margin: 0 0 20px; font-size: clamp(42px, 6vw, 84px); text-wrap: balance; }
+.policy .page-lede { max-width: 62ch; margin: 0 0 40px; }
+.policy-layout { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.4fr); gap: clamp(32px,6vw,90px); padding-top: 40px; }
+.policy-layout nav { position: sticky; top: 28px; align-self: start; max-height: calc(100vh - 56px); overflow-y: auto; font-size: 14px; }
+.policy-index { padding: 0 5px 4px; border: none; }
+.policy-index summary { padding-block: 8px; color: var(--forest); font-size: 14px; font-weight: 600; cursor: pointer; }
+.policy-index summary:focus-visible, .policy-index a:focus-visible { outline: 2px solid var(--forest); outline-offset: 1px; }
+.policy-layout nav a { display: block; padding-block: 6px; text-decoration: none; }
+.policy-layout nav a:hover { text-decoration: underline; }
+.policy-layout a { color: var(--forest); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.policy-layout section { padding: 0; max-width: 70ch; margin: 0 0 42px; scroll-margin-top: 28px; }
+.policy-layout section h2 { font-size: clamp(28px, 2.7vw, 37px); line-height: 1.16; margin: 0 0 15px; }
+.policy-layout p { line-height: 1.75; margin: 0 0 15px; }
+@media (max-width: 760px), (max-height: 540px) {
+  .policy-layout { grid-template-columns: minmax(0,1fr); padding-top: 8px; }
+  .policy-layout nav { position: static; max-height: none; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .policy-index summary { padding-block: 12px; }
+  .policy-layout nav a { padding-block: 10px; }
+  .policy .page-lede { margin-bottom: 28px; }
+  .footer-legal a { min-height: 44px; }
+}
+
+@media print {
+  .policy-layout { display: block; }
+  .policy-layout nav, .policy-layout a[href="#top"], body:has(.policy) :is(.site-header, .breadcrumbs, .global-footer) { display: none; }
+  .policy { padding: 0; }
+  .policy-layout section h2 { break-after: avoid; }
+  .policy-layout p { orphans: 3; widows: 3; }
+}

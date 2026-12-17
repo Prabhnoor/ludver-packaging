@@ -42,7 +42,18 @@ for file in ROOT.rglob('*.html'):
  assert p.meta.get('og:image:alt') and 'logo' in p.meta['og:image:alt'][0].lower(),('Share image alt',str(file))
 config=(ROOT/'site-config.js').read_text()
 email=re.search(r'enquiryAddress:\s*"([^"]+)"',config).group(1)
+for slug in ('privacy-policy','terms-and-conditions'):
+ assert f'https://ludver.com/{slug}/' in (ROOT/'sitemap.xml').read_text()
+ policy=pages[ROOT/slug/'index.html']
+ assert 'mailto:'+email in policy.links
+ assert 'https://ludver.com/'+slug+'/' in policy.canonical
+ sections=re.findall(r'<section id="([^"]+)">',(ROOT/slug/'index.html').read_text())
+ index=(ROOT/slug/'index.html').read_text().split('<details class="policy-index"',1)[1].split('</details>',1)[0]
+ assert sections and sections==re.findall(r'href="#([^"]+)"',index),slug
+assert {'/privacy-policy/#drafts','/terms-and-conditions/#quotes'}.issubset(pages[ROOT/'quote/index.html'].links)
 for file,p in pages.items():
+ footer=file.read_text().split('<footer class="global-footer">',1)[1].split('</footer>')[0]
+ assert footer.count('href="/privacy-policy/"')==footer.count('href="/terms-and-conditions/"')==1,file
  for href in p.links:
   if href.startswith('https://mail.google.com/mail/'):
    assert parse_qs(urlsplit(href).query).get('to')==[email],('Enquiry fallback mismatch',str(file))
@@ -56,8 +67,8 @@ for file,p in pages.items():
   assert target.is_file(),('Missing local link/asset',str(file),value,str(target))
   if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,('Missing anchor',str(file),value)
 urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==95 and len(set(urls))==95,('Sitemap',len(urls))
-assert len(pages)==96,('Generated pages',len(pages))
+assert len(urls)==97 and len(set(urls))==97,('Sitemap',len(urls))
+assert len(pages)==98,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
 assert len(data['categories'])==9 and len(products)==62
 assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==71
@@ -128,4 +139,4 @@ featured=re.findall(r'class="spotlight-item" href="/formats/([^/]+)/"',home)
 assert len(set(featured))==len(featured)==6
 assert len({c['id'] for c in data['categories'] for item in c['products'] if item['slug'] in featured})==6
 assert home.index('class="rule principles"') < home.index('id="featured"') < home.index('category-grid home-families')
-print('PASS: 96 pages, 95 sitemap entries, grouped menus with eight links plus full catalogue, 62 formats, 71 catalogue images, local links, brand cards and Pages files.')
+print('PASS: 98 pages, 97 sitemap entries, legal links, grouped menus with eight links plus full catalogue, 62 formats, 71 catalogue images, local links, brand cards and Pages files.')
