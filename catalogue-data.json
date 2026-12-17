@@ -16,6 +16,7 @@
       "products": [
         {
           "id": "LD-G01",
+          "aliases": "honey jam jelly preserves salsa sauce wide mouth food pantry candle",
           "slug": "straight-sided-glass-jar",
           "name": "Straight-sided glass jar",
           "summary": "A jar format to discuss for products needing a wide opening and a straight label panel. Confirm the actual capacity, finish, closure and filling conditions before selecting a construction.",
@@ -26,6 +27,7 @@
         },
         {
           "id": "LD-G02",
+          "aliases": "honey jam jelly glass preserve",
           "slug": "hexagonal-glass-jar",
           "name": "Hexagonal glass jar",
           "summary": "A faceted jar format for pantry and gifting programs. Check the proposed geometry against the filling line, label placement, closure and protective case before approval.",
@@ -36,6 +38,7 @@
         },
         {
           "id": "LD-G03",
+          "aliases": "hot sauce dressing oil syrup woozy",
           "slug": "glass-sauce-bottle",
           "name": "Glass sauce bottle",
           "summary": "A narrow-neck bottle format to evaluate for sauces and other pourable foods. Product flow, filling temperature, closure and line handling determine the specification.",
@@ -46,6 +49,7 @@
         },
         {
           "id": "LD-G04",
+          "aliases": "amber skincare essential oil liquid",
           "slug": "boston-round-glass-bottle",
           "name": "Boston round glass bottle",
           "summary": "A rounded-shoulder bottle format for liquid-product programs. Select the glass, neck finish and cap against the formulation, dispensing needs and packing process; no compatibility is assumed.",
@@ -53,6 +57,39 @@
           "applications": ["Ordinary personal care liquids", "Household liquid products"],
           "options": ["Capacity and bottle dimensions", "Clear or coloured glass", "Matched screw cap and label"],
           "quoteQuestions": ["What formulation and storage conditions will the bottle encounter?", "What neck finish and cap does the current pack use?", "What compatibility and shipping approval is needed?"]
+        },
+        {
+          "id": "LD-G05",
+          "aliases": "seasoning herb shaker spices",
+          "slug": "spice-jar",
+          "name": "Glass spice jar",
+          "summary": "A narrow jar for spice blends with a choice of dispensing tops. Test the coarsest ingredient against the shaker openings and check how the cap clears your shelf.",
+          "material": "Glass with a matched dispenser and cap",
+          "applications": ["Dried herbs", "Seasoning blends"],
+          "options": ["Sifter pattern or open pour", "Cap colour and liner", "Wrap label height"],
+          "quoteQuestions": ["How many grams of each blend go in a jar?", "Do you need a shaker, spoon opening or grinder?", "What shelf height and case count are you targeting?"]
+        },
+        {
+          "id": "LD-G06",
+          "aliases": "pipette serum skincare amber essential oil cosmetic",
+          "slug": "dropper-bottle",
+          "name": "Glass dropper bottle",
+          "summary": "A glass bottle paired with a pipette for oils and serums. Choose the neck, tube length and bulb together, then check the draw with your formula.",
+          "material": "Clear or coloured glass with a matched pipette assembly",
+          "applications": ["Face serums", "Personal care oils"],
+          "options": ["Glass tint and capacity", "Collar finish and bulb material", "Pipette length and tip"],
+          "quoteQuestions": ["What is the viscosity of the formula?", "How much should one draw deliver?", "What contact and leakage checks will you run?"]
+        },
+        {
+          "id": "LD-G07",
+          "aliases": "mason canning style jam preserve pickle food pantry storage",
+          "slug": "mason-jar",
+          "name": "Mason-style glass jar",
+          "summary": "A shouldered glass jar for preserves and pantry products. Choose a lid style with your filler, then check how the shoulder and base frame your label.",
+          "material": "Glass with a matched metal lid or band assembly",
+          "applications": ["Jam and preserves", "Dry pantry ingredients"],
+          "options": ["Opening diameter and body profile", "Two-piece or single-piece closure options", "Clear label panel and decoration"],
+          "quoteQuestions": ["What product and process must the jar suit?", "Which lid type and neck finish does your filler use?", "How much space does your front label need?"]
         }
       ]
     },
@@ -72,6 +109,7 @@
       "products": [
         {
           "id": "LD-P01",
+          "aliases": "peanut butter nut butter clear food powder protein",
           "slug": "wide-mouth-pet-jar",
           "name": "Wide-mouth PET jar",
           "summary": "A wide-opening jar format to evaluate for dry products and other qualified uses. The resin, wall construction, closure and seal must be approved for the proposed contents and conditions.",
@@ -82,6 +120,7 @@
         },
         {
           "id": "LD-P02",
+          "aliases": "cream cosmetic balm skincare polypropylene",
           "slug": "low-profile-pp-jar",
           "name": "Low-profile PP jar",
           "summary": "A shallow jar format for qualified creams, pastes and similar products. Confirm formulation compatibility, seal contact and handling requirements with an actual container-and-cap sample.",
@@ -92,6 +131,7 @@
         },
         {
           "id": "LD-P03",
+          "aliases": "yogurt deli food polypropylene",
           "slug": "pp-tub-with-lid",
           "name": "PP tub with lid",
           "summary": "A tub-and-lid format for filled-product programs with an established process. Match the tub rim, lid and any sealing equipment; temperature and product suitability require application-specific approval.",
@@ -102,6 +142,7 @@
         },
         {
           "id": "LD-P04",
+          "aliases": "beverage juice drink clear shampoo cosmetic",
           "slug": "round-pet-bottle",
           "name": "Round PET bottle",
           "summary": "A round-body bottle format for qualified liquid applications. Specify the finish, cap, product-contact requirements and process conditions before comparing samples or delivered costs.",
@@ -118,9 +159,9 @@
       "shortTitle": "Tins",
       "searchTerms": ["metal tins", "tin boxes"],
       "formatsHeading": "Which tin fits your product?",
-      "description": "Compare round, rectangular, square and oval tins for tea, confectionery and gifts. Choose the shape around what goes inside, then plan the lid, insert and artwork.",
+      "description": "Compare round, rectangular, square and oval tins for tea, confectionery, balms and gifts. Choose the shape around what goes inside, then plan the lid, insert and artwork.",
       "intro": "Start with the packed dimensions of your product. For food, tell us whether it touches the tin or sits inside a sealed pouch or tray.",
-      "materials": ["Tinplate steel and lid finish", "Interior coating or separate inner pack", "Printed, lacquered or embossed surfaces"],
+      "materials": ["Tinplate steel or aluminium and lid finish", "Interior coating or separate inner pack", "Printed, lacquered or embossed surfaces"],
       "applications": ["Tea and dry goods", "Confectionery and biscuits", "Retail gift sets"],
       "questions": [
         "What are the dimensions of the contents, including any pouch, tray or insert?",
@@ -130,6 +171,7 @@
       "products": [
         {
           "id": "LD-T01",
+          "aliases": "loose leaf canister cylinder coffee tea",
           "slug": "round-tea-tin",
           "name": "Round tea tin",
           "summary": "A tall, cylindrical tin for loose-leaf tea or a sealed refill pouch. Check the opening against a filled pouch and leave room for the lid to seat without catching the top seal.",
@@ -140,6 +182,7 @@
         },
         {
           "id": "LD-T02",
+          "aliases": "cookie biscuit chocolate gift confectionery",
           "slug": "rectangular-gift-tin",
           "name": "Rectangular gift tin",
           "summary": "A rectangular tin for biscuits, chocolates or a gift assortment laid out in rows. Size the tray first so the corner radius and lid leave enough room for each piece.",
@@ -150,6 +193,7 @@
         },
         {
           "id": "LD-T03",
+          "aliases": "tea coffee spice storage",
           "slug": "square-canister-tin",
           "name": "Square tin canister",
           "summary": "An upright square tin with four flat panels for product artwork. Measure the shelf footprint with the lid on and check that the filled bag clears all four corners.",
@@ -160,6 +204,7 @@
         },
         {
           "id": "LD-T04",
+          "aliases": "candy mint sweet",
           "slug": "oval-tin",
           "name": "Oval tin",
           "summary": "A low oval tin for wrapped sweets, small accessories or keepsakes. A paper template of the base helps check how the pieces fit where the ends curve inward.",
@@ -167,6 +212,39 @@
           "applications": ["Wrapped confectionery", "Small accessories and keepsake gifts"],
           "options": ["Length and width at the widest points", "Curved insert profile and clearance under the lid", "Lid print area and embossed detail"],
           "quoteQuestions": ["Can you send an outline of the product or the filled tray?", "What clearance do you need at the curved ends?", "Should we compare existing tooling with a custom shape for your quantity?"]
+        },
+        {
+          "id": "LD-T05",
+          "aliases": "clear window cookie candy confectionery",
+          "slug": "window-lid-tin",
+          "name": "Window lid tin",
+          "summary": "A round tin with a clear lid panel that lets shoppers see the contents. Place the packed product behind the window to check sight lines and lid clearance.",
+          "material": "Formed metal with a transparent window insert",
+          "applications": ["Biscuit assortments", "Wrapped sweets"],
+          "options": ["Window diameter", "Rim colour and print", "Inner tray or bag"],
+          "quoteQuestions": ["What should be visible through the window?", "Will a separate inner pack touch the product?", "How high is the filled tray at its tallest point?"]
+        },
+        {
+          "id": "LD-T06",
+          "aliases": "mint candy pocket flip top metal box",
+          "slug": "hinged-tin",
+          "name": "Hinged pocket tin",
+          "summary": "A small metal case with an attached lid for frequent opening. Test the catch after repeated use and allow room for the hinge inside the display carton.",
+          "material": "Formed metal with project-specific coating",
+          "applications": ["Wrapped mints", "Small accessories"],
+          "options": ["Corner radius and depth", "Hinge position and catch", "Printed or embossed lid"],
+          "quoteQuestions": ["What goes inside each tin?", "How should the lid open and close?", "What finish should the sample match?"]
+        },
+        {
+          "id": "LD-T07",
+          "aliases": "aluminum aluminium balm travel cosmetic lip salve threaded",
+          "slug": "aluminium-tin",
+          "name": "Aluminium screw-top tin",
+          "summary": "A shallow round metal container with a twist-off lid for balms and solid products. Check thread engagement and test the proposed interior finish with your formula.",
+          "material": "Aluminium with an application-specific interior finish",
+          "applications": ["Solid fragrance", "Personal care balms"],
+          "options": ["Diameter and fill depth", "Brushed or printed exterior", "Cap liner and interior coating"],
+          "quoteQuestions": ["How will the product be filled and cooled?", "Does the formula need a particular lining?", "Which lid grip and opening feel do you want?"]
         }
       ]
     },
@@ -186,6 +264,7 @@
       "products": [
         {
           "id": "LD-C01",
+          "aliases": "threaded bottle cap lid",
           "slug": "plastic-screw-cap",
           "name": "Plastic screw cap",
           "summary": "A continuous-thread cap format considered with a specific bottle or jar finish. Fit, liner contact, application torque and opening behaviour require testing on the proposed container.",
@@ -196,6 +275,7 @@
         },
         {
           "id": "LD-C02",
+          "aliases": "twist off lid honey jam",
           "slug": "metal-lug-cap",
           "name": "Metal lug cap",
           "summary": "A lug-style closure format for a matching glass container. Coating, liner, lug engagement and process conditions must be confirmed; this is not a universal replacement for an existing cap.",
@@ -206,6 +286,7 @@
         },
         {
           "id": "LD-C03",
+          "aliases": "snap lid deli",
           "slug": "press-on-tub-lid",
           "name": "Press-on tub lid",
           "summary": "A lid format evaluated against a specific tub rim and closing operation. Confirm engagement, opening force, stacking and any additional seal with filled production samples.",
@@ -216,6 +297,7 @@
         },
         {
           "id": "LD-C04",
+          "aliases": "seal liner wad",
           "slug": "closure-liner-and-seal",
           "name": "Closure liner and seal",
           "summary": "Liner and seal constructions considered with the container, cap and filling process. Select the contact material and sealing method through a joint compatibility and application review.",
@@ -242,6 +324,7 @@
       "products": [
         {
           "id": "LD-F01",
+          "aliases": "doypack snack food printed bag gusset standup granola",
           "slug": "stand-up-pouch",
           "name": "Stand-up pouch",
           "summary": "A bottom-gusset pouch format to evaluate for retail dry products. Film, seals and optional closure features must be matched to the contents, shelf life and filling operation.",
@@ -252,6 +335,7 @@
         },
         {
           "id": "LD-F02",
+          "aliases": "box bottom bag side gusset coffee beans",
           "slug": "flat-bottom-pouch",
           "name": "Flat-bottom pouch",
           "summary": "A pouch format with a rectangular base and several printable panels. Check the proposed geometry, film and any valve or reclosure feature against the actual product and packing equipment.",
@@ -262,6 +346,7 @@
         },
         {
           "id": "LD-F03",
+          "aliases": "sachet flat packet sample",
           "slug": "three-side-seal-pouch",
           "name": "Three-side-seal pouch",
           "summary": "A lay-flat pouch format supplied with an opening for filling. Agree the film construction, usable dimensions, seal allowance and opening method before sample approval.",
@@ -272,6 +357,7 @@
         },
         {
           "id": "LD-F04",
+          "aliases": "film roll stock form fill seal ffs",
           "slug": "printed-rollstock",
           "name": "Printed rollstock",
           "summary": "A printed film web for a qualified form-fill-seal application. Web direction, repeat, core, roll dimensions and sealing behaviour must be approved against the actual machine and product.",
@@ -279,6 +365,28 @@
           "applications": ["Dry food form-fill-seal lines", "Ingredient portioning lines"],
           "options": ["Film structure and web width", "Print repeat and artwork versions", "Roll winding and core format"],
           "quoteQuestions": ["Can you share the machine specification and current film sample?", "What seal window, barrier and product-contact requirements apply?", "What repeat, unwind direction and roll dimensions are approved?"]
+        },
+        {
+          "id": "LD-F05",
+          "aliases": "valve coffee bean roast pouch bag one way degas",
+          "slug": "valve-coffee-bag",
+          "name": "Coffee bag with degassing valve",
+          "summary": "An upright coffee pack with a one-way valve for freshly roasted beans. Position the valve away from the sealer and check the filled profile in your shipping case.",
+          "material": "Flexible laminate and a matched valve",
+          "applications": ["Whole bean coffee", "Ground coffee"],
+          "options": ["Gusset and base style", "Valve position and zipper", "Barrier film and print finish"],
+          "quoteQuestions": ["How long after roasting do you pack?", "What are your fill weight and sealer dimensions?", "How many units do you need per roast?"]
+        },
+        {
+          "id": "LD-F06",
+          "aliases": "zip lock ziplock zippered zipper resealable reclosable standup doypack food bag printed snack",
+          "slug": "zipper-pouch",
+          "name": "Resealable zipper pouch",
+          "summary": "A stand-up pouch with a press-to-close zipper for multi-serve products. Allow space above the fill for the zipper, tear notch and final seal.",
+          "material": "Printed or plain flexible film with a zipper profile",
+          "applications": ["Dried fruit and nuts", "Powders and dry mixes"],
+          "options": ["Opening width and bottom gusset", "Zipper and tear notch position", "Finish and clear window"],
+          "quoteQuestions": ["How wide is the filling nozzle?", "Will the contents leave crumbs or dust near the zipper?", "Which flavours share one pouch size?"]
         }
       ]
     },
@@ -298,6 +406,7 @@
       "products": [
         {
           "id": "LD-B01",
+          "aliases": "paperboard retail box tuck end cardboard",
           "slug": "folding-carton",
           "name": "Folding carton",
           "summary": "A paperboard retail-carton format supplied around an agreed dieline. Confirm the product fit, tuck or locking details, assembly method and print standards with a structural sample.",
@@ -308,6 +417,7 @@
         },
         {
           "id": "LD-B02",
+          "aliases": "shipping box ecommerce cardboard mailer subscription postal",
           "slug": "tuck-top-corrugated-mailer",
           "name": "Tuck-top corrugated mailer",
           "summary": "A folding mailer format to evaluate for parcel shipments and product sets. Size the structure and any insert around the actual contents, then qualify closure, pack time and distribution performance.",
@@ -318,6 +428,7 @@
         },
         {
           "id": "LD-B03",
+          "aliases": "presentation luxury set up box gift",
           "slug": "rigid-gift-box",
           "name": "Rigid gift box",
           "summary": "A wrapped-board presentation format for a defined product set. Agree the opening style, fit, finish and protective outer pack before production; a presentation box is not automatically a shipping carton.",
@@ -328,6 +439,7 @@
         },
         {
           "id": "LD-B04",
+          "aliases": "corrugated cardboard box master carton shipper rsc",
           "slug": "regular-slotted-shipping-case",
           "name": "Regular slotted shipping case",
           "summary": "A slotted corrugated case format for an established pack quantity. Select dimensions and board with the packed load, stacking conditions, closing method and transport route in view.",
@@ -354,6 +466,7 @@
       "products": [
         {
           "id": "LD-L01",
+          "aliases": "sticker bottle jar wrap pressure sensitive adhesive",
           "slug": "product-roll-labels",
           "name": "Product roll labels",
           "summary": "Pressure-sensitive label formats for bottles, jars, pouches and cartons. Match the construction and roll presentation to the substrate, labeler and intended use before approving the printed run.",
@@ -364,6 +477,7 @@
         },
         {
           "id": "LD-L02",
+          "aliases": "sticker chilled freezer refrigerated",
           "slug": "cold-application-roll-labels",
           "name": "Cold-application roll labels",
           "summary": "A label application to qualify for cold or refrigerated packs. Test the adhesive and facestock under actual application temperature, condensation, storage and handling conditions rather than assuming a standard label will work.",
@@ -374,6 +488,7 @@
         },
         {
           "id": "LD-L03",
+          "aliases": "sticker security tamper seal",
           "slug": "tamper-evident-seal-label",
           "name": "Tamper-evident seal label",
           "summary": "A seal-label format for applications requiring visible evidence of opening. Agree the intended indication and test removal behaviour, adhesion and code readability on the actual pack; no tamper-proof claim is made.",
@@ -384,6 +499,7 @@
         },
         {
           "id": "LD-L04",
+          "aliases": "sticker barcode lot code thermal",
           "slug": "variable-information-labels",
           "name": "Variable-information labels",
           "summary": "Label formats for lot, product or case information printed during operations. Select the label and any print consumable against the actual printer, data layout, surface and scanning requirements.",
@@ -410,6 +526,7 @@
       "products": [
         {
           "id": "LD-R01",
+          "aliases": "bubble sleeve slab trading graded card collectible polybag",
           "slug": "poly-bubble-bag",
           "name": "Poly bubble bag",
           "summary": "An open or flap-style bubble bag format for an internal protection step. Specify usable dimensions after seams and qualify the construction against product contact, packing and transport requirements.",
@@ -420,6 +537,7 @@
         },
         {
           "id": "LD-R02",
+          "aliases": "padded envelope shipping bag",
           "slug": "bubble-mailer",
           "name": "Bubble mailer",
           "summary": "A padded-envelope format to evaluate as an outer parcel pack. Confirm the contents, usable space, sealing method and carrier requirements, then test the complete package before adoption.",
@@ -430,6 +548,7 @@
         },
         {
           "id": "LD-R03",
+          "aliases": "partition glass bottle box cell divider",
           "slug": "corrugated-divider-set",
           "name": "Corrugated divider set",
           "summary": "Interlocking partitions considered for a defined arrangement inside a shipping case. Agree the cell clearances, board and assembly method against the actual products and case before testing.",
@@ -440,6 +559,7 @@
         },
         {
           "id": "LD-R04",
+          "aliases": "protective foam cutout graded card slab trading",
           "slug": "die-cut-foam-insert",
           "name": "Die-cut foam insert",
           "summary": "A shaped insert format to evaluate for product location and cushioning. Foam type, thickness, contact behaviour and cavity tolerances require product-specific review and testing.",
@@ -447,6 +567,28 @@
           "applications": ["Presentation product sets", "Non-hazardous industrial components"],
           "options": ["Cavity layout and tolerances", "Foam type and thickness", "Insert layers and assembly"],
           "quoteQuestions": ["Can you provide product samples or dimensioned drawings?", "What surface-contact, cleanliness or other material restrictions apply?", "Which outer pack and transport tests define acceptance?"]
+        },
+        {
+          "id": "LD-R05",
+          "aliases": "polymailer polybag shipping envelope courier bag ecommerce apparel clothing",
+          "slug": "poly-mailer",
+          "name": "Poly mailer",
+          "summary": "A lightweight shipping bag for goods that can travel without rigid support. Size the fold-over flap against your thickest packed order.",
+          "material": "Flexible polyethylene film with adhesive closure",
+          "applications": ["Apparel and soft goods", "Secondary parcel protection"],
+          "options": ["Usable width and length", "Single or return adhesive strip", "Film gauge, colour and print"],
+          "quoteQuestions": ["What are the packed dimensions including folds?", "How much opacity is needed?", "Do customers use the bag for returns?"]
+        },
+        {
+          "id": "LD-R06",
+          "aliases": "card slab graded collectible trading baseball sport tcg box shipping cardboard protective",
+          "slug": "slab-mailer",
+          "name": "Graded card slab mailer",
+          "summary": "A corrugated mailer with a fitted insert to hold a graded card case in place. Check corner clearance with the largest slab and its sleeve.",
+          "material": "Corrugated board with a fitted foam or folded board insert",
+          "applications": ["Trading cards", "Encapsulated collectibles"],
+          "options": ["One or multiple slab cavities", "Finger notch and insert depth", "Exterior board and interior print"],
+          "quoteQuestions": ["What is the largest sleeved case you ship?", "How many slabs travel in each parcel?", "Which areas must stay clear of contact?"]
         }
       ]
     },
@@ -466,6 +608,7 @@
       "products": [
         {
           "id": "LD-W01",
+          "aliases": "stretch wrap pallet wrap",
           "slug": "pallet-stretch-film",
           "name": "Pallet stretch film",
           "summary": "A hand- or machine-applied film format to evaluate for an existing pallet-wrapping process. Specify the film, roll and application settings through load and handling trials rather than a thickness claim alone.",
@@ -476,6 +619,7 @@
         },
         {
           "id": "LD-W02",
+          "aliases": "packing tape box",
           "slug": "case-sealing-tape",
           "name": "Case-sealing tape",
           "summary": "A tape format selected for the case surface and sealing operation. Confirm the backing, adhesive, application method and storage conditions on the actual board before approving a supply program.",
@@ -486,6 +630,7 @@
         },
         {
           "id": "LD-W03",
+          "aliases": "dust cover bag",
           "slug": "pallet-cover",
           "name": "Pallet cover",
           "summary": "A cover format sized around a defined pallet load and handling process. Agree the intended exposure, dimensions, film construction and any closure needs; barrier performance must be specifically qualified.",
@@ -496,6 +641,7 @@
         },
         {
           "id": "LD-W04",
+          "aliases": "slip sheet pad",
           "slug": "corrugated-layer-pad",
           "name": "Corrugated layer pad",
           "summary": "A flat-board pad format considered between defined product or case layers. Select dimensions and board against the stacking arrangement and environment; approve performance with the actual load.",

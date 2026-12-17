@@ -4,7 +4,7 @@ The global company website at [ludver.com](https://ludver.com/), hosted on GitHu
 
 ## Structure and publishing
 
-The repository contains 54 indexable static pages plus a custom 404: homepage, packaging directory, 9 families, 36 example formats, industry overview/3 applications, process, about and quote pages. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
+The repository contains 79 indexable static pages plus a custom 404: homepage, packaging directory, 9 families, 46 example formats, industry overview/3 applications, process, about and quote pages, portfolio, FAQ, two buying guides and a collection of ten articles with an index. Normal navigation uses independent URLs; there is no client-side router or backend dependency.
 
 GitHub Pages publishes `main` from the repository root. Preserve `CNAME` and `.nojekyll`. The user explicitly requested continuing with GitHub hosting after being informed of its commercial-use restrictions. Do not migrate hosting or change DNS without a new instruction.
 
@@ -29,12 +29,22 @@ Enquiries open a Gmail draft or the visitor's email app. They **do not send a me
 
 The recipient and subject are configured in `site-config.js`. The generator derives the static fallback Gmail URL from that same configuration; regenerate pages after changing the address. The configured Ludver alias shares the existing Northam mailbox; domain verification, Gmail activation and alias setup are managed separately from the website. No phone or email address is displayed in page copy.
 
-`assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover 36 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
+`assets/request-core.js` holds browser-independent request validation and draft-encoding logic; `assets/site.js` handles navigation, filters, session selections and the quote UI. Meaningful checks cover 46 actual format IDs, invalid/duplicate storage, quantity preservation and exact email encoding.
 
 ## Imagery and claims
 
-The existing logo is retained. The approved hero and the 9 category/36 format images are AI-generated illustrative packaging concepts, not photographs of customer orders or evidence of technical specifications. Category sheets and their four crops use the same product order as `catalogue-data.json`. Full-resolution originals, prompts and image provenance are preserved outside this public repository in the dated Ludver website work folder. The four new tins use local FLUX.2-klein-4B concepts. Exact prompts, alternative styles and originals stay in the dated tin study outside this repository.
+The existing logo is retained. The approved hero and the 9 category/46 format images are AI-generated illustrative packaging concepts, not photographs of customer orders or evidence of technical specifications. Category sheets illustrate the original four examples in each family. The ten additional concept formats and ten editorial scenes were generated locally with FLUX.2-klein-4B. Full-resolution originals, prompts and image provenance are preserved outside this public repository in the dated Ludver website work folder. The four new tins use local FLUX.2-klein-4B concepts. Exact prompts, alternative styles and originals stay in the dated tin study outside this repository.
 
 Do not imply owned factories, local inventory, warehousing services, certifications, performance, MOQ/lead-time guarantees or customer endorsements without verification. Office locations do not imply a warehouse or manufacturing site.
 
 The private client machinery proposal remains separate in `Prabhnoor/ludver-machinery` at `machinery.ludver.com`. Never copy its source, internal strategy, client information, supplier identities or prospect lists into this public repository. No competitor assets are used.
+
+## Editing resources
+
+The 2025 collection uses editorial dates only. Edit the ten records in `tools/articles.py` with a full-size WebP and a 600px thumbnail per scene under `assets/articles`. Brands are illustrative concepts. Public portfolio entries are separate. Add approved project records in `tools/resources.py` under `PORTFOLIO`. Include title, sector, root-relative image, alt, brief, solution and formats. The first project occupies the full width. Use a 4:3 photo with a central subject suitable for a 2:1 crop.
+
+The eight order-planner quantities are per-design benchmarks from [Paking Duck](https://www.pakingduck.com/low-moq-custom-packaging). Keep attribution and qualification until Ludver issues its own confirmed minimums and lead times. Change the single MINIMUMS list for both the table and planner. Country choices vary by format. Do not use editorial concepts as production proof.
+
+Add a search aliases string to each new catalogue record. The related-format map uses the short part of the LD code. Check pairings and sample requirements before publishing. The quote flow keeps session drafts. Estimates prefill an empty quantity and preserve any existing manual entry.
+
+Run the optional Playwright journeys with the server running using `node tests/resource-journeys.cjs`. Set TEST_URL or CHROMIUM_PATH when using a different port or browser executable.

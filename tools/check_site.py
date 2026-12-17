@@ -55,11 +55,11 @@ for file,p in pages.items():
   assert target.is_file(),('Missing local link/asset',str(file),value,str(target))
   if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,('Missing anchor',str(file),value)
 urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==54 and len(set(urls))==54,('Sitemap',len(urls))
-assert len(pages)==55,('Generated pages',len(pages))
+assert len(urls)==79 and len(set(urls))==79,('Sitemap',len(urls))
+assert len(pages)==80,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
-assert len(data['categories'])==9 and len(products)==36
-assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==45
+assert len(data['categories'])==9 and len(products)==46
+assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==55
 container_urls=['/packaging/'+slug+'/' for slug in ('glass-containers','plastic-containers','tin-containers','closures-seals')]
 expected_menu=['/packaging/']+container_urls+['/packaging/'+slug+'/' for slug in ('pouches-rollstock','cartons-boxes','labels','protective-packaging')]
 assert 'https://ludver.com/packaging/warehouse-supplies/' in urls
@@ -73,4 +73,19 @@ assert (ROOT/'CNAME').read_text().strip()=='ludver.com' and (ROOT/'.nojekyll').i
 share_image=(ROOT/'assets/ludver-share-logo-v1.png').read_bytes()
 assert share_image[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(share_image[16:20],'big')==1200 and int.from_bytes(share_image[20:24],'big')==630,'Share logo dimensions'
 assert not any('Triumph' in f.read_text() or '$500k' in f.read_text() for f in pages)
-print('PASS: 55 pages, 54 sitemap entries, grouped menus with eight links plus full catalogue, 36 formats, 45 catalogue images, local links, brand cards and Pages files.')
+assert len(list((ROOT/'assets/articles').glob('*.webp'))) == 20
+articles = list((ROOT/'articles').glob('*/index.html'))
+assert len(articles)==10
+dates=set()
+for f in articles:
+ content=f.read_text()
+ dates.add(re.search(r'Editorial date (\d+ \w+ 2025)',content).group(1))
+ assert content.count('data-add-product=')==3 and 'datePublished' not in content
+assert len(dates)==10
+for f in pages:
+ for route in ('faq','minimums-by-product','articles','portfolio','china-vs-usa-manufacturing'):
+  assert f'href="/{route}/"' in f.read_text().split('<footer')[1]
+assert (ROOT/'minimums-by-product/index.html').read_text().count('data-units=')==8
+assert all(country in (ROOT/'faq/index.html').read_text() for country in ('China','Vietnam','Malaysia','India','Canada','USA'))
+assert 'Request a factory-direct quote' in (ROOT/'index.html').read_text()
+print('PASS: 80 pages, 79 sitemap entries, grouped menus with eight links plus full catalogue, 46 formats, 55 catalogue images, local links, brand cards and Pages files.')

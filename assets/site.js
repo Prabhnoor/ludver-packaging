@@ -166,6 +166,33 @@
     }
   });
 
+  const planner = document.querySelector("[data-planner]");
+  if (planner) {
+    planner.hidden = false;
+    const { format, designs } = planner.elements;
+    const output = planner.querySelector("output");
+    const link = planner.querySelector("a");
+    const update = () => {
+      const option = format.selectedOptions[0];
+      const units = Number(option.dataset.units);
+      const valid = designs.validity.valid;
+      const n = designs.valueAsNumber;
+      output.textContent = valid
+        ? (units * n).toLocaleString("en-US") + " units total"
+        : "Enter 1 to 999 whole designs";
+      link.hidden = !valid;
+      if (valid) link.href = "/quote/?" + new URLSearchParams({
+        family: option.dataset.family,
+        format: option.text + " · " + n + (n === 1 ? " design" : " designs") +
+          " · Please confirm the minimum per design.",
+        units: units * n + " units (planning estimate)",
+      });
+    };
+    planner.addEventListener("submit", (event) => event.preventDefault());
+    planner.addEventListener("input", update);
+    update();
+  }
+
   const filters = document.querySelector(".catalogue-filters");
   if (filters) {
     const cards = [...document.querySelectorAll("[data-catalogue-card]")];
@@ -180,25 +207,57 @@
       )
     )
       filters.elements.category.value = category;
+    document.querySelector(".search-examples").hidden = false;
+    const grid = cards[0].parentElement;
+    const tokens = (value) => (value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
+      .map(word => word.replace(/(box|pouch|brush)es$/, "$1")
+        .replace(/([^s])s$/, "$1").replace(/^standup$/, "doypack"));
+    const primaryTypes = new Map([
+      ["jar", ["glass-containers", "plastic-containers"]],
+      ["bottle", ["glass-containers", "plastic-containers"]],
+      ["pouch", ["pouches-rollstock", "protective-packaging"]],
+      ["bag", ["pouches-rollstock", "protective-packaging"]],
+      ["carton", ["cartons-boxes"]],
+      ["box", ["cartons-boxes", "tin-containers", "protective-packaging"]],
+      ["mailer", ["protective-packaging", "cartons-boxes"]],
+    ]);
+    const index = cards.map(card => ({
+      card, name: tokens(card.dataset.name), aliases: tokens(card.dataset.aliases),
+      text: tokens(card.dataset.search),
+    }));
     const apply = () => {
       const search = filters.elements.search.value.trim().toLowerCase();
-      // Match short terms at word starts so “tin” skips “coating” and “printing”.
-      const tokens = (value) => value.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-      const terms = tokens(search);
+      const terms = tokens(search).filter(t => !["custom", "packaging", "for", "with", "and"].includes(t));
       const family = filters.elements.category.value;
       let visible = 0;
-      cards.forEach((card) => {
-        const words = tokens(card.dataset.search);
-        const show =
-          (!family || card.dataset.category === family) &&
-          terms.every((term) =>
-            term.length <= 3
-              ? words.some((word) => word.startsWith(term))
-              : card.dataset.search.includes(term),
-          );
+      const accessory = terms.some(t =>
+        ["label", "cap", "lid", "divider", "sticker", "seal", "closure", "insert", "sleeve"].includes(t)
+      );
+      const labelsOnly = terms.some(t => t === "label" || t === "sticker");
+      const hint = !family && (labelsOnly ? ["labels"] :
+        !accessory && primaryTypes.get(terms.find(t => primaryTypes.has(t))));
+      const ranked = index.map(({card, name, aliases, text}) => {
+        let score = 0;
+        const show = (!family || card.dataset.category === family) &&
+          (!hint || hint.includes(card.dataset.category)) &&
+          terms.every(term => {
+            if (name.includes(term)) score += 10;
+            else if (aliases.includes(term)) score += 6;
+            else if (term === "pouch" && !family) return false;
+            else if (text.includes(term)) score += 3;
+            else if (term.length > 1 && [...name, ...aliases, ...text].some(w => w.startsWith(term))) score++;
+            else return false;
+            return true;
+          });
         card.hidden = !show;
         if (show) visible++;
+        return { card, score };
       });
+      ranked.sort((a,b) => b.score - a.score).forEach(({card}, i) => {
+        if (grid.children[i] !== card) grid.insertBefore(card, grid.children[i]);
+      });
+      empty.querySelector("a").href = search ?
+        "/quote/?format=" + encodeURIComponent(search.slice(0,100)) : "/quote/";
       count.textContent = `${visible} ${visible === 1 ? "example format" : "example formats"}`;
       empty.hidden = visible !== 0;
       const url = new URL(location.href);
@@ -277,10 +336,22 @@
   if (params.get("industry") && !form.elements.details.value)
     form.elements.details.value =
       "Industry: " + params.get("industry").slice(0, 100) + "\n";
-  if (params.has("family") || params.has("industry")) {
+  const requestedFormat = params.get("format")?.trim().slice(0, 160);
+  if (requestedFormat) {
+    const detail = form.elements.details;
+    const note = "Packaging request: " + requestedFormat;
+    if (!detail.value.includes(note) && detail.value.length + note.length < fieldLimits.details)
+      detail.value = (detail.value + "\n" + note).trim();
+    const quantity = form.elements.quantity;
+    if (params.has("units") && (!quantity.value || quantity.value.endsWith(" (planning estimate)")))
+      quantity.value = params.get("units").slice(0, fieldLimits.quantity);
+  }
+  if (params.has("family") || params.has("industry") || requestedFormat) {
     const consumedURL = new URL(location.href);
     consumedURL.searchParams.delete("family");
     consumedURL.searchParams.delete("industry");
+    consumedURL.searchParams.delete("format");
+    consumedURL.searchParams.delete("units");
     history.replaceState(null, "", consumedURL);
   }
 
@@ -316,7 +387,7 @@
         "Select and copy the brief above, then paste it into your email.";
     }
   });
-  form.addEventListener("input", () => {
+  const saveBrief = () => {
     updatePreview();
     try {
       const values = Object.fromEntries(
@@ -329,7 +400,9 @@
     } catch {
       /* Saving is optional; the current brief stays usable. */
     }
-  });
+  };
+  form.addEventListener("input", saveBrief);
+  if (requestedFormat) saveBrief();
   const clearBrief = document.createElement("button");
   clearBrief.type = "button";
   clearBrief.className = "draft-alternative clear-brief";
