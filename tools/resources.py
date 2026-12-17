@@ -3,21 +3,27 @@ from html import escape as e
 from urllib.parse import urlencode
 from articles import ARTICLES
 
-# Keep supplier examples separate from work commissioned through Ludver.
-# Asset key, brand, format, photo width (4:3), photo description.
-PARTNER_SHOWCASE = [
-    ('boleon', 'Boleon', 'Wine Label', 1600,
+# Asset key, brand, format, intrinsic image dimensions and alt text, in display order.
+LUDVER_PROJECTS = [
+    ('boleon', 'Boleon', 'Wine Label', (1600, 1200),
      'A curved wine label with a black upper panel and a bright vermilion band.'),
-    ('royal', 'Royal', 'Presentation Box', 1440,
+    ('royal', 'Royal', 'Presentation Box', (1440, 1080),
      'A cosmetics box with a faceted peach pattern and a crowned monogram on the lid.'),
-    ('dd', 'DD Juice', 'Juice Labels', 1380,
+    ('artika', 'Artika', 'Printed Retail Box', (1200, 1200),
+     'Black retail box for an Artika Sonolok four-pack of acoustic wall panels.'),
+    ('fedon', 'Fedon', 'Pancake Flow Wrap', (554, 554),
+     'Green wrapper with crimped ends around a hazelnut cream pancake.'),
+    ('orika-pouch', 'Orika', 'Resealable Stand-Up Pouch', (1000, 1000),
+     'Red Orika Meat Masala pouch with a white slider closure across the top.'),
+    ('orika-jars', 'Orika', 'Seasoning Jars', (2000, 2000),
+     'Three Mexican seasoning jars with lime-green caps and illustrated labels.'),
+    ('dd', 'DD Juice', 'Juice Labels', (1380, 1035),
      'Two juice label designs shown side by side with illustrations of hibiscus and ginger.'),
-    ('tiramisu', 'Tiramisu Factory', 'Dessert Label', 1600,
+    ('tiramisu', 'Tiramisu Factory', 'Dessert Label', (1600, 1200),
      'A chocolate brown dessert label showing a jar of tiramisu surrounded by biscuit crumbs.'),
-    ('pinaq', 'Piñaq', 'Printed Sheets', 1600,
+    ('pinaq', 'Piñaq', 'Printed Sheets', (1600, 1200),
      'A fan of white sheets printed with pink pineapples, cocktail glasses and palm trees.'),
 ]
-LUDVER_PROJECTS = []
 
 MINIMUMS = [
     ('Corrugated mailer boxes',2500,28,'Inside print, board grade and special cuts'),
@@ -79,42 +85,23 @@ def request(title, copy, topic=''):
 def advice(title, text):
     return f'<div class="advice"><h2>{e(title)}</h2><p>{e(text)}</p></div>'
 
-def portfolio_grid(entries):
+def render_portfolio():
     cards = []
-    for key, brand, product, width, description in entries:
-        src = '/assets/portfolio/' + e(key)
-        loading = 'eager' if len(cards) < 2 else 'lazy'
+    for key, brand, product, (width, height), description in LUDVER_PROJECTS:
+        loading = 'eager' if len(cards) < 3 else 'lazy'
         cards.append(f"""<figure>
-          <img class="work-photo" src="{src}.webp" width="{width}" height="{width*3//4}"
+          <img class="work-photo" src="/assets/portfolio/{e(key)}.webp" width="{width}" height="{height}"
                loading="{loading}" alt="{e(description)}">
           <figcaption><strong>{e(brand)}</strong><span>{e(product)}</span></figcaption>
         </figure>""")
-    return '<div class="portfolio-grid">' + ''.join(cards) + '</div>'
-
-def render_portfolio():
-    projects = portfolio_grid(LUDVER_PROJECTS) if LUDVER_PROJECTS else """<p>We’ll share projects commissioned through Ludver here as clients approve them for publication.</p>"""
     return f"""
-    <div class="wrap portfolio-head">
-        <h1>Portfolio</h1>
-        <nav aria-label="Portfolio sections">
-            <a href="#partners">Partner showcase <span aria-hidden="true">↓</span></a>
-            <a href="#projects">Ludver projects <span aria-hidden="true">↓</span></a>
-        </nav>
-    </div>
-    <div class="wrap work">
-        <section id="partners" class="rule" aria-labelledby="partner-title">
-            <div class="work-heading">
-                <h2 id="partner-title">Manufacturing Partner Showcase</h2>
-                <p>Selected packaging samples from our manufacturing partners.</p>
-            </div>
-            {portfolio_grid(PARTNER_SHOWCASE)}
-        </section>
-        <section id="projects" class="rule" aria-labelledby="project-title">
-            <h2 id="project-title">Ludver Projects</h2>
-            {projects}
+    <section class="wrap work" id="projects" aria-labelledby="project-title">
+        <div class="portfolio-head">
+            <h1 id="project-title">Ludver Projects</h1>
             <a class="btn" href="/quote/?mode=match">Match my packaging</a>
-        </section>
-    </div>"""
+        </div>
+        <div class="portfolio-grid">{''.join(cards)}</div>
+    </section>"""
 
 def minimums():
     rows=''.join(f'<tr><th scope="row">{name}</th><td>{n:,}</td><td>~{days} days</td><td>{drivers}</td></tr>' for name,n,days,drivers in MINIMUMS)
@@ -162,7 +149,7 @@ def article_card(article):
 def build_resources(layout, crumbs, intro, product_card, products):
     by_id={p['id'][3:]:(c,p) for c,p in products}
     for slug,title,heading,desc,body in [
-        ('portfolio','Portfolio','Portfolio','Explore wine, juice and dessert labels, printed sheets and cosmetics packaging from Ludver’s manufacturing partners.', render_portfolio()),
+        ('portfolio','Portfolio','Portfolio','Explore Ludver packaging projects, from printed labels and flow wraps to resealable pouches, seasoning jars and retail boxes.', render_portfolio()),
         ('faq','FAQ','Frequently asked questions','Planning a first order or switching a component? Here’s how to start, what to share and what we’ll confirm with you.',
          '<div class="wrap questions">'+''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(QUESTIONS))+'</div>'+request('Still have a question?', 'Tell us what you’re packing and where you’re getting stuck.')),
         ('minimums-by-product','Minimums by Product','Minimums by product','Plan your first order by design. Compare starting quantities, estimate a full run and see where a simpler specification could bring the minimum down.',minimums()),

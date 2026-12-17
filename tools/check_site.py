@@ -112,11 +112,12 @@ for f in pages:
  for route in ('faq','minimums-by-product','articles','portfolio','china-vs-usa-manufacturing'):
   assert f'href="/{route}/"' in f.read_text().split('<footer')[1]
 portfolio=(ROOT/'portfolio/index.html').read_text().split('<main',1)[1].split('</main>',1)[0]
-for section in ('partners', 'projects'):
- assert f'href="#{section}"' in portfolio and f'<section id="{section}"' in portfolio
+assert 'id="projects"' in portfolio and '>Ludver Projects</h1>' in portfolio
+assert 'id="partners"' not in portfolio and 'partner showcase' not in portfolio.lower()
+assert 'href="/quote/?mode=match"' in portfolio
 images=re.findall(r'src="/assets/portfolio/([^"]+\.webp)"',portfolio)
 captions=re.findall(r'<figcaption><strong>[^<]+</strong><span>[^<]+</span></figcaption>',portfolio)
-assert len(captions)==len(images)==portfolio.count('<figure>')>0
+assert len(captions)==len(images)==len(set(images))==portfolio.count('<figure>')>0
 assert set(images)=={f.name for f in (ROOT/'assets/portfolio').glob('*.webp')}
 assert '.jpg' not in portfolio.lower() and 'download' not in portfolio
 assert (ROOT/'minimums-by-product/index.html').read_text().count('data-units=')==8

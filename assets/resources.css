@@ -11,49 +11,34 @@
 .footer-grid a:not(.site-brand), .footer-grid p { font-size: 13px; }
 .search-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 10px 0; font-size: 13px; color: var(--quiet); }
 .search-examples a { padding-block: 6px; color: var(--forest); text-underline-offset: 4px; }
-.portfolio-head, .portfolio-head nav, .work-heading, .portfolio-grid figcaption {
+.portfolio-head, .portfolio-grid figcaption {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
-.portfolio-head { padding-block: 26px 42px; align-items: baseline; }
-.portfolio-head h1 { font-size: clamp(60px, 7vw, 96px); margin: 0; }
-.portfolio-head nav { gap: 24px; font-size: 13px; color: var(--forest); }
-.portfolio-head a { padding-block: 10px; text-underline-offset: 5px; text-decoration-color: var(--sage); }
-.portfolio-head a:hover { text-decoration-color: currentColor; }
-.portfolio-head span { margin-left: 4px; }
-.work section { padding-block: 34px 60px; }
-.work h2 { font-size: clamp(29px, 3vw, 42px); margin: 0; text-wrap: balance; }
-.work p { color: var(--quiet); font-size: 15px; margin: 0; }
-.work-heading { margin-bottom: 28px; }
-.work-heading p { max-width: 34ch; }
-.portfolio-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 36px 24px; }
-.portfolio-grid figure { grid-column: span 2; margin: 0; }
-.portfolio-grid figure:nth-child(-n+2) { grid-column: span 3; }
-.portfolio-grid .work-photo { width: 100%; height: auto; display: block; background: var(--soft); }
+.portfolio-head { padding-block: 26px 42px; }
+.portfolio-head h1 { font-size: clamp(48px, 6vw, 86px); margin: 0; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; padding-bottom: 72px; }
+.portfolio-grid figure { margin: 0; }
+.portfolio-grid .work-photo { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: white; }
+.portfolio-grid img[src$="/orika-pouch.webp"] { object-fit: contain; padding: 3%; }
+.portfolio-grid img[src$="/fedon.webp"] { object-position: 50% 41%; }
+.portfolio-grid img[src$="/artika.webp"] { object-position: 50% 60%; }
+.portfolio-grid img[src$="/orika-jars.webp"] { object-position: 50% 58%; }
 .portfolio-grid figcaption { min-height: 68px; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
 .portfolio-grid figcaption strong { color: var(--forest); font: 400 clamp(22px, 2vw, 29px)/1.15 Georgia, serif; letter-spacing: -.03em; }
 .portfolio-grid figcaption span { color: var(--quiet); text-align: right; }
-.work #projects { padding-block: 50px 72px; }
-.work #projects p { max-width: 52ch; margin-top: 16px; }
-.work #projects .btn, .work #projects .portfolio-grid { margin-top: 24px; }
-@media (max-width: 960px) {
-  .work-heading, .portfolio-head { flex-direction: column; align-items: start; gap: 12px; }
-  .work-heading p { max-width: none; }
+@media (max-width: 1040px) {
   .portfolio-grid { gap: 24px 16px; }
   .portfolio-grid figcaption { font-size: 14px; gap: 10px; }
 }
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .portfolio-grid figure:nth-child(n) { grid-column: span 1; }
 }
 @media (max-width: 640px) {
-  .portfolio-head { padding-block: 16px 26px; }
-  .portfolio-head nav { flex-wrap: wrap; gap: 0 20px; }
-  .work section, .work #projects { padding-block: 28px 42px; }
-  .work-heading { margin-bottom: 20px; }
-  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-head { padding-block: 16px 26px; flex-direction: column; align-items: flex-start; }
+  .portfolio-grid { grid-template-columns: 1fr; padding-bottom: 42px; }
   .portfolio-grid figcaption { min-height: 60px; }
 }
 .story-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 58px 38px; padding-bottom: 72px; }

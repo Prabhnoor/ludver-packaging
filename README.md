@@ -45,7 +45,7 @@ The 2026 collection uses editorial dates only. Edit the ten records in `tools/ar
 
 ## Portfolio
 
-In `tools/resources.py`, keep supplier samples in `PARTNER_SHOWCASE` and direct commissions in `LUDVER_PROJECTS`. Check publication rights and credits before publishing. Use a 4:3 photo under `assets/portfolio/` named `key.webp`. Enter the brand, format, photo width and descriptive alt text. Captions use plain text. The first two entries lead the grid on desktop.
+Add projects in display order to `LUDVER_PROJECTS` in `tools/resources.py`. Store the WebP as `assets/portfolio/key.webp`. Include the brand, format, intrinsic width and height, and alt text. The gallery uses 4:3 frames. Check that square photos show the entire package on mobile and desktop before publishing.
 
 The eight order-planner quantities are per-design benchmarks from [Paking Duck](https://www.pakingduck.com/low-moq-custom-packaging). Keep attribution and qualification until Ludver issues its own confirmed minimums and lead times. Change the single MINIMUMS list for both the table and planner. Country choices vary by format. Do not use editorial concepts as production proof.
 
