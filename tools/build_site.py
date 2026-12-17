@@ -89,7 +89,8 @@ def layout(path, title, description, body, active='packaging', image=None, noind
     canonical = 'https://ludver.com' + path
     # Use one brand card for shared links, regardless of the on-page product image.
     image = '/assets/ludver-share-logo-v1.png'
-    html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F5F1E8"><meta name="color-scheme" content="light"><title>{e(title)} | Ludver Packaging</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)} | Ludver Packaging"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Ludver Packaging"><meta property="og:image" content="https://ludver.com{image}"><meta property="og:image:secure_url" content="https://ludver.com{image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ludver Packaging logo — Trusted supply. Brighter tomorrow."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ludver.com{image}"><meta name="twitter:image:alt" content="Ludver Packaging logo — Trusted supply. Brighter tomorrow."><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/styles.css?v={VERSION}"><link rel="stylesheet" href="/assets/catalogue.css?v={VERSION}"><link rel="stylesheet" href="/assets/resources.css?v={VERSION}"><script src="/site-config.js?v={VERSION}" defer></script><script src="/assets/catalogue-data.js?v={VERSION}" defer></script><script src="/assets/request-core.js?v={VERSION}" defer></script><script src="/assets/site.js?v={VERSION}" defer></script>{'<meta name="robots" content="noindex,follow">' if noindex else ''}</head><body id="top">{header(active, path)}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
+    home_styles = '<link rel="stylesheet" href="/assets/featured.css?v=1">' if path == '/' else ''
+    html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F5F1E8"><meta name="color-scheme" content="light"><title>{e(title)} | Ludver Packaging</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)} | Ludver Packaging"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Ludver Packaging"><meta property="og:image" content="https://ludver.com{image}"><meta property="og:image:secure_url" content="https://ludver.com{image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ludver Packaging logo — Trusted supply. Brighter tomorrow."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ludver.com{image}"><meta name="twitter:image:alt" content="Ludver Packaging logo — Trusted supply. Brighter tomorrow."><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/styles.css?v={VERSION}"><link rel="stylesheet" href="/assets/catalogue.css?v={VERSION}"><link rel="stylesheet" href="/assets/resources.css?v={VERSION}">{home_styles}<script src="/site-config.js?v={VERSION}" defer></script><script src="/assets/catalogue-data.js?v={VERSION}" defer></script><script src="/assets/request-core.js?v={VERSION}" defer></script><script src="/assets/site.js?v={VERSION}" defer></script>{'<meta name="robots" content="noindex,follow">' if noindex else ''}</head><body id="top">{header(active, path)}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
     dest = ROOT / ('404.html' if path == '/404.html' else path.lstrip('/') + 'index.html')
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html + '\n')
@@ -138,9 +139,35 @@ def industry_cards():
         out.append(f'<article class="industry-tile"><span class="eyebrow">0{n+1} / {e(i["name"])}</span><h3>{e(i["headline"])}</h3><p>{e(i["description"])}</p><a class="project-link" href="/industries/{i["id"]}/">Explore the application{arrow()}</a></article>')
     return '<div class="industry-grid">'+''.join(out)+'</div>'
 
+# Keep the homepage selection independent of the catalogue's family order.
+FEATURED = {
+    'LD-T08': 'Double‑lid tea caddy',
+    'LD-G10': 'Glass oil bottle',
+    'LD-F07': 'Gusseted coffee bag',
+    'LD-P06': 'PET spice shaker',
+    'LD-B05': 'Paperboard sleeve',
+    'LD-R08': 'Multi‑slab mailer',
+}
+
+def featured_packaging():
+    by_id = {p['id']:(c,p) for c,p in PRODUCTS}
+    tiles = []
+    for ref, label in FEATURED.items():
+        c, p = by_id[ref]
+        tiles.append(f'''<a class="spotlight-item" href="{product_url(p)}" aria-label="{e(label)}">
+        <div class="spotlight-image">{photo(c,p)}</div>
+        <div class="spotlight-label"><span>{e(c['shortTitle'])}</span>{arrow()}</div>
+        <h3>{e(label)}</h3></a>''')
+    return f'''<section id="featured" class="spotlight rule" aria-labelledby="featured-heading">
+    <div class="wrap spotlight-layout"><h2 id="featured-heading">Featured packaging.</h2>
+    <div class="spotlight-grid">{''.join(tiles)}</div>
+    <a class="project-link" href="/packaging/">Explore all {len(PRODUCTS)} formats{arrow()}</a>
+    </div></section>'''
+
 def build():
     hero = (ROOT/'site-source/home-hero.html').read_text()
-    body = hero + '<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The packaging catalogue</p><h2>More possibilities.<br>One clear plan.</h2></div><div><p>Explore glass, plastic and tin containers, flexible packs, cartons and the components that bring them together. Start with an example format and make it fit your product.</p><a class="project-link" href="/packaging/">Browse all '+str(len(PRODUCTS))+' formats'+arrow()+'</a></div></div><div class="category-grid home-families">'+''.join(category_card(c) for c in CATEGORIES)+'</div></div></section>'
+    body = hero + featured_packaging()
+    body += '<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The packaging catalogue</p><h2>Browse by category.</h2></div><p>Explore glass, plastic and tin containers, flexible packs, cartons and the components that bring them together.</p></div><div class="category-grid home-families">'+''.join(category_card(c) for c in CATEGORIES)+'</div></div></section>'
     body += '<section class="section dark"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Packaging for your industry</p><h2>Built around<br>the way you work.</h2></div><p>From the filling line to the finished parcel, begin with the requirements that matter to your product and operation.</p></div>'+industry_cards()+'</div></section>'
     body += '<section class="section"><div class="wrap section-head"><div><p class="eyebrow">From brief to repeat supply</p><h2>Clear before<br>production begins.</h2></div><div><p>Define the job. Work through materials and samples. Confirm the specification and commercial details, then coordinate production and direct delivery.</p><a class="project-link" href="/how-we-work/">See how we work'+arrow()+'</a></div></div></section>'+cta()
     layout('/', 'Designed around your product. Manufactured by Ludver.', 'Request a factory-direct quote for custom glass, plastic and tin containers, printed pouches, cartons, labels and protective packaging.', body, 'home')

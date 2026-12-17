@@ -105,5 +105,10 @@ for f in pages:
   assert f'href="/{route}/"' in f.read_text().split('<footer')[1]
 assert (ROOT/'minimums-by-product/index.html').read_text().count('data-units=')==8
 assert all(country in (ROOT/'faq/index.html').read_text() for country in ('China','Vietnam','Malaysia','India','Canada','USA'))
-assert 'Request a factory-direct quote' in (ROOT/'index.html').read_text()
+home=(ROOT/'index.html').read_text()
+assert 'Request a factory-direct quote' in home
+featured=re.findall(r'class="spotlight-item" href="/formats/([^/]+)/"',home)
+assert len(set(featured))==len(featured)==6
+assert len({c['id'] for c in data['categories'] for item in c['products'] if item['slug'] in featured})==6
+assert home.index('class="rule principles"') < home.index('id="featured"') < home.index('category-grid home-families')
 print('PASS: 98 pages, 97 sitemap entries, grouped menus with eight links plus full catalogue, 64 formats, 73 catalogue images, local links, brand cards and Pages files.')

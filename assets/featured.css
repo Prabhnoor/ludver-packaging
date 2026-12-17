@@ -1,0 +1,62 @@
+/* Six direct routes into the catalogue, immediately below the homepage benefits. */
+.spotlight {
+  padding-block: 56px 64px;
+  background: #fffdf8;
+}
+.spotlight-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-areas: "headline browse" "formats formats";
+  align-items: center;
+  gap: 30px 22px;
+}
+.spotlight h2 { grid-area: headline; color: var(--forest); }
+.spotlight .project-link { grid-area: browse; }
+.spotlight-grid {
+  grid-area: formats;
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 30px 18px;
+}
+.spotlight-item { color: var(--forest); text-decoration: none; }
+.spotlight-image { background: #eee6d8; overflow: hidden; }
+.spotlight-image img { display: block; width: 100%; height: auto; }
+.spotlight-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  margin-top: 13px;
+}
+.spotlight-label span:last-child { font-size: 16px; color: var(--forest); line-height: 1; }
+.spotlight-item h3 {
+  margin: 7px 0 0;
+  font: 400 clamp(18px,1.48vw,21px)/1.16 Georgia,serif;
+  letter-spacing: -.025em;
+}
+.spotlight-item:is(:focus-visible,:hover) h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .spotlight-image img { transition: transform 240ms ease-out; }
+  .spotlight-item:hover img { transform: scale(1.04); }
+}
+@media (max-width: 1100px) {
+  .spotlight-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .spotlight-item h3 { font-size: 22px; }
+}
+@media (max-width: 680px) {
+  .spotlight { padding-block: 38px 25px; }
+  .spotlight-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "headline" "formats" "browse"; row-gap: 22px; }
+  .spotlight-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 14px; }
+  .spotlight h2 { font-size: clamp(30px,9.5vw,39px); }
+  .spotlight-item h3 { font-size: clamp(17px,4.8vw,21px); }
+  .spotlight .project-link { justify-self: start; }
+  .spotlight-label { margin-top: 10px; font-size: 9px; }
+}
