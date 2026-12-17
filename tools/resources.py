@@ -3,8 +3,22 @@ from html import escape as e
 from urllib.parse import urlencode
 from articles import ARTICLES
 
-# Add approved projects here in display order. All copy and image descriptions are required.
-PORTFOLIO = []  # dict(title, sector, image, alt, brief, solution, formats)
+# Keep supplier examples separate from work commissioned through Ludver.
+# Asset key, brand, format, photo width (4:3), photo description.
+PARTNER_SHOWCASE = [
+    ('boleon', 'Boleon', 'Wine Label', 1600,
+     'A curved wine label with a black upper panel and a bright vermilion band.'),
+    ('royal', 'Royal', 'Presentation Box', 1440,
+     'A cosmetics box with a faceted peach pattern and a crowned monogram on the lid.'),
+    ('dd', 'DD Juice', 'Juice Labels', 1380,
+     'Two juice label designs shown side by side with illustrations of hibiscus and ginger.'),
+    ('tiramisu', 'Tiramisu Factory', 'Dessert Label', 1600,
+     'A chocolate brown dessert label showing a jar of tiramisu surrounded by biscuit crumbs.'),
+    ('pinaq', 'Piñaq', 'Printed Sheets', 1600,
+     'A fan of white sheets printed with pink pineapples, cocktail glasses and palm trees.'),
+]
+LUDVER_PROJECTS = []
+
 MINIMUMS = [
     ('Corrugated mailer boxes',2500,28,'Inside print, board grade and special cuts'),
     ('Folding cartons',2500,28,'Board stock, foil and multiple finishes'),
@@ -65,13 +79,42 @@ def request(title, copy, topic=''):
 def advice(title, text):
     return f'<div class="advice"><h2>{e(title)}</h2><p>{e(text)}</p></div>'
 
+def portfolio_grid(entries):
+    cards = []
+    for key, brand, product, width, description in entries:
+        src = '/assets/portfolio/' + e(key)
+        loading = 'eager' if len(cards) < 2 else 'lazy'
+        cards.append(f"""<figure>
+          <img class="work-photo" src="{src}.webp" width="{width}" height="{width*3//4}"
+               loading="{loading}" alt="{e(description)}">
+          <figcaption><strong>{e(brand)}</strong><span>{e(product)}</span></figcaption>
+        </figure>""")
+    return '<div class="portfolio-grid">' + ''.join(cards) + '</div>'
+
 def render_portfolio():
-    if not PORTFOLIO:
-        return '<div class="portfolio-empty wrap rule"><p class="eyebrow">Selected work</p><h2>Project gallery coming soon.</h2>'+link('/packaging/','Explore packaging')+'</div>'
-    return '<div class="wrap portfolio-grid">'+''.join(
-        f"""<article><img src="{e(x['image'])}" width="1200" height="900" loading="lazy" alt="{e(x['alt'])}">
-        <p class="eyebrow">{e(x['sector'])}</p><h2>{e(x['title'])}</h2><p>{e(x['brief'])}</p>
-        <p>{e(x['solution'])}</p><p class="micro">{e(x['formats'])}</p></article>""" for x in PORTFOLIO)+'</div>'
+    projects = portfolio_grid(LUDVER_PROJECTS) if LUDVER_PROJECTS else """<p>We’ll share projects commissioned through Ludver here as clients approve them for publication.</p>"""
+    return f"""
+    <div class="wrap portfolio-head">
+        <h1>Portfolio</h1>
+        <nav aria-label="Portfolio sections">
+            <a href="#partners">Partner showcase <span aria-hidden="true">↓</span></a>
+            <a href="#projects">Ludver projects <span aria-hidden="true">↓</span></a>
+        </nav>
+    </div>
+    <div class="wrap work">
+        <section id="partners" class="rule" aria-labelledby="partner-title">
+            <div class="work-heading">
+                <h2 id="partner-title">Manufacturing Partner Showcase</h2>
+                <p>Selected packaging samples from our manufacturing partners.</p>
+            </div>
+            {portfolio_grid(PARTNER_SHOWCASE)}
+        </section>
+        <section id="projects" class="rule" aria-labelledby="project-title">
+            <h2 id="project-title">Ludver Projects</h2>
+            {projects}
+            <a class="btn" href="/quote/?mode=match">Match my packaging</a>
+        </section>
+    </div>"""
 
 def minimums():
     rows=''.join(f'<tr><th scope="row">{name}</th><td>{n:,}</td><td>~{days} days</td><td>{drivers}</td></tr>' for name,n,days,drivers in MINIMUMS)
@@ -119,7 +162,7 @@ def article_card(article):
 def build_resources(layout, crumbs, intro, product_card, products):
     by_id={p['id'][3:]:(c,p) for c,p in products}
     for slug,title,heading,desc,body in [
-        ('portfolio','Portfolio','Portfolio','Selected work from Ludver Packaging. Explore formats from the catalogue while we prepare the gallery.', render_portfolio()),
+        ('portfolio','Portfolio','Portfolio','Explore wine, juice and dessert labels, printed sheets and cosmetics packaging from Ludver’s manufacturing partners.', render_portfolio()),
         ('faq','FAQ','Frequently asked questions','Planning a first order or switching a component? Here’s how to start, what to share and what we’ll confirm with you.',
          '<div class="wrap questions">'+''.join(f'<details{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(QUESTIONS))+'</div>'+request('Still have a question?', 'Tell us what you’re packing and where you’re getting stuck.')),
         ('minimums-by-product','Minimums by Product','Minimums by product','Plan your first order by design. Compare starting quantities, estimate a full run and see where a simpler specification could bring the minimum down.',minimums()),
@@ -128,9 +171,7 @@ def build_resources(layout, crumbs, intro, product_card, products):
          '<div class="wrap rule journal"><p class="eyebrow">2026 collection · Editorial dates</p><div class="story-grid">'+''.join(article_card(a) for a in reversed(ARTICLES))+'</div></div>'+request('Have a project in mind?', 'Bring a sample, a target quantity or a question from one of our guides.'))
     ]:
         first=crumbs([(title,None)])
-        if slug=='portfolio':
-            first+='<div class="wrap portfolio-head"><p class="eyebrow">Ludver Packaging</p><h1>Portfolio</h1></div>'
-        else:
+        if slug != 'portfolio':
             first+=intro('Ludver resources',heading,desc)
         layout('/'+slug+'/',title,desc,first+body,slug)
 

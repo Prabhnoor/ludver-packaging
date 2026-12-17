@@ -111,6 +111,14 @@ for f in pages:
  assert resources.count('href="/articles/"')==1,f
  for route in ('faq','minimums-by-product','articles','portfolio','china-vs-usa-manufacturing'):
   assert f'href="/{route}/"' in f.read_text().split('<footer')[1]
+portfolio=(ROOT/'portfolio/index.html').read_text().split('<main',1)[1].split('</main>',1)[0]
+for section in ('partners', 'projects'):
+ assert f'href="#{section}"' in portfolio and f'<section id="{section}"' in portfolio
+images=re.findall(r'src="/assets/portfolio/([^"]+\.webp)"',portfolio)
+captions=re.findall(r'<figcaption><strong>[^<]+</strong><span>[^<]+</span></figcaption>',portfolio)
+assert len(captions)==len(images)==portfolio.count('<figure>')>0
+assert set(images)=={f.name for f in (ROOT/'assets/portfolio').glob('*.webp')}
+assert '.jpg' not in portfolio.lower() and 'download' not in portfolio
 assert (ROOT/'minimums-by-product/index.html').read_text().count('data-units=')==8
 assert all(country in (ROOT/'faq/index.html').read_text() for country in ('China','Vietnam','Malaysia','India','Canada','USA'))
 home=(ROOT/'index.html').read_text()
