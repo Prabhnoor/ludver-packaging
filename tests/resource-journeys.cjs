@@ -15,7 +15,7 @@ const assert = require("node:assert/strict");
       const visible = page.locator(".product-card:visible h3");
       for (const [query, expected] of [
         ["glass jars", /glass jar/i], ["coffee bag", /degassing valve/i],
-        ["spice jar", /spice jar/i], ["card slab", /slab mailer/i],
+        ["spice jar", /spice jar/i], ["card slab", /slab (cradle|compartment mailer)/i],
         ["aluminum tin", /aluminium/i], ["mason jar", /mason/i],
         ["doypack", /stand-up/i], ["polymailer", /poly mailer/i],
         ["zipper pouch", /zipper/i], ["sticker", /label/i],

@@ -60,7 +60,7 @@ ARTICLES = [
 ('packaging-trading-cards-graded-collectibles','slab-protection','03 September 2026','Protection',
 'Packaging for trading cards and graded collectibles',
 'Work outward from the case. A graded slab needs space for its sleeve, support at the edges and a way to lift it out without dragging it across the insert.',
-'A collectible card in a clear case and fitted insert inside a kraft mailer','R06 R07 R08',
+'A collectible card in a clear case and fitted insert inside a kraft mailer','R07 R08 R01',
 'How many cases travel in a typical order?',
 [
 ('Build a size set','Measure the smallest and largest holders in your actual order mix. Include raised edges, protective sleeves and resealable flaps. Record thickness separately. Even a small change can affect how high a stack sits under the lid.'),

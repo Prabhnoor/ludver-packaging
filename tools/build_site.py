@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'catalogue-data.json').read_text())
 CATEGORIES = DATA['categories']
 PRODUCTS = [(c, p) for c in CATEGORIES for p in c['products']]
-VERSION = 'ludver-catalogue-63-20261217'
+VERSION = 'ludver-catalogue-62-20261217'
 PAGES = []
 CONFIG_SOURCE = (ROOT / 'site-config.js').read_text()
 ENQUIRY_ADDRESS = re.search(r'enquiryAddress:\s*"([^"]+)"', CONFIG_SOURCE).group(1)
@@ -27,8 +27,11 @@ def cat_url(c):
 def product_url(p):
     return '/formats/' + p['slug'] + '/'
 
+def image_slug(p):
+    return p.get('imageSlug', p['slug'])
+
 def photo(c, p=None, eager=False):
-    name = p['slug'] if p else 'category-' + c['id']
+    name = image_slug(p) if p else 'category-' + c['id']
     label = p['name'] if p else c['title']
     priority = ' fetchpriority="high"' if eager else ''
     return f'<img src="/assets/catalogue/{e(name)}.webp" alt="Illustrative packaging concept: {e(label.lower())}" width="640" height="640" loading="{"eager" if eager else "lazy"}" decoding="async"{priority}>'
@@ -52,7 +55,7 @@ def packaging_menu(path, active):
             current = ' aria-current="page"'
         elif any(path == product_url(p) for p in c['products']):
             current = ' aria-current="true"'
-        thumbnail = c['products'][0]['slug']
+        thumbnail = image_slug(c['products'][0])
         label = container_labels.get(c['id'], c['title'])
         entries = containers if c['id'] in container_labels else standalone
         entries.append(f'<a href="{cat_url(c)}"{current}><img src="/assets/catalogue/{e(thumbnail)}.webp" width="48" height="48" loading="lazy" alt="">{e(label)}</a>')
@@ -192,7 +195,7 @@ def build():
             body+='<section class="section muted-section"><div class="wrap two-column"><div><p class="eyebrow">Application & materials</p><h2>Consider the<br>whole pack.</h2></div><div><h3>Applications to discuss</h3>'+bullet_list(p['applications'])+'<h3>Material</h3><p class="body-copy">'+e(p['material'])+'</p>'+sample_guidance(p)+'</div></div></section>'
             related=related_formats(c,p,PRODUCTS)
             body+='<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Pairings & alternatives</p><h2>Build your packaging set.</h2></div><div><p>Explore these formats together. We’ll check dimensions, fit and materials with you before production.</p><a class="project-link" href="'+cat_url(c)+'">All '+e(c['title'].lower())+arrow()+'</a></div></div><div class="product-grid related-grid">'+''.join(product_card(k,x) for k,x in related)+'</div></div></section>'
-            layout(product_url(p),p['name'],p['summary'].split('. ')[0]+'.',body,image='/assets/catalogue/'+p['slug']+'.webp')
+            layout(product_url(p),p['name'],p['summary'].split('. ')[0]+'.',body,image='/assets/catalogue/'+image_slug(p)+'.webp')
 
     body=crumbs([('Industries',None)])+page_intro('Packaging for your industry','Start with<br>your application.','Packaging works best when product, process and delivery requirements are considered together.')+'<section class="section rule"><div class="wrap"><h2 class="visually-hidden">Explore applications</h2>'+industry_cards()+'</div></section>'+cta()
     layout('/industries/','Packaging by industry','Packaging for food manufacturers, co-packers, beauty and home brands, consumer products and fulfillment operations.',body,'industries')

@@ -3,6 +3,22 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // A failed lazy image can remain broken after a transient request failure.
+  // Give local catalogue photos one fresh request, including failures before defer ran.
+  const retryPhoto = (img) => {
+    if (!(img instanceof HTMLImageElement) || !img.getAttribute("src")?.startsWith("/assets/catalogue/")) return;
+    const url = new URL(img.src);
+    if (url.searchParams.has("retry")) return;
+    url.searchParams.set("retry", "1");
+    setTimeout(() => {
+      if (img.isConnected && !img.naturalWidth) img.src = url.pathname + url.search;
+    }, 350);
+  };
+  document.addEventListener("error", (event) => retryPhoto(event.target), true);
+  document.querySelectorAll('img[src^="/assets/catalogue/"]').forEach((img) => {
+    if (img.complete && !img.naturalWidth) retryPhoto(img);
+  });
+
   const menu = document.querySelector(".page-nav");
   const menuToggle = document.querySelector(".menu-toggle");
   const packaging = menu?.querySelector(".packaging-menu");
@@ -437,7 +453,7 @@
       const row = document.createElement("article");
       row.className = "request-item";
       const image = document.createElement("img");
-      image.src = "/assets/catalogue/" + product.slug + ".webp";
+      image.src = "/assets/catalogue/" + (product.imageSlug || product.slug) + ".webp";
       image.alt = "";
       image.width = 72;
       image.height = 72;

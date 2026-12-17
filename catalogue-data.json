@@ -761,20 +761,10 @@
           "quoteQuestions": ["What are the packed dimensions including folds?", "How much opacity is needed?", "Do customers use the bag for returns?"]
         },
         {
-          "id": "LD-R06",
-          "aliases": "card slab graded collectible trading baseball sport tcg box shipping cardboard protective",
-          "slug": "slab-mailer",
-          "name": "Graded card slab mailer",
-          "summary": "A corrugated mailer with a fitted insert to hold a graded card case in place. Check corner clearance with the largest slab and its sleeve.",
-          "material": "Corrugated board with a fitted foam or folded board insert",
-          "applications": ["Trading cards", "Encapsulated collectibles"],
-          "options": ["One or multiple slab cavities", "Finger notch and insert depth", "Exterior board and interior print"],
-          "quoteQuestions": ["What is the largest sleeved case you ship?", "How many slabs travel in each parcel?", "Which areas must stay clear of contact?"]
-        },
-        {
           "id": "LD-R07",
           "aliases": "card graded trading slab insert corrugated cardboard paperboard foam alternative collectible holder tray",
           "slug": "slab-cradle",
+          "imageSlug": "folded-board-cradle",
           "name": "Folded board slab cradle",
           "summary": "A folded board insert that supports a graded card case at its edges. Size the rails around the protective sleeve and leave space to lift the slab out.",
           "material": "Die-cut and scored paperboard or fine-flute corrugated board",
