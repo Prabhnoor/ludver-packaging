@@ -6,11 +6,14 @@ from collections import Counter
 import json,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 class Page(HTMLParser):
- def __init__(self):super().__init__();self.ids=[];self.links=[];self.assets=[];self.h1=0;self.canonical=[];self.meta={};self.menu_links=[];self.in_panel=False
+ def __init__(self):super().__init__();self.ids=[];self.links=[];self.assets=[];self.h1=0;self.canonical=[];self.meta={};self.menu_links=[];self.in_panel=False;self.in_group=False;self.container_links=[]
  def handle_starttag(self,tag,attrs):
   a=dict(attrs)
   if tag=='details' and 'packaging-menu' in a.get('class','').split():self.in_panel=True
-  if self.in_panel and tag=='a':self.menu_links.append(a.get('href'))
+  if self.in_panel and tag=='div' and a.get('aria-labelledby')=='containers-heading':self.in_group=True
+  if self.in_panel and tag=='a':
+   self.menu_links.append(a.get('href'))
+   if self.in_group:self.container_links.append(a.get('href'))
   if tag=='meta':self.meta.setdefault(a.get('property') or a.get('name'),[]).append(a.get('content'))
   if 'id' in a:self.ids.append(a['id'])
   if tag=='h1':self.h1+=1
@@ -23,6 +26,7 @@ class Page(HTMLParser):
    if a.get('rel')=='canonical':self.canonical.append(a['href'])
    elif a.get('rel') in ['stylesheet','icon']:self.assets.append(a['href'])
  def handle_endtag(self,tag):
+  if tag=='div':self.in_group=False
   if tag=='details':self.in_panel=False
 pages={}
 for file in ROOT.rglob('*.html'):
@@ -56,10 +60,12 @@ assert len(pages)==55,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
 assert len(data['categories'])==9 and len(products)==36
 assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==45
-expected_menu=['/packaging/']+['/packaging/'+c['id']+'/' for c in data['categories']]
-assert len(set(expected_menu))==10 and '/packaging/tin-containers/' in expected_menu
+container_urls=['/packaging/'+slug+'/' for slug in ('glass-containers','plastic-containers','tin-containers','closures-seals')]
+expected_menu=['/packaging/']+container_urls+['/packaging/'+slug+'/' for slug in ('pouches-rollstock','cartons-boxes','labels','protective-packaging')]
+assert 'https://ludver.com/packaging/warehouse-supplies/' in urls
 for file,page in pages.items():
- assert page.menu_links==expected_menu,('Packaging menu differs from catalogue',file)
+ assert 'containers-heading' in page.ids and page.container_links==container_urls,('Containers group',file)
+ assert page.menu_links==expected_menu,('Packaging menu',file)
 assert len({p['id'] for p in products})==len(products)
 assert len({p['slug'] for p in products})==len(products)
 assert set(urls)=={p.canonical[0] for f,p in pages.items() if f.name!='404.html'}
@@ -67,4 +73,4 @@ assert (ROOT/'CNAME').read_text().strip()=='ludver.com' and (ROOT/'.nojekyll').i
 share_image=(ROOT/'assets/ludver-share-logo-v1.png').read_bytes()
 assert share_image[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(share_image[16:20],'big')==1200 and int.from_bytes(share_image[20:24],'big')==630,'Share logo dimensions'
 assert not any('Triumph' in f.read_text() or '$500k' in f.read_text() for f in pages)
-print('PASS: 55 pages, 54 sitemap entries, nine-family menus, 36 formats, 45 catalogue images, local links, brand cards and Pages files.')
+print('PASS: 55 pages, 54 sitemap entries, grouped menus with eight links plus full catalogue, 36 formats, 45 catalogue images, local links, brand cards and Pages files.')

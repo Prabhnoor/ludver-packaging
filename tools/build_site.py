@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'catalogue-data.json').read_text())
 CATEGORIES = DATA['categories']
 PRODUCTS = [(c, p) for c in CATEGORIES for p in c['products']]
-VERSION = 'catalogue-tins-20261216'
+VERSION = 'catalogue-containers-20261216'
 PAGES = []
 CONFIG_SOURCE = (ROOT / 'site-config.js').read_text()
 ENQUIRY_ADDRESS = re.search(r'enquiryAddress:\s*"([^"]+)"', CONFIG_SOURCE).group(1)
@@ -36,22 +36,37 @@ def arrow():
     return '<span aria-hidden="true">↗</span>'
 
 def packaging_menu(path, active):
-    entries = []
+    container_labels = {
+        'glass-containers': 'Glass',
+        'plastic-containers': 'Plastic',
+        'tin-containers': 'Tin',
+        'closures-seals': 'Closures and seals',
+    }
+    containers, standalone = [], []
     for c in CATEGORIES:
+        if c['id'] == 'warehouse-supplies':
+            continue
         current = ''
         if path == cat_url(c):
             current = ' aria-current="page"'
         elif any(path == product_url(p) for p in c['products']):
             current = ' aria-current="true"'
         thumbnail = c['products'][0]['slug']
-        entries.append(f'<a href="{cat_url(c)}"{current}><img src="/assets/catalogue/{e(thumbnail)}.webp" width="48" height="48" loading="lazy" alt="">{e(c["title"])}</a>')
+        label = container_labels.get(c['id'], c['title'])
+        entries = containers if c['id'] in container_labels else standalone
+        entries.append(f'<a href="{cat_url(c)}"{current}><img src="/assets/catalogue/{e(thumbnail)}.webp" width="48" height="48" loading="lazy" alt="">{e(label)}</a>')
     current = ' aria-current="page"' if path == '/packaging/' else ''
     state = ' is-current' if active == 'packaging' else ''
     return f'''<details class="packaging-menu{state}">
 <summary>Packaging</summary>
 <div class="packaging-panel">
 <div class="packaging-heading"><span class="eyebrow">Browse by type</span><a href="/packaging/"{current}>All packaging {arrow()}</a></div>
-<div class="packaging-links">{''.join(entries)}</div>
+<div class="packaging-links">
+<div class="container-families" role="group" aria-labelledby="containers-heading">
+<span id="containers-heading">Containers</span>{''.join(containers)}
+</div>
+<div class="standalone-families">{''.join(standalone)}</div>
+</div>
 </div></details>'''
 
 def header(active, path):
