@@ -41,7 +41,7 @@ The private client machinery proposal remains separate in `Prabhnoor/ludver-mach
 
 ## Editing resources
 
-The 2025 collection uses editorial dates only. Edit the ten records in `tools/articles.py` with a full-size WebP and a 600px thumbnail per scene under `assets/articles`. Brands are illustrative concepts. Public portfolio entries are separate. Add approved project records in `tools/resources.py` under `PORTFOLIO`. Include title, sector, root-relative image, alt, brief, solution and formats. The first project occupies the full width. Use a 4:3 photo with a central subject suitable for a 2:1 crop.
+The 2026 collection uses editorial dates only. Edit the ten records in `tools/articles.py` with a full-size WebP and a 600px thumbnail per scene under `assets/articles`. Brands are illustrative concepts. Public portfolio entries are separate. Add approved project records in `tools/resources.py` under `PORTFOLIO`. Include title, sector, root-relative image, alt, brief, solution and formats. The first project occupies the full width. Use a 4:3 photo with a central subject suitable for a 2:1 crop.
 
 The eight order-planner quantities are per-design benchmarks from [Paking Duck](https://www.pakingduck.com/low-moq-custom-packaging). Keep attribution and qualification until Ludver issues its own confirmed minimums and lead times. Change the single MINIMUMS list for both the table and planner. Country choices vary by format. Do not use editorial concepts as production proof.
 

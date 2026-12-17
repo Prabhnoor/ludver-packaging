@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit,unquote,parse_qs
 from collections import Counter
@@ -79,10 +80,18 @@ assert len(articles)==10
 dates=set()
 for f in articles:
  content=f.read_text()
- dates.add(re.search(r'Editorial date (\d+ \w+ 2025)',content).group(1))
+ label=re.search(r'Editorial date (\d+ \w+ 2026)',content).group(1)
+ dates.add(datetime.strptime(label,'%d %B %Y'))
  assert content.count('data-add-product=')==3 and 'datePublished' not in content
-assert len(dates)==10
+assert len(dates)==10 and {d.month for d in dates}==set(range(6,12))
+journal=(ROOT/'articles/index.html').read_text()
+assert '2026 collection' in journal
+assert re.findall(r'\d+ \w+ 2026',journal)==[d.strftime('%d %B %Y') for d in sorted(dates, reverse=True)]
 for f in pages:
+ content=f.read_text()
+ assert 'href="/articles/"' not in content.split('</header>')[0],f
+ resources=content.split('<strong>Resources</strong>')[1].split('</div>')[0]
+ assert resources.count('href="/articles/"')==1,f
  for route in ('faq','minimums-by-product','articles','portfolio','china-vs-usa-manufacturing'):
   assert f'href="/{route}/"' in f.read_text().split('<footer')[1]
 assert (ROOT/'minimums-by-product/index.html').read_text().count('data-units=')==8

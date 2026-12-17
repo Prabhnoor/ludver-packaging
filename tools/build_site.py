@@ -71,7 +71,7 @@ def packaging_menu(path, active):
 </div></details>'''
 
 def header(active, path):
-    links = [('home','/','Home'), ('packaging','/packaging/','Packaging'), ('industries','/industries/','Industries'), ('process','/how-we-work/','How we work'), ('portfolio','/portfolio/','Portfolio'), ('articles','/articles/','Articles'), ('about','/about/','About')]
+    links = [('home','/','Home'), ('packaging','/packaging/','Packaging'), ('industries','/industries/','Industries'), ('process','/how-we-work/','How we work'), ('portfolio','/portfolio/','Portfolio'), ('about','/about/','About')]
     items = ''.join(packaging_menu(path, active) if key=='packaging' else '<a href="'+url+'"'+(' aria-current="page"' if key==active else '')+'>'+label+'</a>' for key,url,label in links)
     quote_current = ' aria-current="page"' if active == 'quote' else ''
     return f'''<a class="skip" href="#main">Skip to content</a>

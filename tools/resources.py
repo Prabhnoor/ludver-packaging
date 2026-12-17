@@ -117,7 +117,7 @@ def build_resources(layout, crumbs, intro, product_card, products):
         ('minimums-by-product','Minimums by Product','Minimums by product','Plan your first order by design. Compare starting quantities, estimate a full run and see where a simpler specification could bring the minimum down.',minimums()),
         ('china-vs-usa-manufacturing','China vs USA manufacturing','China vs USA manufacturing','Which route gets the right pack to your filling line on time? Compare the same design, order size and destination across both locations.',comparison()),
         ('articles','Articles','Packaging articles','Practical guides to choosing components, planning production and comparing quotes. Each guide includes a worked example or a check you can try with a sample.',
-         '<div class="wrap rule journal"><p class="eyebrow">2025 collection · Editorial dates</p><div class="story-grid">'+''.join(article_card(a) for a in reversed(ARTICLES))+'</div></div>'+request('Have a project in mind?', 'Bring a sample, a target quantity or a question from one of our guides.'))
+         '<div class="wrap rule journal"><p class="eyebrow">2026 collection · Editorial dates</p><div class="story-grid">'+''.join(article_card(a) for a in reversed(ARTICLES))+'</div></div>'+request('Have a project in mind?', 'Bring a sample, a target quantity or a question from one of our guides.'))
     ]:
         first=crumbs([(title,None)])
         if slug=='portfolio':
