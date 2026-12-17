@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'catalogue-data.json').read_text())
 CATEGORIES = DATA['categories']
 PRODUCTS = [(c, p) for c in CATEGORIES for p in c['products']]
-VERSION = 'ludver-catalogue-62-20261217'
+VERSION = 'ludver-match-photos-20261217'
 PAGES = []
 CONFIG_SOURCE = (ROOT / 'site-config.js').read_text()
 ENQUIRY_ADDRESS = re.search(r'enquiryAddress:\s*"([^"]+)"', CONFIG_SOURCE).group(1)
@@ -85,7 +85,7 @@ def header(active, path):
 </div></header>'''
 
 def footer():
-    return '''<footer class="global-footer"><div class="wrap footer-grid"><div><a class="site-brand" href="/" aria-label="Ludver Packaging home"><img src="/assets/ludver-logo.png" alt="Ludver Packaging" width="1010" height="410" loading="lazy"></a><p>Trusted supply. Brighter tomorrow.</p></div><div><strong>Explore</strong><a href="/packaging/">Packaging catalogue</a><a href="/industries/">Industries</a><a href="/portfolio/">Portfolio</a><a href="/how-we-work/">How we work</a><a href="/quote/?family=Equipment%20project">Equipment projects</a></div><div><strong>Resources</strong><a href="/minimums-by-product/">Minimums by Product</a><a href="/faq/">FAQ</a><a href="/china-vs-usa-manufacturing/">China vs USA manufacturing</a><a href="/articles/">Articles</a></div><div><strong>One global company</strong><p>San Francisco, USA<br>Vancouver, Canada<br>Linyi, Shandong, China</p><a href="/about/">About Ludver</a></div></div><div class="wrap footer-base"><small>© <span id="year">2026</span> Ludver Packaging</small><p>Imagery shows illustrative packaging concepts. Materials, specifications and delivery terms are confirmed for each project.</p></div></footer><div class="selection-status" role="status" aria-live="polite"></div>'''
+    return '''<footer class="global-footer"><div class="wrap footer-grid"><div><a class="site-brand" href="/" aria-label="Ludver Packaging home"><img src="/assets/ludver-logo.png" alt="Ludver Packaging" width="1010" height="410" loading="lazy"></a><p>Trusted supply. Brighter tomorrow.</p></div><div><strong>Explore</strong><a href="/packaging/">Packaging catalogue</a><a href="/quote/?mode=match">Match my packaging</a><a href="/industries/">Industries</a><a href="/portfolio/">Portfolio</a><a href="/how-we-work/">How we work</a><a href="/quote/?family=Equipment%20project">Equipment projects</a></div><div><strong>Resources</strong><a href="/minimums-by-product/">Minimums by Product</a><a href="/faq/">FAQ</a><a href="/china-vs-usa-manufacturing/">China vs USA manufacturing</a><a href="/articles/">Articles</a></div><div><strong>One global company</strong><p>San Francisco, USA<br>Vancouver, Canada<br>Linyi, Shandong, China</p><a href="/about/">About Ludver</a></div></div><div class="wrap footer-base"><small>© <span id="year">2026</span> Ludver Packaging</small><p>Photos and illustrations show packaging examples. Materials, specifications and delivery terms are confirmed for each project.</p></div></footer><div class="selection-status" role="status" aria-live="polite"></div>'''
 
 def layout(path, title, description, body, active='packaging', image=None, noindex=False):
     body = body.replace('__GMAIL_FALLBACK__', e(GMAIL_FALLBACK))
@@ -112,11 +112,49 @@ def page_intro(eyebrow, title, description, extra=''):
 def category_card(c):
     return f'<article class="category-tile"><a class="tile-image" href="{cat_url(c)}">{photo(c)}</a><div class="tile-meta"><span>{len(c["products"]):02} example formats</span><span>{arrow()}</span></div><h3><a href="{cat_url(c)}">{e(c["title"])}</a></h3><p>{e(c["description"])}</p><a class="project-link" href="{cat_url(c)}">Explore {e(c["shortTitle"].lower())}{arrow()}</a></article>'
 
-def sample_guidance(p):
-    if p.get("sampleCheck"):
-        return '<h3>What to check on a sample</h3><p class="body-copy">'+e(p['sampleCheck'])+'</p>'
-    return ('<p class="body-copy">Consider the container, closure, label, outer packaging and packing process together. '
-            'Request the relevant drawings and supplier documents as part of your project review.</p>')
+def example_photo(view):
+    return f'<img src="/assets/examples/{e(view["file"])}" width="{int(view["width"])}" height="{int(view["height"])}" alt="{e(view["alt"])}" decoding="async">'
+
+def family_photo(category):
+    view = category.get('heroView')
+    if not view:
+        return photo(category, eager=True)
+    return example_photo(view) + f'<p class="image-disclosure">{e(view["caption"])}</p>'
+
+def gallery(c, p):
+    # Extra views are optional. The product concept remains available in every gallery.
+    views = p.get("views", [])
+    concept = photo(c, p, eager=True)
+    caption = "Illustrative packaging concept"
+    if not views:
+        return f'<div class="product-detail-image">{concept}<p class="image-disclosure">{caption}</p></div>'
+    slides = [(concept, caption)]
+    for view in views:
+        slides.append((example_photo(view), view["caption"]))
+    if p.get("leadWithExample"):
+        slides = slides[1:] + slides[:1]
+    thumbs = ''.join(f'<button type="button" aria-pressed="{str(i == 0).lower()}" aria-label="Show {e(label)}" data-caption="{e(label)}">{img}</button>' for i,(img,label) in enumerate(slides))
+    return f'''<div class="product-detail-image" data-gallery>
+        <div class="gallery-stage">{slides[0][0]}</div>
+        <div class="gallery-bar"><div class="gallery-choices" role="group" aria-label="Product views" hidden>{thumbs}</div>
+        <p aria-live="polite" class="image-disclosure">{e(slides[0][1])}</p></div></div>'''
+
+def product_intro(c,p):
+    ref = e(p['id'])
+    return f'''<div class="wrap product-detail-hero">
+      {gallery(c,p)}
+      <div class="product-intro">
+        <p class="eyebrow">{e(c["title"])} / {ref}</p>
+        <h1>{e(p["name"])}</h1>
+        <p class="page-lede">{e(p["summary"])}</p>
+        <div class="fit-check"><h3>What to check on a sample</h3><p>{e(p['sampleCheck'])}</p></div>
+        <div class="actions">
+          <a class="btn" href="/quote/?product={ref}&amp;mode=new">Request a quote {arrow()}</a>
+          <a class="btn secondary" href="/quote/?product={ref}&amp;mode=match">Match my packaging {arrow()}</a>
+        </div>
+        <button type="button" class="save-format" data-add-product="{ref}" hidden>Add to request +</button>
+      </div>
+    </div>'''
 
 def product_card(c, p):
     short = p['summary'].split('. ')[0].rstrip('.') + '.'
@@ -176,13 +214,13 @@ def build():
     layout('/', 'Designed around your product. Manufactured by Ludver.', 'Request a factory-direct quote for custom glass, plastic and tin containers, printed pouches, cartons, labels and protective packaging.', body, 'home')
 
     options=''.join(f'<option value="{c["id"]}">{e(c["title"])}</option>' for c in CATEGORIES)
-    body=crumbs([('Packaging',None)])+page_intro('The packaging catalogue','Find your next<br>packaging format.','Browse by family or search for a format. Add your selections to a request, then tell us about your quantities, product and delivery plan.')
+    body=crumbs([('Packaging',None)])+page_intro('The packaging catalogue','Find your next<br>packaging format.','Browse by family or search for a format. Add your selections to a request, then tell us about your quantities, product and delivery plan.', '<a class="project-link" href="/quote/?mode=match">Match my packaging '+arrow()+'</a>')
     body += '<div class="wrap"><div class="category-pills" aria-label="Packaging families">'+''.join(f'<a href="{cat_url(c)}">{e(c["shortTitle"])}</a>' for c in CATEGORIES)+'</div><p class="catalogue-note">Illustrative format library · Specifications, material suitability and order details are confirmed for your project.</p><form class="catalogue-filters" role="search" aria-label="Filter packaging formats" hidden><label>Search formats<input type="search" name="search" placeholder="Try jars, tins or mailers" autocomplete="off"></label><label>Packaging family<select name="category"><option value="">All packaging families</option>'+options+'</select></label><button class="filter-reset" type="reset">Clear filters</button></form><div class="search-examples" hidden>Try <a href="?search=coffee+bag">coffee bags</a><a href="?search=spice+jar">spice jars</a><a href="?search=graded+card">graded cards</a><a href="?search=zipper+pouch">zipper pouches</a></div><p class="result-count" aria-live="polite">'+str(len(PRODUCTS))+' example formats</p><h2 class="visually-hidden">Packaging formats</h2><div class="product-grid">'+''.join(product_card(c,p) for c,p in PRODUCTS)+'</div><p class="empty-results" hidden>No exact match. <a class="project-link" data-custom-search href="/quote/">Ask us about a custom format ↗</a> or clear your filters.</p></div>'+cta('Can’t see the format you need?','Share a sample, drawing or reference. The catalogue is a starting point for your packaging discussion.')
     layout('/packaging/','Packaging catalogue',f'Explore {len(PRODUCTS)} example formats across glass, plastic, tin, closures, flexible packaging, cartons, labels and protective supplies.',body)
 
     for c in CATEGORIES:
         body=crumbs([('Packaging','/packaging/'),(c['title'],None)])
-        body+=f'<div class="wrap category-hero"><div><p class="eyebrow">Packaging / {e(c["shortTitle"])}</p><h1>{e(c["title"])}</h1><p class="page-lede">{e(c["description"])}</p><div class="actions"><a class="btn" href="/quote/?family={quote(c["title"])}">Discuss your requirements{arrow()}</a></div><p class="micro">Illustrative formats. Your specification and quotation are confirmed for the application.</p></div><div class="category-hero-image">{photo(c,eager=True)}</div></div>'
+        body+=f'<div class="wrap category-hero"><div><p class="eyebrow">Packaging / {e(c["shortTitle"])}</p><h1>{e(c["title"])}</h1><p class="page-lede">{e(c["description"])}</p><div class="actions"><a class="btn" href="/quote/?family={quote(c["title"])}">Discuss your requirements{arrow()}</a><a class="btn secondary" href="/quote/?mode=match&amp;family={quote(c["title"])}">Match my packaging {arrow()}</a></div><p class="micro">Illustrative formats. Your specification and quotation are confirmed for the application.</p></div><div class="category-hero-image">{family_photo(c)}</div></div>'
         heading = e(c['formatsHeading']) if c.get('formatsHeading') else 'A starting point<br>for your product.'
         intro = e(c['intro']) if c.get('formatsHeading') else 'Choose a format to explore the options and questions that shape a useful quotation.'
         body+='<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Explore the formats</p><h2>'+heading+'</h2></div><p>'+intro+'</p></div><div class="product-grid">'+''.join(product_card(c,p) for p in c['products'])+'</div></div></section>'
@@ -190,9 +228,16 @@ def build():
         layout(cat_url(c),c['title'],c['description'],body,image='/assets/catalogue/category-'+c['id']+'.webp')
         for p in c['products']:
             body=crumbs([('Packaging','/packaging/'),(c['title'],cat_url(c)),(p['name'],None)])
-            body+=f'<div class="wrap product-detail-hero"><div class="product-detail-image">{photo(c,p,eager=True)}<p class="image-disclosure">Illustrative packaging concept</p></div><div><p class="eyebrow">{e(c["title"])} / {e(p["id"])}</p><h1>{e(p["name"])}</h1><p class="page-lede">{e(p["summary"])}</p><p class="format-reference">Format reference {e(p["id"])} · Customization by project</p><div class="actions"><button class="btn" type="button" data-add-product="{e(p["id"])}" hidden>Add to request <span aria-hidden="true">+</span></button><a class="btn secondary" href="/quote/?product={quote(p["id"])}">Ask about this format{arrow()}</a></div><p class="micro">Share your quantity and intended use. Exact construction, suitability, samples and delivery terms are agreed in the quotation.</p></div></div>'
-            body+='<section class="section rule"><div class="wrap detail-columns"><div><p class="eyebrow">Make it fit</p><h2>Options to<br>work through.</h2>'+bullet_list(p['options'])+'</div><div><p class="eyebrow">Prepare your brief</p><h2>Questions<br>to begin with.</h2>'+bullet_list(p['quoteQuestions'])+'</div></div></section>'
-            body+='<section class="section muted-section"><div class="wrap two-column"><div><p class="eyebrow">Application & materials</p><h2>Consider the<br>whole pack.</h2></div><div><h3>Applications to discuss</h3>'+bullet_list(p['applications'])+'<h3>Material</h3><p class="body-copy">'+e(p['material'])+'</p>'+sample_guidance(p)+'</div></div></section>'
+            body+=product_intro(c,p)
+            body+=f'''<section class="section muted-section"><div class="wrap detail-columns">
+              <div><p class="eyebrow">Specification</p><h2>Choose the details.</h2>
+              {bullet_list(p["options"])}<h3>Material</h3><p class="body-copy">{e(p["material"])}</p>
+              <h3>Common uses</h3>{bullet_list(p["applications"])}</div>
+              <div><p class="eyebrow">Your quote</p><h2>What to share.</h2>
+              {bullet_list(p["quoteQuestions"])}
+              <h3>Have a sample?</h3><p class="body-copy">Send a photo or drawing along with the details you want to keep. We’ll check the closest available options and flag any new tooling.</p>
+              <a class="project-link" href="/quote/?product={e(p["id"])}&amp;mode=match">Match my packaging {arrow()}</a></div>
+            </div></section>'''
             related=related_formats(c,p,PRODUCTS)
             body+='<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Pairings & alternatives</p><h2>Build your packaging set.</h2></div><div><p>Explore these formats together. We’ll check dimensions, fit and materials with you before production.</p><a class="project-link" href="'+cat_url(c)+'">All '+e(c['title'].lower())+arrow()+'</a></div></div><div class="product-grid related-grid">'+''.join(product_card(k,x) for k,x in related)+'</div></div></section>'
             layout(product_url(p),p['name'],p['summary'].split('. ')[0]+'.',body,image='/assets/catalogue/'+image_slug(p)+'.webp')
@@ -220,8 +265,7 @@ def build():
     layout('/about/','About Ludver','One global packaging company with offices in San Francisco, Vancouver and Linyi, Shandong.',body,'about')
 
     family_options=''.join(f'<option>{e(c["title"])}</option>' for c in CATEGORIES)
-    body=crumbs([('Request a quote',None)])+page_intro('Request a factory-direct quote','What are<br>you packing?','Start with a product or a few formats. You’ll review the request here, then send it from your email app.')
-    body+='''<section class="section rule"><div class="wrap quote-layout"><aside class="request-panel"><div class="request-panel-heading"><div><p class="eyebrow">Your selected formats</p><h2>Build the brief.</h2></div><span class="request-total">0</span></div><div id="request-items"></div><div class="request-empty"><p>No formats selected yet. You can still tell us what you need, or explore the catalogue first.</p><a class="project-link" href="/packaging/">Browse packaging <span aria-hidden="true">↗</span></a></div><p class="selection-help">Your selections and draft form fields are saved in this browser tab so you can keep browsing. You can clear the saved fields below. The website sends no enquiry; review and send the email draft to contact us.</p></aside><div><form id="briefForm" hidden aria-describedby="enquiry-note"><div class="form-grid"><label>Company <span class="required">(required)</span><input name="company" autocomplete="organization" maxlength="100" required></label><label>Packaging focus <span class="required">(required)</span><select name="family" required><option value="">Choose a packaging family</option><option>My selected formats</option>'''+family_options+'''<option>Several components / not sure yet</option><option>Equipment project</option></select></label><label>Quantity per order<input name="quantity" maxlength="70" placeholder="Estimate, or add per format"></label><label>Estimated annual usage<input name="annual_usage" maxlength="70" placeholder="Optional estimate"></label><label class="full">Delivery city & country <span class="required">(required)</span><input name="destination" maxlength="120" required placeholder="City, country and postal code"></label><label>Target delivery<input name="timing" maxlength="70" placeholder="Month or target date"></label><label>Preferred quote currency<select name="currency"><option>No preference</option><option>USD</option><option>CAD</option><option>Another currency (add below)</option></select></label><label class="full">Product & project details<textarea name="details" maxlength="1500" placeholder="What are you packing? Include dimensions, filling conditions, current packaging, finishes or the problem to solve."></textarea></label></div><p class="help" id="enquiry-note">Open a draft with your brief and selected formats. Review it, attach references and send it from your email account to contact us. This website does not submit the form or upload files.</p><div class="form-actions"><button class="btn" type="submit" name="channel" value="gmail">Open Gmail draft <span aria-hidden="true">↗</span></button><button class="draft-alternative" type="submit" name="channel" value="mailto">Use my email app</button></div><p class="status" id="status" role="status" aria-live="polite"></p></form><div class="direct-contact"><p>Prefer to start with a conversation?</p><a class="project-link" data-enquiry href="__GMAIL_FALLBACK__" target="_blank" rel="noopener noreferrer">Open a blank Gmail draft <span aria-hidden="true">↗</span></a></div><noscript><p>The guided request list needs JavaScript. Use the blank Gmail draft link to share the format names or references, quantities, destination and timing.</p></noscript></div></div></section>'''
+    body=crumbs([('Request a quote',None)])+(ROOT/'site-source/quote.html').read_text().replace('__FAMILIES__',family_options)
     layout('/quote/','Request a packaging quote','Prepare a Ludver packaging brief with selected formats, quantities, customization and delivery requirements.',body,'quote')
     body=page_intro('Page not found','Let’s find<br>your packaging.','This page may have moved. Browse the catalogue or tell us what you need.','<a class="btn" href="/packaging/">Explore packaging '+arrow()+'</a>')
     layout('/404.html','Page not found','Find Ludver packaging formats and project enquiries.',body,noindex=True)

@@ -19,6 +19,24 @@
     if (img.complete && !img.naturalWidth) retryPhoto(img);
   });
 
+  document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+    const choices = gallery.querySelector(".gallery-choices");
+    const image = gallery.querySelector(".gallery-stage img");
+    const caption = gallery.querySelector(".image-disclosure");
+    choices.hidden = false;
+    choices.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const thumb = button.querySelector("img");
+        choices.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-pressed", "true");
+        image.classList.toggle("portrait-view", thumb.getAttribute("height") / thumb.getAttribute("width") > 1.04);
+        image.src = thumb.getAttribute("src");
+        image.alt = thumb.alt;
+        caption.textContent = button.dataset.caption;
+      });
+    });
+  });
+
   const menu = document.querySelector(".page-nav");
   const menuToggle = document.querySelector(".menu-toggle");
   const packaging = menu?.querySelector(".packaging-menu");
@@ -313,6 +331,10 @@
   form.hidden = false;
   const briefKey = "ludver_brief_v1";
   const fieldLimits = {
+    mode: 5,
+    current: 220,
+    keep: 400,
+    change: 400,
     company: 100,
     family: 100,
     quantity: 70,
@@ -347,7 +369,7 @@
     )
   )
     form.elements.family.value = familyParam;
-  else if (request.length && !form.elements.family.value)
+  else if (request.length && (!form.elements.family.value || validIDs.has(params.get("product"))))
     form.elements.family.value = "My selected formats";
   if (params.get("industry") && !form.elements.details.value)
     form.elements.details.value =
@@ -417,14 +439,51 @@
       /* Saving is optional; the current brief stays usable. */
     }
   };
+  const mode = form.elements.mode;
+  const choices = document.querySelector(".brief-mode");
+  const guide = document.querySelector(".match-help");
+  const wide = matchMedia("(min-width: 901px)");
+  guide.open = wide.matches;
+  wide.addEventListener("change", () => { guide.open = wide.matches; });
+  const matchFields = document.getElementById("match-fields");
+  const title = document.getElementById("brief-title");
+  const defaultTitle = title.textContent;
+  choices.hidden = false;
+  function showMode() {
+    const matching = mode.value === "match";
+    title.textContent = matching ? "Match my packaging." : defaultTitle;
+    matchFields.hidden = matchFields.disabled = !matching;
+    guide.hidden = !matching;
+    form.elements.details.placeholder = matching
+      ? "Any other requirements, such as filling conditions or delivery instructions?"
+      : "What are you packing? Include dimensions, finishes or the problem to solve.";
+    const url = new URL(location.href);
+    if (matching) url.searchParams.set("mode", "match");
+    else url.searchParams.delete("mode");
+    history.replaceState(null, "", url);
+  }
+  if (["new", "match"].includes(params.get("mode"))) mode.value = params.get("mode");
+  choices.addEventListener("change", () => {
+    showMode();
+    saveBrief();
+    status.textContent = "";
+  });
+  showMode();
   form.addEventListener("input", saveBrief);
-  if (requestedFormat) saveBrief();
+  if (requestedFormat || params.has("mode") || familyParam || params.has("industry")) saveBrief();
   const clearBrief = document.createElement("button");
   clearBrief.type = "button";
   clearBrief.className = "draft-alternative clear-brief";
   clearBrief.textContent = "Clear saved form fields";
   clearBrief.addEventListener("click", () => {
     form.reset();
+    request.forEach((entry) => {
+      entry.quantity = "";
+      delete entry.spec;
+    });
+    persist();
+    renderRequest();
+    showMode();
     if (request.length) form.elements.family.value = "My selected formats";
     try {
       sessionStorage.removeItem(briefKey);
@@ -492,7 +551,19 @@
         if (next) next.focus();
         else form.elements.company.focus();
       });
-      detail.append(ref, link, label, remove);
+      const specLabel = document.createElement("label");
+      specLabel.textContent = product.specLabel;
+      const spec = document.createElement("input");
+      spec.maxLength = 180;
+      spec.placeholder = "If known";
+      spec.value = entry.spec || "";
+      spec.addEventListener("input", () => {
+        entry.spec = spec.value;
+        persist();
+        updatePreview();
+      });
+      specLabel.append(spec);
+      detail.append(ref, link, label, specLabel, remove);
       row.append(image, detail);
       container.append(row);
     }
@@ -507,7 +578,8 @@
     updatePreview();
     const body = fullBrief();
     const channel = event.submitter?.value === "mailto" ? "mailto" : "gmail";
-    const url = core.draftURLs(email, subject, body)[channel];
+    const draftSubject = mode.value === "match" ? subject + " — Match my packaging" : subject;
+    const url = core.draftURLs(email, draftSubject, body)[channel];
     // Long request lists can exceed email-handler URL limits; the complete text remains available.
     if (url.length > (channel === "mailto" ? 4000 : 7500)) {
       preview.open = true;

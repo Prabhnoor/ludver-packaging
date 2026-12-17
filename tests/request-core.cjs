@@ -77,3 +77,17 @@ assert.ok(!core.brief([], products, {}).includes("SELECTED EXAMPLE FORMATS"));
 console.log(
   "PASS: malformed/duplicate request storage, all 62 format references, quantity limits, optional fields and Unicode/newline-safe Gmail/mailto drafts. No email opened or sent.",
 );
+const matchFields = { ...values, mode: "match", current: "212 ml jar", keep: "Lid & liner", change: "12 per case" };
+const matched = core.normalise([{id:first, spec:"  70 mm  "}], ids);
+const matchBrief = core.brief(matched, products, matchFields);
+assert.match(matchBrief,/MATCH MY PACKAGING/);
+assert.ok(matchBrief.includes(products.get(first).specLabel + ": 70 mm"));
+for (const url of Object.values(core.draftURLs(email, "Match my packaging", matchBrief))) {
+  assert.equal(new URL(url).searchParams.get("body"), matchBrief);
+}
+for (const key of ["current", "keep", "change"]) {
+  assert.ok(matchBrief.includes(matchFields[key]));
+  assert.ok(!core.brief(matched, products, {...matchFields,mode:"new"}).includes(matchFields[key]));
+}
+assert.equal(core.normalise([{id:first,spec:"X".repeat(200)}],ids)[0].spec.length,180);
+console.log("PASS: matching fields, per-format specifications and both email draft formats.");

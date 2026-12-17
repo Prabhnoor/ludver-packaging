@@ -45,7 +45,9 @@ The 2026 collection uses editorial dates only. Edit the ten records in `tools/ar
 
 The eight order-planner quantities are per-design benchmarks from [Paking Duck](https://www.pakingduck.com/low-moq-custom-packaging). Keep attribution and qualification until Ludver issues its own confirmed minimums and lead times. Change the single MINIMUMS list for both the table and planner. Country choices vary by format. Do not use editorial concepts as production proof.
 
-The 18 Phase 1 formats use a dedicated sampleCheck field to describe a physical check before approval. Do not claim tooling availability, application performance or compatibility without verification.
+Each format has a sampleCheck for a physical check and a specLabel for its optional per-item quote field. The quote modes share the request list. The match form at /quote/?mode=match adds the current package, items to keep and requested changes to the email draft. Reference images must be attached in the email app. Edit site-source/quote.html for the form. Run node tests/packaging-match.cjs against the local server to check both modes.
+
+The catalogue includes 12 supplementary packaging examples under assets/examples. The styled jar family leads the PET jar gallery. Informal views illustrate details and do not represent customer projects. Category heroView uses the same image record as a gallery. The gallery helper accepts optional product views with file (under assets/examples), width, height, alt and caption. Set leadWithExample to use a supporting image first. Only include approved public images in this repository. Do not claim tooling availability, application performance or compatibility without verification.
 
 Add a search aliases string to each new catalogue record. The related-format map uses the short part of the LD code. Check pairings and sample requirements before publishing. The quote flow keeps session drafts. Estimates prefill an empty quantity and preserve any existing manual entry.
 

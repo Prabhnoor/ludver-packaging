@@ -10,7 +10,10 @@
     return (Array.isArray(entries) ? entries : []).flatMap((entry) => {
       if (!entry || !validIDs.has(entry.id) || seen.has(entry.id)) return [];
       seen.add(entry.id);
-      return [{ id: entry.id, quantity: clean(entry.quantity, 70) }];
+      const item = { id: entry.id, quantity: clean(entry.quantity, 70) };
+      const spec = clean(entry.spec, 180);
+      if (spec) item.spec = spec;
+      return [item];
     });
   }
   function add(entries, id, validIDs) {
@@ -19,7 +22,9 @@
   function brief(entries, productMap, values) {
     const lines = entries.map((entry) => {
       const product = productMap.get(entry.id);
-      return `${entry.id} — ${product.name}\nQuantity per order: ${clean(entry.quantity, 70) || "To be discussed"}`;
+      const spec = clean(entry.spec, 180);
+      const extra = spec ? `\n${product.specLabel || "Specification"}: ${spec}` : "";
+      return `${entry.id} — ${product.name}\nQuantity per order: ${clean(entry.quantity, 70) || "To be discussed"}${extra}`;
     });
     const fields = [
       ["company", "Company", 100],
@@ -31,8 +36,17 @@
       ["currency", "Preferred quotation currency", 60],
       ["details", "Product and project details", 1500],
     ];
+    const matching = values.mode === "match";
+    if (matching) {
+      fields.unshift(
+        ["current", "Current packaging", 220],
+        ["keep", "Keep the same", 400],
+        ["change", "Requested changes", 400],
+      );
+    }
     return (
-      "LUDVER PACKAGING — PROJECT BRIEF\n\n" +
+      (matching ? "LUDVER PACKAGING — MATCH MY PACKAGING\n\n" :
+        "LUDVER PACKAGING — PROJECT BRIEF\n\n") +
       (lines.length
         ? "SELECTED EXAMPLE FORMATS\n\n" + lines.join("\n\n") + "\n\n"
         : "") +

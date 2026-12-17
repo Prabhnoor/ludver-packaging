@@ -1,0 +1,51 @@
+<div class="wrap quote-head">
+  <div><p class="eyebrow">Factory-direct quote</p><h1 id="brief-title">What are you packing?</h1></div>
+  <fieldset class="brief-mode" hidden>
+    <legend class="visually-hidden">Project type</legend>
+    <label><input type="radio" name="mode" form="briefForm" value="new" checked><span>New packaging</span></label>
+    <label><input type="radio" name="mode" form="briefForm" value="match"><span>Match my packaging</span></label>
+  </fieldset>
+</div>
+<section class="section rule quote-body"><div class="wrap quote-layout">
+  <aside class="brief-side">
+    <details class="match-help" hidden open>
+      <summary>Which photos should I send?</summary>
+      <div class="guide-content">
+      <img src="/assets/examples/detail-04.webp" width="1150" height="862" alt="Example of jars and lids photographed separately">
+      <div class="reference-guide">
+        <p class="eyebrow">Photo guide</p>
+        <h2>Show us how it fits.</h2>
+        <p>Photograph the front, base and opening. Include a ruler or one known measurement and a close-up of the closure or seam.</p>
+        <p>For a jar, show the lid separately so we can see the neck and how the two parts fit.</p>
+      </div>
+    </div></details>
+    <div class="request-panel">
+      <div class="request-panel-heading"><div><p class="eyebrow">Your selected formats</p><h2>Build the brief.</h2></div><span class="request-total">0</span></div>
+      <div id="request-items"></div>
+      <div class="request-empty"><p>No catalogue selection needed. A description is enough to get started.</p><a class="project-link" href="/packaging/">Browse packaging <span aria-hidden="true">↗</span></a></div>
+      <p class="selection-help">This tab remembers your draft while you browse. You can clear saved fields below.</p>
+    </div>
+  </aside>
+  <div>
+    <form id="briefForm" hidden aria-describedby="enquiry-note">
+      <fieldset id="match-fields" hidden disabled>
+        <legend>What should we match?</legend>
+        <p>Tell us what works today. You can attach a photo or drawing in your email draft. We’ll flag any changes that need new tooling.</p>
+        <label>Current packaging<input name="current" maxlength="220" placeholder="e.g. 250 ml glass jar with a twist-off lid"></label>
+        <div class="form-grid">
+          <label>What needs to stay the same?<textarea name="keep" maxlength="400" placeholder="Dimensions, lid fit or filling line"></textarea></label>
+          <label>What would you change?<textarea name="change" maxlength="400" placeholder="Price, finish, delivery or a closer fit"></textarea></label>
+        </div>
+      </fieldset>
+      <div class="form-grid">
+        <label>Company <span class="required">(required)</span><input name="company" autocomplete="organization" maxlength="100" required></label>
+        <label>Packaging focus <span class="required">(required)</span><select name="family" required><option value="">Choose a packaging family</option><option>My selected formats</option>__FAMILIES__<option>Several components / not sure yet</option><option>Equipment project</option></select></label>
+        <label>Quantity per order<input name="quantity" maxlength="70" placeholder="Total or enter per format"></label>
+        <label>Estimated annual usage<input name="annual_usage" maxlength="70" placeholder="Optional estimate"></label>
+        <label class="full">Delivery city & country <span class="required">(required)</span><input name="destination" maxlength="120" required placeholder="City, country and postal code"></label>
+        <label>Target delivery<input name="timing" maxlength="70" placeholder="Month or target date"></label>
+        <label>Preferred quote currency<select name="currency"><option>No preference</option><option>USD</option><option>CAD</option><option>Another currency (add below)</option></select></label>
+        <label class="full">Product & project details<textarea name="details" maxlength="1500" placeholder="What are you packing? Include dimensions, filling conditions, current packaging, finishes or the problem to solve."></textarea></label></div>
+<p class="help" id="enquiry-note">Review your draft in your email app, attach any photos or drawings there and send it to Ludver. This page does not upload files or send email.</p><div class="form-actions"><button class="btn" type="submit" name="channel" value="gmail">Open Gmail draft <span aria-hidden="true">↗</span></button><button class="draft-alternative" type="submit" name="channel" value="mailto">Use my email app</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p></form>
+<div class="direct-contact"><p>Prefer to start with a conversation?</p><a class="project-link" data-enquiry href="__GMAIL_FALLBACK__" target="_blank" rel="noopener noreferrer">Open a blank Gmail draft <span aria-hidden="true">↗</span></a></div><noscript><p>The guided request list needs JavaScript. Use the blank Gmail draft link to share the format names or references, quantities, destination and timing.</p></noscript></div></div></section>

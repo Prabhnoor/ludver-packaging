@@ -68,14 +68,22 @@ for file,page in pages.items():
  assert 'containers-heading' in page.ids and page.container_links==container_urls,('Containers group',file)
  assert page.menu_links==expected_menu,('Packaging menu',file)
 assert [len(c['products']) for c in data['categories']]==[10,7,7,7,9,6,5,7,4]
-assert len({p['sampleCheck'] for p in products if p.get('sampleCheck')})==18
+assert len({p['sampleCheck'] for p in products if p.get('sampleCheck')})==62
 for product in products:
  content=(ROOT/'formats'/product['slug']/'index.html').read_text()
+ assert product['specLabel'] and ('?product='+product['id']+'&amp;mode=match') in content
  if product.get('sampleCheck'):
   assert 'What to check on a sample' in content and len(product['quoteQuestions'])==3
  refs=re.findall(r'data-add-product="([^"]+)"',content)
  assert len(refs)==len(set(refs))==4 and refs[0]==product['id']
  assert set(refs).issubset({p['id'] for p in products})
+examples = {v["file"] for p in products for v in p.get("views", [])}
+examples.update(c["heroView"]["file"] for c in data["categories"] if "heroView" in c)
+assert examples == {f.name for f in (ROOT/"assets/examples").glob("*.webp")}
+for p in products:
+ if p.get("views"):
+  page = (ROOT/"formats"/p["slug"]/"index.html").read_text()
+  assert page.count("data-caption=") == len(p["views"]) + 1 and "data-gallery" in page
 assert len({p['id'] for p in products})==len(products)
 assert len({p['slug'] for p in products})==len(products)
 assert set(urls)=={p.canonical[0] for f,p in pages.items() if f.name!='404.html'}
