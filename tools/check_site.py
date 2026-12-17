@@ -56,17 +56,26 @@ for file,p in pages.items():
   assert target.is_file(),('Missing local link/asset',str(file),value,str(target))
   if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,('Missing anchor',str(file),value)
 urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==79 and len(set(urls))==79,('Sitemap',len(urls))
-assert len(pages)==80,('Generated pages',len(pages))
+assert len(urls)==97 and len(set(urls))==97,('Sitemap',len(urls))
+assert len(pages)==98,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
-assert len(data['categories'])==9 and len(products)==46
-assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==55
+assert len(data['categories'])==9 and len(products)==64
+assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==73
 container_urls=['/packaging/'+slug+'/' for slug in ('glass-containers','plastic-containers','tin-containers','closures-seals')]
 expected_menu=['/packaging/']+container_urls+['/packaging/'+slug+'/' for slug in ('pouches-rollstock','cartons-boxes','labels','protective-packaging')]
 assert 'https://ludver.com/packaging/warehouse-supplies/' in urls
 for file,page in pages.items():
  assert 'containers-heading' in page.ids and page.container_links==container_urls,('Containers group',file)
  assert page.menu_links==expected_menu,('Packaging menu',file)
+assert [len(c['products']) for c in data['categories']]==[10,7,8,7,9,6,5,8,4]
+assert len({p['sampleCheck'] for p in products if p.get('sampleCheck')})==18
+for product in products:
+ content=(ROOT/'formats'/product['slug']/'index.html').read_text()
+ if product.get('sampleCheck'):
+  assert 'What to check on a sample' in content and len(product['quoteQuestions'])==3
+ refs=re.findall(r'data-add-product="([^"]+)"',content)
+ assert len(refs)==len(set(refs))==4 and refs[0]==product['id']
+ assert set(refs).issubset({p['id'] for p in products})
 assert len({p['id'] for p in products})==len(products)
 assert len({p['slug'] for p in products})==len(products)
 assert set(urls)=={p.canonical[0] for f,p in pages.items() if f.name!='404.html'}
@@ -97,4 +106,4 @@ for f in pages:
 assert (ROOT/'minimums-by-product/index.html').read_text().count('data-units=')==8
 assert all(country in (ROOT/'faq/index.html').read_text() for country in ('China','Vietnam','Malaysia','India','Canada','USA'))
 assert 'Request a factory-direct quote' in (ROOT/'index.html').read_text()
-print('PASS: 80 pages, 79 sitemap entries, grouped menus with eight links plus full catalogue, 46 formats, 55 catalogue images, local links, brand cards and Pages files.')
+print('PASS: 98 pages, 97 sitemap entries, grouped menus with eight links plus full catalogue, 64 formats, 73 catalogue images, local links, brand cards and Pages files.')

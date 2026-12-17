@@ -90,6 +90,42 @@
           "applications": ["Jam and preserves", "Dry pantry ingredients"],
           "options": ["Opening diameter and body profile", "Two-piece or single-piece closure options", "Clear label panel and decoration"],
           "quoteQuestions": ["What product and process must the jar suit?", "Which lid type and neck finish does your filler use?", "How much space does your front label need?"]
+        },
+        {
+          "id": "LD-G08",
+          "aliases": "glass cylinder pantry pickles preserve pasta sauce round jam honey",
+          "slug": "economy-round-food-jar",
+          "name": "Economy round food jar",
+          "summary": "A round glass jar with gently curved shoulders and a straight label panel. Compare the packed case count with your current jar when planning a repeat run.",
+          "material": "Clear glass with a matched metal closure",
+          "applications": ["Pasta sauces and relishes", "Preserves and pickled vegetables"],
+          "options": ["Body diameter and fill height", "Neck finish and lid style", "Label panel and case count"],
+          "quoteQuestions": ["How much product goes into each jar?", "Which closure and capper are you using?", "What case size fits your pallet layout?"],
+          "sampleCheck": "Fill a sample to your target weight. Mark the top of the contents, then wrap a paper label around the jar to see where the shoulder starts to lift the edge."
+        },
+        {
+          "id": "LD-G09",
+          "aliases": "low profile squat dip wide mouth glass food chunky salsa sauce spread",
+          "slug": "wide-salsa-jar",
+          "name": "Short wide salsa jar",
+          "summary": "A low glass jar with a broad opening for dips and chunky salsas. Allow for the extra width when you choose a divider and shipping case.",
+          "material": "Clear glass and a wide metal twist-off lid",
+          "applications": ["Salsa and chutney", "Dips and spreads"],
+          "options": ["Mouth diameter and overall height", "Lid colour and liner", "Short wrap label or lid decoration"],
+          "quoteQuestions": ["What is the largest piece in the recipe?", "How much vertical space does the front label need?", "Which lid sizes can your filling partner apply?"],
+          "sampleCheck": "Try the widest scoop or spoon you expect customers to use. Then load a full row into a sample case and check the clearance between neighbouring lid rims."
+        },
+        {
+          "id": "LD-G10",
+          "aliases": "olive vinegar glass cruet marasca pouring spout dressing pour insert square",
+          "slug": "oil-pourer-bottle",
+          "name": "Oil bottle with pourer finish",
+          "summary": "A slender glass bottle with a neck designed to take a pourer insert. Choose the opening with the oil, cap and filling line in mind.",
+          "material": "Clear or tinted glass with a matched pourer and cap",
+          "applications": ["Olive and infused oils", "Vinegars and dressings"],
+          "options": ["Body profile and glass tint", "Pourer opening and neck finish", "Cap clearance and seal"],
+          "quoteQuestions": ["What liquid will you dispense?", "How quickly should it pour?", "Who fits the insert and how is it applied?"],
+          "sampleCheck": "Pour from a full bottle and again when it is nearly empty. Watch the last drop, then close the cap and check whether the insert stays seated when you reopen it."
         }
       ]
     },
@@ -97,9 +133,9 @@
       "id": "plastic-containers",
       "title": "Plastic containers",
       "shortTitle": "Plastic",
-      "description": "PET and PP jar, bottle and tub formats considered around the product and filling process.",
+      "description": "Compare PET jars and shakers, HDPE squeeze bottles and plastic tubs by fill, dispensing method and lid style.",
       "intro": "These examples help frame a container discussion. Exact resin, geometry, colour, closure and intended-use documentation need confirmation. Approval must cover the actual contents, process, storage and transport conditions; appearance alone does not establish suitability.",
-      "materials": ["PET", "PP", "Matched cap, lid, liner and seal materials"],
+      "materials": ["PET", "PP", "HDPE", "Matched cap, lid, liner and seal materials"],
       "applications": ["Dry foods and ingredients", "Qualified filled-food programs", "Ordinary personal care"],
       "questions": [
         "What product, fill temperature and storage conditions define the application?",
@@ -150,6 +186,42 @@
           "applications": ["Qualified liquid food products", "Ordinary personal care liquids"],
           "options": ["Capacity and body profile", "Neck finish and cap", "Colour and label panel"],
           "quoteQuestions": ["What liquid, temperature and pressure conditions apply?", "Which bottle and closure dimensions are already in use?", "What compatibility and filling-line approval is required?"]
+        },
+        {
+          "id": "LD-P05",
+          "aliases": "squeezable condiment ketchup honey mustard nozzle plastic dressing squeeze high density polyethylene",
+          "slug": "hdpe-squeeze-bottle",
+          "name": "HDPE squeeze sauce bottle",
+          "summary": "A squeezable bottle for portioning sauces through a narrow tip. Match the bottle wall and dispensing opening to the thickness of your recipe.",
+          "material": "High-density polyethylene (HDPE) with a dispensing closure",
+          "applications": ["Ketchup and mustard", "Sauces and syrups"],
+          "options": ["Grip profile and wall flexibility", "Nozzle or flip-top opening", "Bottle opacity and label shape"],
+          "quoteQuestions": ["How thick is the product at serving temperature?", "Should it dispense a fine line or a larger portion?", "Does the bottle stand on its base or cap?"],
+          "sampleCheck": "Try a single serving at the start and end of a fill. Check the force needed, whether the bottle returns to shape and how cleanly the flow stops."
+        },
+        {
+          "id": "LD-P06",
+          "aliases": "plastic shaker jar seasoning herbs pepper sprinkle spice bottle container sifter",
+          "slug": "pet-spice-shaker",
+          "name": "PET spice shaker",
+          "summary": "A clear spice shaker with flat panels for front and back labels. Pair it with a dispensing cap suited to your finest powder and coarsest blend.",
+          "material": "PET body with a matched shaker cap",
+          "applications": ["Seasoning blends", "Dried herbs and rubs"],
+          "options": ["Body shape and label width", "Neck finish and cap orientation", "Sift holes or spoon opening"],
+          "quoteQuestions": ["What are the fill weights by blend?", "Does the cap need to line up with the front panel?", "How do you fill and seal each shaker?"],
+          "sampleCheck": "Shake both fine and coarse blends over a tray. Check the holes for bridging, then close the flap and look for grains trapped along its edge."
+        },
+        {
+          "id": "LD-P07",
+          "aliases": "tamper evident tear strip tear off tab clear plastic pp round food takeaway takeout deli container lid",
+          "slug": "tamper-band-deli-tub",
+          "name": "Tamper-band deli tub",
+          "summary": "A deli tub with a breakaway band that shows when the lid has been opened. Plan the label position around the pull tab and stacking rim.",
+          "material": "Plastic tub with a matching lid and integrated breakaway feature",
+          "applications": ["Dips and prepared salads", "Refrigerated spreads"],
+          "options": ["Tub volume and rim diameter", "Tab position and band style", "Lid profile and nesting depth"],
+          "quoteQuestions": ["Which fill volume and storage conditions apply?", "How is the lid pressed into place?", "How tall is each stack at delivery?"],
+          "sampleCheck": "Close several samples on the packing line and stack them as shipped. Check that the band stays intact, the tab is easy to find and opening leaves a visible change."
         }
       ]
     },
@@ -245,6 +317,18 @@
           "applications": ["Solid fragrance", "Personal care balms"],
           "options": ["Diameter and fill depth", "Brushed or printed exterior", "Cap liner and interior coating"],
           "quoteQuestions": ["How will the product be filled and cooled?", "Does the formula need a particular lining?", "Which lid grip and opening feel do you want?"]
+        },
+        {
+          "id": "LD-T08",
+          "aliases": "double lid inner plug cap canister loose leaf matcha round tea tin",
+          "slug": "double-lid-tea-caddy",
+          "name": "Double-lid tea caddy",
+          "summary": "A tea tin with a fitted inner lid beneath a decorative outer cap. Leave room for the inner lid and any folded tea bag above the fill.",
+          "material": "Formed metal with an inner plug lid and outer cap",
+          "applications": ["Loose-leaf tea", "Tea gift collections"],
+          "options": ["Usable depth below the inner lid", "Inner grip and outer cap fit", "Body print and lid finish"],
+          "quoteQuestions": ["Will the tea sit in a separate inner bag?", "What weight and leaf size will you pack?", "How should the two lids feel when opened?"],
+          "sampleCheck": "Fill the caddy with the bulkiest leaf blend. Seat the inner lid, close the outer cap and reopen both. Check for trapped leaves and enough room to grip the inner lid."
         }
       ]
     },
@@ -305,6 +389,42 @@
           "applications": ["Qualified food containers", "Ordinary personal care containers"],
           "options": ["Contact material and layer construction", "Seal and removal method", "Diameter and cap retention format"],
           "quoteQuestions": ["What container resin or glass finish and cap will be used?", "What contents and sealing equipment must the construction suit?", "What evidence of seal integrity and removal behaviour is required?"]
+        },
+        {
+          "id": "LD-C05",
+          "aliases": "continuous thread ct screw on cap jar bottle metal threaded tinplate liner",
+          "slug": "metal-screw-lid",
+          "name": "Metal screw lid",
+          "summary": "A metal lid that follows a continuous thread around the jar or bottle neck. Compare the thread drawing with your container before choosing the liner.",
+          "material": "Threaded metal shell with a liner selected for the application",
+          "applications": ["Threaded glass pantry jars", "Dry goods containers"],
+          "options": ["Thread profile and skirt depth", "Liner construction", "Ribbed edge, colour and top print"],
+          "quoteQuestions": ["Can you share the neck finish drawing?", "Which filling conditions must the liner suit?", "How does your line apply and check the cap?"],
+          "sampleCheck": "Use the intended container and capper for the trial. Check for cross-threading and agree opening and closing measurements with your filler before approving a lid."
+        },
+        {
+          "id": "LD-C06",
+          "aliases": "dual flip top lid shaker spice spoon pour sift sprinkle seasoning sifter two opening shaker jar",
+          "slug": "dual-flap-shaker-cap",
+          "name": "Dual-flap shaker cap",
+          "summary": "A two-flap cap for shaking out a little seasoning or measuring a spoonful. Choose the holes and larger opening around the blend and serving size.",
+          "material": "Moulded plastic with two hinged flaps",
+          "applications": ["Herb and spice jars", "Seasoning shakers"],
+          "options": ["Shake hole size and pattern", "Spoon opening and hinge position", "Thread finish and cap colour"],
+          "quoteQuestions": ["Which jar neck must the cap fit?", "How coarse is the largest ingredient?", "Which measuring spoon should fit?"],
+          "sampleCheck": "Open each flap separately with one hand. Compare a shake and a spoonful, then close both sides and check whether seasoning prevents either flap from seating."
+        },
+        {
+          "id": "LD-C07",
+          "aliases": "fliptop snap hinged bottle sauce squeeze plastic spout lid dispensing orifice",
+          "slug": "flip-top-dispensing-cap",
+          "name": "Flip-top dispensing cap",
+          "summary": "A hinged cap with a single dispensing opening for one-handed use. Match the opening and plug to the product flow and the bottle neck.",
+          "material": "Moulded plastic closure with an integral hinge and sealing plug",
+          "applications": ["Condiment bottles", "Personal care bottles"],
+          "options": ["Opening diameter and plug fit", "Hinge position and lid travel", "Thread and grip texture"],
+          "quoteQuestions": ["Which bottle finish do you use?", "What portion should one squeeze deliver?", "How will the bottle travel and be stored?"],
+          "sampleCheck": "Dispense onto a clean surface and close the lid without wiping the tip. Reopen it to check residue around the plug and whether the hinge holds the lid clear of the stream."
         }
       ]
     },
@@ -387,6 +507,42 @@
           "applications": ["Dried fruit and nuts", "Powders and dry mixes"],
           "options": ["Opening width and bottom gusset", "Zipper and tear notch position", "Finish and clear window"],
           "quoteQuestions": ["How wide is the filling nozzle?", "Will the contents leave crumbs or dust near the zipper?", "Which flavours share one pouch size?"]
+        },
+        {
+          "id": "LD-F07",
+          "aliases": "side gusseted coffee bean roast pouch bag kraft foil beans ground bag",
+          "slug": "side-gusset-coffee-bag",
+          "name": "Side-gusset coffee bag",
+          "summary": "A tall coffee bag with folded side panels that expand as you fill it. Compare the filled width and top fold with your shelf space and shipping case.",
+          "material": "Flexible laminate with an optional paper outer layer",
+          "applications": ["Whole bean coffee", "Ground coffee"],
+          "options": ["Gusset depth and bag length", "Valve location and top fold", "Film structure and print panels"],
+          "quoteQuestions": ["What are your roast weights and packing interval?", "How is the top sealed and folded?", "Which faces are visible on the shelf?"],
+          "sampleCheck": "Fill the bag, seal it and make the final fold. Check whether the gussets open evenly and whether the roast name stays visible from the front and side."
+        },
+        {
+          "id": "LD-F08",
+          "aliases": "single serve slim packet sachet powder narrow stickpack sugar hydration portion instant coffee",
+          "slug": "stick-pack",
+          "name": "Stick pack",
+          "summary": "A narrow, single-serve pack for powders or granules. Set the width with your packing line and the container customers pour into.",
+          "material": "Printed film or laminate formed and sealed on a stick pack line",
+          "applications": ["Instant drink mixes", "Sugar and seasoning portions"],
+          "options": ["Stick width and cut length", "Tear position and end seals", "Film roll width and print repeat"],
+          "quoteQuestions": ["How many grams go in one serving?", "Which machine and lane width will run the film?", "How many sticks go in a retail carton?"],
+          "sampleCheck": "Make a short run at the target fill weight. Tear the pack and pour into the narrowest intended opening. Check for trapped powder in the end seal and residue after emptying."
+        },
+        {
+          "id": "LD-F09",
+          "aliases": "center seal centre back fin pillow pack snack chip packet flow wrap ffs vffs pouch",
+          "slug": "centre-seal-pillow-bag",
+          "name": "Centre-seal pillow bag",
+          "summary": "A pillow-shaped snack bag with a lengthwise seam on the back. Plan artwork and date coding around the seam and the two end seals.",
+          "material": "Flexible film supplied as a printed web for form-fill-seal equipment",
+          "applications": ["Snacks and nuts", "Individually wrapped dry goods"],
+          "options": ["Film width and print repeat", "Back seam and end seal width", "Tear feature and code area"],
+          "quoteQuestions": ["What product and fill weight are you running?", "What forming tube or web width does the machine use?", "Where should the batch code appear?"],
+          "sampleCheck": "Wrap the artwork around a filled sample and trace the folded seam. Check the back panel and barcode from both sides, then verify the cut position across several packs."
         }
       ]
     },
@@ -447,6 +603,30 @@
           "applications": ["Food-manufacturer cases", "General product distribution"],
           "options": ["Case dimensions and pack quantity", "Board construction and flute", "Print and sealing method"],
           "quoteQuestions": ["What is the unit arrangement and total packed weight?", "What pallet, stacking and storage conditions apply?", "How will the case be erected, sealed and transported?"]
+        },
+        {
+          "id": "LD-B05",
+          "aliases": "belly band slide sleeve wrap cardboard kraft carton tray box paper board slip food",
+          "slug": "paperboard-sleeve",
+          "name": "Folding paperboard sleeve",
+          "summary": "An open-ended paperboard sleeve that slides over a tray, tub or box. Keep the inner pack common across flavours and change the printed sleeve.",
+          "material": "Printed or unprinted paperboard with a glued or locking seam",
+          "applications": ["Prepared food trays", "Gift boxes and seasonal sets"],
+          "options": ["Panel widths and fold positions", "Board grade and grain direction", "Seam location and viewing cut-outs"],
+          "quoteQuestions": ["What are the outside dimensions of the filled pack?", "How will the sleeve be applied?", "Which areas need to stay visible?"],
+          "sampleCheck": "Slide the sleeve over the smallest and largest filled samples. Check that it stays in place when lifted and leaves the opening tab, dates and codes clear."
+        },
+        {
+          "id": "LD-B06",
+          "aliases": "crash lock base autobottom automatic lock pre glued folding box retail paperboard",
+          "slug": "auto-bottom-carton",
+          "name": "Auto-bottom carton",
+          "summary": "A folding carton with a pre-glued base that opens into place as you square the box. Compare assembly time and base support with your current carton.",
+          "material": "Creased and glued folding paperboard",
+          "applications": ["Bottled personal care products", "Boxed pantry goods"],
+          "options": ["Internal dimensions and board grade", "Base fold and glue pattern", "Top tuck and display finish"],
+          "quoteQuestions": ["What is the filled weight and footprint?", "Will a person or machine open the cartons?", "How many packs must the line assemble per minute?"],
+          "sampleCheck": "Open ten flat cartons at your normal pace. Load each one and check that the base sits square, stays closed during handling and clears the conveyor guides."
         }
       ]
     },
@@ -507,6 +687,18 @@
           "applications": ["Case and carton identification", "Lot and product identification"],
           "options": ["Label dimensions and layout", "Printer-compatible construction", "Preprint and variable-data areas"],
           "quoteQuestions": ["Which printer and print method will produce the variable information?", "What surface and storage conditions must the label suit?", "What barcode, text and verification requirements apply?"]
+        },
+        {
+          "id": "LD-L05",
+          "aliases": "wrap around bottle jar cylindrical film plastic clear transparent roll water beverage laminated",
+          "slug": "wraparound-film-label",
+          "name": "Wraparound film label",
+          "summary": "A film label that carries artwork around a cylindrical bottle or jar. Set the seam position with the label panel and applicator in view.",
+          "material": "Clear or opaque film with an application-specific adhesive system",
+          "applications": ["Beverage bottles", "Cylindrical pantry jars"],
+          "options": ["Clear or opaque film and print backing", "Overlap or gap at the seam", "Roll direction, core and web width"],
+          "quoteQuestions": ["What is the circumference at the label panel?", "Which applicator and adhesive method do you use?", "Will the pack encounter condensation or rubbing?"],
+          "sampleCheck": "Apply a full-size proof to a filled container. Check the seam from the front, scan the barcode and look for edge lift after handling at the expected temperature."
         }
       ]
     },
@@ -589,6 +781,30 @@
           "applications": ["Trading cards", "Encapsulated collectibles"],
           "options": ["One or multiple slab cavities", "Finger notch and insert depth", "Exterior board and interior print"],
           "quoteQuestions": ["What is the largest sleeved case you ship?", "How many slabs travel in each parcel?", "Which areas must stay clear of contact?"]
+        },
+        {
+          "id": "LD-R07",
+          "aliases": "card graded trading slab insert corrugated cardboard paperboard foam alternative collectible holder tray",
+          "slug": "slab-cradle",
+          "name": "Folded board slab cradle",
+          "summary": "A folded board insert that supports a graded card case at its edges. Size the rails around the protective sleeve and leave space to lift the slab out.",
+          "material": "Die-cut and scored paperboard or fine-flute corrugated board",
+          "applications": ["Single graded cards", "Encapsulated collectibles"],
+          "options": ["Rail height and folded width", "Finger access and corner relief", "Outer mailer fit"],
+          "quoteQuestions": ["What are the smallest and largest sleeved cases?", "Which areas should stay clear of the board?", "How quickly does the insert need to fold?"],
+          "sampleCheck": "Use dummy slabs at both size limits. Close the mailer, check for movement and inspect the sleeve for rub marks. Time assembly and removal before ordering a trial batch."
+        },
+        {
+          "id": "LD-R08",
+          "aliases": "multiple multi card slab graded trading collectible mailer corrugated cardboard divider two double twin shipping box",
+          "slug": "multi-slab-mailer",
+          "name": "Multi-slab compartment mailer",
+          "summary": "A divided mailer for shipping several graded card cases in one parcel. Choose a compartment layout for the combinations you send most often.",
+          "material": "Corrugated mailer with fitted board partitions",
+          "applications": ["Multi-card orders", "Mixed-size graded collectibles"],
+          "options": ["Compartment count and divider height", "Sleeved case depth and clearance", "Lid support and closure style"],
+          "quoteQuestions": ["How many slabs ship together most often?", "Which holder sizes might share the same mailer?", "How should a partly filled order be secured?"],
+          "sampleCheck": "Pack the lightest and heaviest order mixes using dummy cases. Check that the partitions stay seated and the lid clears each case. Include partially filled boxes in transit trials."
         }
       ]
     },

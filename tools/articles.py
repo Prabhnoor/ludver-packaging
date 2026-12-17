@@ -5,7 +5,7 @@ ARTICLES = [
 ('custom-food-packaging-manufacturers-co-packers','food-production','04 June 2026','Food manufacturing',
 'Custom food packaging for manufacturers and co-packers',
 'The quickest way to narrow down a jar, pouch or carton is to ask the person who will fill it. Here’s what to put in front of your co-packer before you approve artwork.',
-'Three tomato sauce jars on a stainless steel packing line','G03 C02 L01',
+'Three tomato sauce jars on a stainless steel packing line','G09 C02 L05',
 'Which filling line will run your product?',
 [
 ('Start at the filling station','Ask for the line’s format sheet and a sample that already runs well. For jars, record the body diameter, neck finish and maximum height under the capper. For pouches, record how the machine grips the bag, how wide the mouth opens and where the jaws seal. Mark fixed dimensions on the drawing before a designer starts work.'),
@@ -16,7 +16,7 @@ ARTICLES = [
 ('custom-glass-jars-and-closures','glass-and-closures','23 June 2026','Glass & closures',
 'Custom glass jars and closures for food brands',
 'A lid that looks right on a jar can still be wrong for the capper. Compare a candidate jar and closure as a pair, then check the label and shipping case.',
-'Honey jar with a gold lid, an empty glass jar and loose closures','G01 C02 R03',
+'Honey jar with a gold lid, an empty glass jar and loose closures','G08 C02 R03',
 'Do you have the current jar and closure drawings?',
 [
 ('Measure what you sell','Fill a sample to the target weight with the actual recipe. Mark the fill line and check the space left under the lid with your process team. A jar’s brimful volume describes how much liquid reaches the rim. It does not tell you how many grams of honey or relish will sit at your preferred fill line.'),
@@ -38,7 +38,7 @@ ARTICLES = [
 ('coffee-packaging-degassing-valves','coffee-packaging','28 July 2026','Coffee',
 'Coffee packaging with degassing valves',
 'Start with the interval between roasting and sealing. It shapes the conversation about a one-way valve, available headspace and the finished bag.',
-'A navy coffee bag with a round valve on a roaster’s worktop','F05 F02 L01',
+'A navy coffee bag with a round valve on a roaster’s worktop','F05 F07 L01',
 'How soon after roasting do you seal each bag?',
 [
 ('Describe your roast schedule','Record the roast, whole bean or ground format, typical packing interval and longest expected time to delivery. Freshly roasted coffee releases gas. A one-way valve gives that gas a route out of the pack. Your roaster and packaging team should check the valve and film together under actual storage conditions.'),
@@ -49,7 +49,7 @@ ARTICLES = [
 ('custom-tins-tea-confectionery','custom-tins','18 August 2026','Metal packaging',
 'Custom tins for tea and confectionery',
 'An embossed lid makes a strong first impression. The second impression comes when someone opens the tin and sees how the product sits inside.',
-'A deep green tea tin with gold decoration beside loose tea leaves','T01 T05 T06',
+'A deep green tea tin with gold decoration beside loose tea leaves','T08 T05 T06',
 'What will sit inside the tin, including any bag or tray?',
 [
 ('Choose the inner pack first','Measure a filled tea bag with the folded top in place. For chocolates, measure the tray at its widest flange and include any pad above it. Ask the team responsible for product quality to confirm the required barrier and food-contact documentation for each layer.'),
@@ -60,7 +60,7 @@ ARTICLES = [
 ('packaging-trading-cards-graded-collectibles','slab-protection','03 September 2026','Protection',
 'Packaging for trading cards and graded collectibles',
 'Work outward from the case. A graded slab needs space for its sleeve, support at the edges and a way to lift it out without dragging it across the insert.',
-'A collectible card in a clear case and fitted insert inside a kraft mailer','R06 R01 R04',
+'A collectible card in a clear case and fitted insert inside a kraft mailer','R06 R07 R08',
 'How many cases travel in a typical order?',
 [
 ('Build a size set','Measure the smallest and largest holders in your actual order mix. Include raised edges, protective sleeves and resealable flaps. Record thickness separately. Even a small change can affect how high a stack sits under the lid.'),
@@ -104,7 +104,7 @@ ARTICLES = [
 ('consolidate-packaging-suppliers','consolidate-suppliers','24 November 2026','Operations',
 'How to consolidate packaging suppliers',
 'Start with the components that cause the most follow-up. A jar, its lid and its label are a useful first group because a change to one can hold up the other two.',
-'An olive oil bottle with its matching printed carton and roll of labels','G03 L01 B01',
+'An olive oil bottle with its matching printed carton and roll of labels','G10 L01 B06',
 'Which components would you like to order together?',
 [
 ('Map one repeat order','Pull the last three purchase orders for a single product. List each component, who approved it, the promised and actual delivery dates, and the hours spent resolving exceptions. Circle delays caused by a missing drawing, a changed colour or two parts that failed to fit.'),

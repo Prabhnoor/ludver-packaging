@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'catalogue-data.json').read_text())
 CATEGORIES = DATA['categories']
 PRODUCTS = [(c, p) for c in CATEGORIES for p in c['products']]
-VERSION = 'ludver-direct-20261217'
+VERSION = 'ludver-catalogue-64-20261217'
 PAGES = []
 CONFIG_SOURCE = (ROOT / 'site-config.js').read_text()
 ENQUIRY_ADDRESS = re.search(r'enquiryAddress:\s*"([^"]+)"', CONFIG_SOURCE).group(1)
@@ -108,6 +108,12 @@ def page_intro(eyebrow, title, description, extra=''):
 def category_card(c):
     return f'<article class="category-tile"><a class="tile-image" href="{cat_url(c)}">{photo(c)}</a><div class="tile-meta"><span>{len(c["products"]):02} example formats</span><span>{arrow()}</span></div><h3><a href="{cat_url(c)}">{e(c["title"])}</a></h3><p>{e(c["description"])}</p><a class="project-link" href="{cat_url(c)}">Explore {e(c["shortTitle"].lower())}{arrow()}</a></article>'
 
+def sample_guidance(p):
+    if p.get("sampleCheck"):
+        return '<h3>What to check on a sample</h3><p class="body-copy">'+e(p['sampleCheck'])+'</p>'
+    return ('<p class="body-copy">Consider the container, closure, label, outer packaging and packing process together. '
+            'Request the relevant drawings and supplier documents as part of your project review.</p>')
+
 def product_card(c, p):
     short = p['summary'].split('. ')[0].rstrip('.') + '.'
     search = ' '.join([p['id'],p['name'],p['summary'],p['material'],c['title'],c['shortTitle'],*c.get('searchTerms', []),*p['applications']]).lower()
@@ -156,7 +162,7 @@ def build():
             body=crumbs([('Packaging','/packaging/'),(c['title'],cat_url(c)),(p['name'],None)])
             body+=f'<div class="wrap product-detail-hero"><div class="product-detail-image">{photo(c,p,eager=True)}<p class="image-disclosure">Illustrative packaging concept</p></div><div><p class="eyebrow">{e(c["title"])} / {e(p["id"])}</p><h1>{e(p["name"])}</h1><p class="page-lede">{e(p["summary"])}</p><p class="format-reference">Format reference {e(p["id"])} · Customization by project</p><div class="actions"><button class="btn" type="button" data-add-product="{e(p["id"])}" hidden>Add to request <span aria-hidden="true">+</span></button><a class="btn secondary" href="/quote/?product={quote(p["id"])}">Ask about this format{arrow()}</a></div><p class="micro">Share your quantity and intended use. Exact construction, suitability, samples and delivery terms are agreed in the quotation.</p></div></div>'
             body+='<section class="section rule"><div class="wrap detail-columns"><div><p class="eyebrow">Make it fit</p><h2>Options to<br>work through.</h2>'+bullet_list(p['options'])+'</div><div><p class="eyebrow">Prepare your brief</p><h2>Questions<br>to begin with.</h2>'+bullet_list(p['quoteQuestions'])+'</div></div></section>'
-            body+='<section class="section muted-section"><div class="wrap two-column"><div><p class="eyebrow">Application & materials</p><h2>Consider the<br>whole pack.</h2></div><div><h3>Applications to discuss</h3>'+bullet_list(p['applications'])+'<h3>Material</h3><p class="body-copy">'+e(p['material'])+'</p><p class="body-copy">Consider the container, closure, label, outer packaging and packing process together. Request the relevant drawings and supplier documents as part of your project review.</p></div></div></section>'
+            body+='<section class="section muted-section"><div class="wrap two-column"><div><p class="eyebrow">Application & materials</p><h2>Consider the<br>whole pack.</h2></div><div><h3>Applications to discuss</h3>'+bullet_list(p['applications'])+'<h3>Material</h3><p class="body-copy">'+e(p['material'])+'</p>'+sample_guidance(p)+'</div></div></section>'
             related=related_formats(c,p,PRODUCTS)
             body+='<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Pairings & alternatives</p><h2>Build your packaging set.</h2></div><div><p>Explore these formats together. We’ll check dimensions, fit and materials with you before production.</p><a class="project-link" href="'+cat_url(c)+'">All '+e(c['title'].lower())+arrow()+'</a></div></div><div class="product-grid related-grid">'+''.join(product_card(k,x) for k,x in related)+'</div></div></section>'
             layout(product_url(p),p['name'],p['summary'].split('. ')[0]+'.',body,image='/assets/catalogue/'+p['slug']+'.webp')

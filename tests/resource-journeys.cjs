@@ -19,6 +19,10 @@ const assert = require("node:assert/strict");
         ["aluminum tin", /aluminium/i], ["mason jar", /mason/i],
         ["doypack", /stand-up/i], ["polymailer", /poly mailer/i],
         ["zipper pouch", /zipper/i], ["sticker", /label/i],
+        ["tea caddies", /tea caddy/i], ["salsa jars", /salsa/i],
+        ["squeeze bottles", /hdpe squeeze/i], ["shaker caps", /dual-flap/i],
+        ["center seal bag", /centre-seal/i], ["belly band", /paperboard sleeve/i],
+        ["wrap around label", /wraparound/i], ["twin slab mailer", /multi-slab/i],
       ]) {
         await search.fill(query);
         assert.match((await visible.allTextContents())[0] || "", expected, query);

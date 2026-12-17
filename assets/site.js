@@ -210,7 +210,7 @@
     document.querySelector(".search-examples").hidden = false;
     const grid = cards[0].parentElement;
     const tokens = (value) => (value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
-      .map(word => word.replace(/(box|pouch|brush)es$/, "$1")
+      .map(word => word.replace(/ies$/, "y").replace(/(box|pouch|brush)es$/, "$1")
         .replace(/([^s])s$/, "$1").replace(/^standup$/, "doypack"));
     const primaryTypes = new Map([
       ["jar", ["glass-containers", "plastic-containers"]],
