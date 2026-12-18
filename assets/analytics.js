@@ -54,7 +54,12 @@
     } catch { /* No referrer. */ }
     const params = new URLSearchParams(location.search);
     const sources = ["thomasnet", "packagingstrategies", "curlie", "sourceforge", "land-book"];
-    if (sources.includes(params.get("utm_source")) &&
+    // Landbook supplies fixed ref values instead of standard UTM fields.
+    if (["land-book", "land-book.com"].includes(params.get("ref"))) {
+      fields.campaign_source = "land-book";
+      fields.campaign_medium = "referral";
+      fields.campaign_name = params.get("ref") === "land-book" ? "design_profile" : "design_gallery";
+    } else if (sources.includes(params.get("utm_source")) &&
         params.get("utm_medium") === "referral" &&
         params.get("utm_campaign") === "supplier_profiles") {
       fields.campaign_source = params.get("utm_source");

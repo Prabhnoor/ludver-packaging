@@ -84,6 +84,11 @@ assert.equal(sent().length, 6);
 assert.equal(page.location.reloaded, true);
 assert.ok(page.cleared.some(v => v.includes("_ga_BBVMJZ4QFR=")));
 assert.ok(page.cleared.every(v => !v.includes("other=")));
+for (const [ref, name] of [["land-book", "design_profile"], ["land-book.com", "design_gallery"], ["SECRET", undefined]]) {
+  const page = visit({value: saved("allow"), search: "?ref=" + ref + "&body=SECRET"});
+  assert.equal(page.window.dataLayer[1][1].campaign_name, name);
+  assert.doesNotMatch(JSON.stringify(page.window.dataLayer), /SECRET/);
+}
 const cross = visit({value: saved("allow"), referrer: "https://mail.google.com/mail/?body=SECRET",
   search: "?utm_source=thomasnet&utm_medium=referral&utm_campaign=supplier_profiles&body=SECRET"});
 assert.equal(cross.window.dataLayer[1][1].campaign_source, "thomasnet");

@@ -73,6 +73,7 @@ for file, parsed in pages.items():
   assert '/assets/analytics.js' not in file.read_text()
   continue
  content=file.read_text()
+ assert '&lt;a href=' not in content, ('Escaped link',file)
  assert content.count('/assets/analytics.js?') == content.count('data-privacy-settings') == 1
  assert 'googletagmanager.com' not in content
  assert 'data-decision="allow"' in content and 'data-decision="deny"' in content
