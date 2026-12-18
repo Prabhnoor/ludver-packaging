@@ -3,16 +3,25 @@ from html import escape
 
 EFFECTIVE = '<time datetime="2026-12-17">December 17, 2026</time>'
 
+PRIVACY_EFFECTIVE = '<time datetime="2026-12-18">December 18, 2026</time>'
+
 # Each section has a stable anchor, a heading and one or more paragraphs.
 PRIVACY = [
     ('scope', 'Who this policy covers',
-     'Ludver Packaging (“Ludver,” “we” or “us”) operates ludver.com. This policy covers visitors and the people who contact us on behalf of a business, including buyers, designers, co-packers and delivery contacts. A business email or a name on a shipping label can identify a person even when the project belongs to a company.',
+     'Ludver Packaging LLC (“Ludver,” “we” or “us”) operates ludver.com. This policy covers visitors and the people who contact us on behalf of a business, including buyers, designers, co-packers and delivery contacts. A business email or a name on a shipping label can identify a person even when the project belongs to a company.',
      'You can browse the catalogue without an account. If you send us a question, we receive the details in your message. The website does not take payment or accept file uploads.'),
 
     ('visiting', 'Hosting and online tracking',
      'GitHub Pages hosts this site. Your browser sends requests for pages and assets to GitHub. GitHub logs IP addresses for security, including for visitors who are signed out. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub’s hosting notice</a> for details.',
      'Our site puts some search terms, catalogue filters and product references in page addresses. They can appear in browser history, shared links and requests to the host. Keep private details out of catalogue searches.',
-     'Ludver does not use advertising cookies, tracking pixels or third-party analytics on this site. The site does not sell visitor data, share it for cross-site targeted advertising or use automated profiling to decide whether you qualify for a quote. The site works the same way with Do Not Track or Global Privacy Control enabled because these pages do not engage in that tracking, sale or sharing.'),
+     'We do not sell visitor data, share it for cross-site targeted advertising or use automated profiling to decide whether you qualify for a quote. We use Google Search Console to see which searches bring visitors to our pages. This does not install a tracking tag on your device.'),
+
+    ('analytics', 'Optional Google Analytics cookies',
+     'If you select “Allow analytics,” we load the Google tag and use Google Analytics 4 to understand how people find our site, which pages they visit and where the quote process could be easier. You can decline and still use the catalogue and all quote features. We keep analytics off if your browser sends Global Privacy Control or Do Not Track.',
+     'Google receives a browser identifier, device and browser information, page titles and clean page addresses, the referring site when available and selected campaign codes. Google uses your IP address to estimate your general location. Analytics cookies such as _ga and the property-specific _ga cookie help distinguish visits. We set a 180-day cookie lifetime and disable advertising personalization and Google signals.',
+     'We count adding a format, starting to edit a brief, copying it and requesting an email draft. We may record the quote mode and choice of email app. We exclude the contents of the brief, contact fields, search text and email draft links from these events. Requesting a draft does not tell us whether you sent it.',
+     'Use “Cookie settings” in the footer to change your mind. Selecting “Decline” stops future measurement and clears our Analytics cookies in this browser. It does not undo earlier processing. We use local storage to remember either choice for 180 days. If you block storage or clear site data, you may be asked again.',
+     'Google may process analytics data in the United States and other countries. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>. Contact us at {contact} with questions about past data or to exercise your privacy rights.'),
 
     ('drafts', 'Saving and clearing a quote draft',
      'The site uses browser session storage to remember selected formats, quantities, specifications and form entries while you browse in the same tab. These entries can include your company, destination, delivery timing, preferred currency, annual usage and packaging requirements. Typing in the quote form does not submit your brief to Ludver.',
@@ -29,7 +38,7 @@ PRIVACY = [
      'Where a legal basis is required, the basis depends on the activity and local law. It may include your consent, steps you ask us to take before entering a contract with you, performance of that contract, legal obligations, or legitimate interests in managing business relationships and protecting the site where permitted.'),
 
     ('sharing', 'Who may receive information',
-     'The people handling your inquiry and providers supporting our email, hosting or business records may process relevant information. A manufacturer may need a drawing to check a closure. A freight provider may need a delivery contact and address to arrange a sample shipment.',
+     'The people handling your inquiry and providers supporting our email, hosting, analytics or business records may process relevant information. A manufacturer may need a drawing to check a closure. A freight provider may need a delivery contact and address to arrange a sample shipment.',
      'We may also provide relevant records to professional advisers, insurers or authorities when needed to meet legal obligations, investigate fraud, protect safety or resolve a claim. If a project requires special restrictions on who can see a file, discuss them with us before sharing it.'),
 
     ('international', 'International processing',
@@ -37,7 +46,7 @@ PRIVACY = [
      'Contact us before sending restricted information if your organization has data location requirements. You can ask which locations and providers are relevant to your project and what safeguards apply.'),
 
     ('retention', 'Retention and security',
-     'Browser drafts, hosting logs and provider-held email drafts follow the storage practices described above. For information we receive, retention depends on the purpose of the record. For example, a proof may still be needed for repeat orders after a pricing inquiry has closed. Invoices may be subject to mandatory tax retention periods.',
+     'Browser drafts, analytics preferences, hosting logs and provider-held email drafts follow the storage practices described above. For information we receive, retention depends on the purpose of the record. For example, a proof may still be needed for repeat orders after a pricing inquiry has closed. Invoices may be subject to mandatory tax retention periods.',
      'We consider whether the project is still active, whether a record is needed for a reorder, warranty issue or dispute, and applicable legal requirements. You can ask us to review whether we still need a particular file or message.',
      'The site uses HTTPS. Email and online storage carry risks. Please do not send passwords, full payment card details, identity documents or unrelated sensitive information. If a message reaches the wrong person or you suspect misuse, contact us promptly with the project reference.'),
 
@@ -118,7 +127,7 @@ def build_legal_pages(layout, crumbs, email):
     contact = f'<a href="mailto:{escape(email)}">{escape(email)}</a>'
     for slug, title, intro, sections in [
         ('privacy-policy', 'Privacy Policy',
-         'This policy explains how Ludver Packaging handles information when you browse ludver.com, prepare a quote request or contact us.', PRIVACY),
+         'Learn how Ludver Packaging handles optional Google Analytics cookies, quote drafts and information you share when you contact us.', PRIVACY),
         ('terms-and-conditions', 'Terms & Conditions',
          'These terms cover website use and quote requests. Your project agreement sets the terms for pricing, production, delivery and remedies.', TERMS),
     ]:
@@ -129,7 +138,7 @@ def build_legal_pages(layout, crumbs, email):
             content.append(f'<section id="{key}"><h2>{escape(heading)}</h2>{copy}</section>')
         body = crumbs([(title, None)]) + f"""
         <article class="wrap policy">
-          <p class="eyebrow">Effective {EFFECTIVE}</p>
+          <p class="eyebrow">Effective {PRIVACY_EFFECTIVE if slug == 'privacy-policy' else EFFECTIVE}</p>
           <h1>{escape(title)}</h1>
           <p class="page-lede">{escape(intro)}</p>
           <div class="policy-layout rule">

@@ -136,7 +136,9 @@
   };
   const params = new URLSearchParams(location.search);
   if (location.pathname === "/quote/" && validIDs.has(params.get("product"))) {
+    const wasSelected = request.some((item) => item.id === params.get("product"));
     request = core.add(request, params.get("product"), validIDs);
+    if (!wasSelected) window.ludverEvent?.("quote_item_added");
     persist();
     const consumedURL = new URL(location.href);
     consumedURL.searchParams.delete("product");
@@ -186,6 +188,7 @@
         return;
       }
       updateCounts();
+      window.ludverEvent?.("quote_item_added");
       announce(productMap.get(id).name + " added. ", true);
     });
   });
@@ -423,6 +426,7 @@
     updatePreview();
     try {
       await navigator.clipboard.writeText(previewText.value);
+      window.ludverEvent?.("quote_brief_copied", mode.value);
       status.textContent =
         "Brief copied. Paste it into your email, review it and send it to contact us.";
     } catch {
@@ -477,6 +481,13 @@
   });
   showMode();
   form.addEventListener("input", saveBrief);
+  function onFirstEdit() {
+    form.removeEventListener("input", onFirstEdit);
+    document.getElementById("request-items")?.removeEventListener("input", onFirstEdit);
+    window.ludverEvent?.("quote_start", mode.value);
+  }
+  form.addEventListener("input", onFirstEdit);
+  document.getElementById("request-items")?.addEventListener("input", onFirstEdit);
   if (requestedFormat || params.has("mode") || familyParam || params.has("industry")) saveBrief();
   const clearBrief = document.createElement("button");
   clearBrief.type = "button";
@@ -596,6 +607,7 @@
         "This is a long brief. Copy the full text above into your email, or open a blank Gmail draft using the link below.";
       return;
     }
+    window.ludverEvent?.("quote_draft_requested", mode.value, channel);
     if (channel === "mailto") {
       location.href = url;
       status.textContent =

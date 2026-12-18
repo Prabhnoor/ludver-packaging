@@ -68,6 +68,24 @@ for file,p in pages.items():
   if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,('Missing anchor',str(file),value)
 urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 assert len(urls)==97 and len(set(urls))==97,('Sitemap',len(urls))
+for file, parsed in pages.items():
+ if file.name=='404.html':
+  assert '/assets/analytics.js' not in file.read_text()
+  continue
+ content=file.read_text()
+ assert content.count('/assets/analytics.js?') == content.count('data-privacy-settings') == 1
+ assert 'googletagmanager.com' not in content
+ assert 'data-decision="allow"' in content and 'data-decision="deny"' in content
+ markup=[json.loads(block) for block in re.findall('<script type="application/ld\\+json">(.*?)</script>',content)]
+ if file==ROOT/'index.html':
+  assert markup[0]['@type']=='Organization' and markup[0]['url']=='https://ludver.com/'
+ elif 'breadcrumbs' in content:
+  assert len(markup)==1 and markup[0]['@type']=='BreadcrumbList'
+  entries=markup[0]['itemListElement']
+  assert len(entries)>=2 and [x['position'] for x in entries]==list(range(1,len(entries)+1))
+  assert all(x['item'].startswith('https://ludver.com/') for x in entries[:-1])
+for field in ['description','og:title']:
+ assert len({p.meta[field][0] for f,p in pages.items() if f.name!='404.html'})==97
 assert len(pages)==98,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
 assert len(data['categories'])==9 and len(products)==62
@@ -82,6 +100,7 @@ assert [len(c['products']) for c in data['categories']]==[10,7,7,7,9,6,5,7,4]
 assert len({p['sampleCheck'] for p in products if p.get('sampleCheck')})==62
 for product in products:
  content=(ROOT/'formats'/product['slug']/'index.html').read_text()
+ assert re.search(r'<div class="buyer-links"><p><a href="/articles/',content)
  assert product['specLabel'] and ('?product='+product['id']+'&amp;mode=match') in content
  if product.get('sampleCheck'):
   assert 'What to check on a sample' in content and len(product['quoteQuestions'])==3
@@ -127,8 +146,10 @@ assert 'id="projects"' in portfolio and '>Ludver Projects</h1>' in portfolio
 assert 'id="partners"' not in portfolio and 'partner showcase' not in portfolio.lower()
 assert 'href="/quote/?mode=match"' in portfolio
 images=re.findall(r'src="/assets/portfolio/([^"?]+\.webp)(?:\?[^"]+)?"',portfolio)
-captions=re.findall(r'<figcaption><strong>[^<]+</strong><span>[^<]+</span></figcaption>',portfolio)
-assert len(captions)==len(images)==len(set(images))==portfolio.count('<figure>')>0
+captions=re.findall(r'<figcaption><strong>[^<]+</strong><span><a href="/(?:formats|packaging)/[a-z0-9-]+/">[^<]+</a></span></figcaption>',portfolio)
+assert len(captions)==len(images)==len(set(images))==portfolio.count('<figure id="')>0
+for anchor,slug in re.findall(r'<figure id="([a-z-]+)">.*?<a href="/formats/([a-z-]+)/">',portfolio,re.S):
+ assert '/portfolio/#'+anchor in (ROOT/'formats'/slug/'index.html').read_text()
 assert set(images)=={f.name for f in (ROOT/'assets/portfolio').glob('*.webp')}
 assert '.jpg' not in portfolio.lower() and 'download' not in portfolio
 assert (ROOT/'minimums-by-product/index.html').read_text().count('data-units=')==8

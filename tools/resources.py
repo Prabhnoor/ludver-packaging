@@ -2,6 +2,7 @@
 from html import escape as e
 from urllib.parse import urlencode
 from articles import ARTICLES
+from seo import PROJECTS
 
 # Asset key, brand, format, intrinsic image dimensions and alt text, in display order.
 LUDVER_PROJECTS = [
@@ -89,10 +90,12 @@ def render_portfolio():
     cards = []
     for key, brand, product, (width, height), description in LUDVER_PROJECTS:
         loading = 'eager' if len(cards) < 3 else 'lazy'
-        cards.append(f"""<figure>
+        slug = PROJECTS[key]
+        href = '/formats/' + slug + '/' if slug else '/packaging/labels/'
+        cards.append(f"""<figure id="{e(key)}">
           <img class="work-photo" src="/assets/portfolio/{e(key)}.webp?v=studio1" width="{width}" height="{height}"
                loading="{loading}" alt="{e(description)}">
-          <figcaption><strong>{e(brand)}</strong><span>{e(product)}</span></figcaption>
+          <figcaption><strong>{e(brand)}</strong><span><a href="{href}">{e(product)}</a></span></figcaption>
         </figure>""")
     return f"""
     <section class="wrap work" id="projects" aria-labelledby="project-title">
@@ -160,17 +163,25 @@ def build_resources(layout, crumbs, intro, product_card, products):
         first=crumbs([(title,None)])
         if slug != 'portfolio':
             first+=intro('Ludver resources',heading,desc)
-        layout('/'+slug+'/',title,desc,first+body,slug)
+        search_title = {'portfolio':'Custom Packaging Portfolio', 'faq':'Custom Packaging FAQ',
+                        'articles':'Packaging Guides for Buyers', 'minimums-by-product':'Packaging Minimum Order Quantities',
+                        'china-vs-usa-manufacturing':'Packaging Manufacturing in China vs the USA'}[slug]
+        layout('/'+slug+'/',search_title,desc,first+body,slug)
 
     for i,(slug,image,date,topic,title,summary,alt,ids,question,sections,example) in enumerate(ARTICLES):
         next_article=ARTICLES[(i+1)%len(ARTICLES)]
         extra={'order-minimums':('/minimums-by-product/','Try the order planner'),
                'delivered-cost':('/china-vs-usa-manufacturing/','Compare China and USA manufacturing')}.get(image)
-        body=crumbs([('Articles','/articles/'),(topic,None)])
+        body=crumbs([('Articles','/articles/'),(title,None)])
         body+=f'''<article class="wrap feature"><header><p class="eyebrow">{e(topic)} · Editorial date {date}</p><h1>{e(title)}</h1><p class="page-lede">{e(summary)}</p></header>
         <figure><img src="/assets/articles/{image}.webp" width="1296" height="864" fetchpriority="high" alt="{e(alt)}"><figcaption>Illustrative packaging concept</figcaption></figure>
         <div class="reading">''' + ''.join(f'<h2>{e(h)}</h2><p>{e(t)}</p>' for h,t in sections)
-        body+=advice(*example)+(link(*extra) if extra else '')+'</div></article>'
+        body+=advice(*example)+(link(*extra) if extra else '')
+        if image == 'food-production':
+            body+='<h2>Prepare a brief for your co-packer</h2><p>Use the fillable worksheet to record line limits, assign each component and plan the trial. Save a copy on your device before sharing it with your filler.</p>'
+            body+=link('/assets/ludver-co-packer-packaging-brief.pdf', 'Download the packaging brief (fillable PDF, 502 KB)')
+            body+='<p>Compare <a href="/industries/food-beverage/">food packaging formats for your filling line</a>.</p>'
+        body+='</div></article>'
         cards=''.join(product_card(*by_id[key]) for key in ids.split())
         body+='<div class="wrap article-formats rule"><p class="eyebrow">From the catalogue</p><h2>Explore related formats.</h2><div class="product-grid related-grid">'+cards+'</div></div>'
         body+=request(question,'Include the details you have. We’ll work through the rest with you.',title)

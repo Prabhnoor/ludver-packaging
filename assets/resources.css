@@ -145,7 +145,7 @@
 .footer-legal { flex-shrink: 0; }
 .footer-legal small { display: block; }
 .footer-legal nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.footer-legal a {
+.footer-legal a, .footer-legal button {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -153,6 +153,23 @@
   font-size: 12px;
   text-underline-offset: 3px;
 }
+.footer-legal button { cursor: pointer; border: 0; background: none; padding: 0; text-decoration: underline; }
+.footer-legal button[hidden], .privacy-choice[hidden], .privacy-choice button[hidden] { display: none; }
+.privacy-choice { background: #e6ebe1; color: var(--forest); border-block: 1px solid var(--line); }
+.privacy-choice .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 30px; padding-block: 12px; }
+.privacy-choice p { font-size: 14px; line-height: 1.45; margin: 0; }
+.privacy-choice .wrap > div { display: flex; flex-shrink: 0; gap: 10px; }
+.privacy-choice button { background: var(--white); color: var(--forest); padding: 7px 16px; min-height: 44px; font-size: 14px; font-weight: 600; border: 1px solid var(--forest); border-radius: 24px; cursor: pointer; }
+.privacy-choice button:hover { color: var(--white); background: var(--forest); }
+.buyer-links { max-width: 46ch; margin-top: 24px; font-size: 16px; color: var(--forest); }
+.buyer-links p { margin: 0 0 12px; }
+.buyer-links a, .portfolio-grid a, .privacy-choice a { text-underline-offset: 3px; }
+.portfolio-grid figure { scroll-margin-top: 120px; }
+@media (max-width: 760px) {
+  .privacy-choice .wrap { align-items: stretch; flex-direction: column; }
+  .privacy-choice button { flex: 1; padding-inline: 5px; }
+}
+@media print { .privacy-choice, .footer-legal button { display: none; } }
 .policy { padding-block: clamp(32px, 5vw, 72px) 80px; }
 .policy > .eyebrow { margin-bottom: 16px; }
 .policy h1 { margin: 0 0 20px; font-size: clamp(42px, 6vw, 84px); text-wrap: balance; }
@@ -174,7 +191,7 @@
   .policy-index summary { padding-block: 12px; }
   .policy-layout nav a { padding-block: 10px; }
   .policy .page-lede { margin-bottom: 28px; }
-  .footer-legal a { min-height: 44px; }
+  .footer-legal a, .footer-legal button { min-height: 44px; }
 }
 
 @media print {
