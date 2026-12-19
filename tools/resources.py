@@ -20,6 +20,8 @@ LUDVER_PROJECTS = [
      'Three Mexican seasoning jars with lime-green caps and illustrated labels.'),
     ('dd', 'DD Juice', 'Juice Labels', (1380, 1035),
      'Two juice label designs shown side by side with illustrations of hibiscus and ginger.'),
+    ('the-better-flour', 'The Better Flour', 'Resealable Zipper Pouch', (1344, 1008),
+     'Lime-green 1 kg Lean Green Blend flour pouch with a resealable zipper and two tear notches.'),
     ('tiramisu', 'Tiramisu Factory', 'Dessert Label', (1600, 1200),
      'A chocolate brown dessert label showing a jar of tiramisu surrounded by biscuit crumbs.'),
     ('pinaq', 'Piñaq', 'Printed Sheets', (1600, 1200),

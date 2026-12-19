@@ -133,6 +133,7 @@ INDUSTRIES = {
 PROJECTS = {
     'boleon': 'product-roll-labels', 'royal': 'rigid-gift-box', 'artika': 'folding-carton',
     'fedon': 'printed-rollstock', 'orika-pouch': 'stand-up-pouch', 'orika-jars': 'spice-jar',
+    'the-better-flour': 'zipper-pouch',
     'dd': 'wraparound-film-label', 'tiramisu': 'product-roll-labels',
     'pinaq': None,  # No equivalent sheet format in the catalogue.
 }
@@ -156,5 +157,6 @@ def format_links(category, product, projects):
     links = [guide(choice)]
     for anchor, brand, title, *_ in projects:
         if PROJECTS[anchor] == product['slug']:
-            links.append(f'<a href="/portfolio/#{anchor}">View the {escape(brand)} {escape(title.lower())}</a>')
+            article = '' if brand.lower().startswith('the ') else 'the '
+            links.append(f'<a href="/portfolio/#{anchor}">View {article}{escape(brand)} {escape(title.lower())}</a>')
     return '<div class="buyer-links">' + ''.join(f'<p>{link}</p>' for link in links) + '</div>'

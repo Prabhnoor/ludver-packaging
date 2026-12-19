@@ -21,6 +21,12 @@
 .portfolio-head h1 { font-size: clamp(48px, 6vw, 86px); margin: 0; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; padding-bottom: 72px; }
 .portfolio-grid figure { margin: 0; }
+/* If a single project would occupy the last row, finish with two pairs. */
+@media (min-width: 901px) {
+  .portfolio-grid:has(> :last-child:nth-child(3n + 4)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .portfolio-grid:has(> :last-child:nth-child(3n + 4)) > figure { grid-column: span 2; }
+  .portfolio-grid:has(> :last-child:nth-child(3n + 4)) > :nth-last-child(-n + 4) { grid-column: span 3; }
+}
 .portfolio-grid .work-photo { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: var(--ivory); }
 .portfolio-grid figcaption { min-height: 68px; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 15px; }
 .portfolio-grid figcaption strong { color: var(--forest); font: 400 clamp(22px, 2vw, 29px)/1.15 Georgia, serif; letter-spacing: -.03em; }
