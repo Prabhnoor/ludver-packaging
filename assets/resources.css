@@ -207,3 +207,13 @@
   .policy-layout section h2 { break-after: avoid; }
   .policy-layout p { orphans: 3; widows: 3; }
 }
+
+.footer-office + .footer-office { margin-top: 10px; }
+.footer-grid .footer-office a:not(.site-brand) { padding-block: 2px; }
+.footer-grid .footer-office a:first-child { font-weight: 600; color: var(--forest); }
+.footer-grid .footer-office .office-email { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 680px) {
+  .footer-office { display: flex; align-items: center; justify-content: space-between; gap: 0 12px; flex-wrap: wrap; }
+  .footer-grid .footer-office a:not(.site-brand) { display: flex; align-items: center; min-height: 40px; }
+  .footer-office + .footer-office { margin-top: 0; border-top: 1px solid #c7cfbc; }
+}

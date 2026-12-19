@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
+from offices import OFFICES
 from datetime import datetime
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit,unquote,parse_qs
@@ -51,8 +52,16 @@ for slug in ('privacy-policy','terms-and-conditions'):
  index=(ROOT/slug/'index.html').read_text().split('<details class="policy-index"',1)[1].split('</details>',1)[0]
  assert sections and sections==re.findall(r'href="#([^"]+)"',index),slug
 assert {'/privacy-policy/#drafts','/terms-and-conditions/#quotes'}.issubset(pages[ROOT/'quote/index.html'].links)
+about=(ROOT/'about/index.html').read_text()
+assert len({office.email.lower() for office in OFFICES})==len(OFFICES)==3
+for office in OFFICES:
+ card=about.split(f'<article id="{office.anchor}">',1)[1].split('</article>',1)[0]
+ assert '<br>'.join(office.mailing_lines) in card and f'href="mailto:{office.email}"' in card
 for file,p in pages.items():
  footer=file.read_text().split('<footer class="global-footer">',1)[1].split('</footer>')[0]
+ for office in OFFICES:
+  assert footer.count(f'href="/about/#{office.anchor}"')==1,file
+  assert footer.count(f'href="mailto:{office.email}"')==1,file
  assert footer.count('href="/privacy-policy/"')==footer.count('href="/terms-and-conditions/"')==1,file
  for href in p.links:
   if href.startswith('https://mail.google.com/mail/'):
@@ -80,6 +89,7 @@ for file, parsed in pages.items():
  markup=[json.loads(block) for block in re.findall('<script type="application/ld\\+json">(.*?)</script>',content)]
  if file==ROOT/'index.html':
   assert markup[0]['@type']=='Organization' and markup[0]['url']=='https://ludver.com/'
+  assert {(a['addressCountry'],a['postalCode'],a['email']) for a in markup[0]['address']}=={(o.code,o.postal_code,o.email) for o in OFFICES}
  elif 'breadcrumbs' in content:
   assert len(markup)==1 and markup[0]['@type']=='BreadcrumbList'
   entries=markup[0]['itemListElement']

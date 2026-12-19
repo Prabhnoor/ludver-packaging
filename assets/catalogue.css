@@ -708,19 +708,35 @@ button:disabled {
   margin-top: 35px;
 }
 .office-grid article {
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid #aebca4;
   padding-top: 24px;
+  scroll-margin-top: 28px;
 }
 .office-grid h2 {
   font-size: 35px;
   margin-bottom: 16px;
 }
-.office-grid p {
-  font-size: 14px;
+.office-grid address {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  font-style: normal;
+  font-size: 15px;
   color: var(--quiet);
+  line-height: 1.7;
 }
-.office-grid .eyebrow {
-  font-size: 10px;
+.office-grid .office-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  font-weight: 500;
+  color: var(--forest);
+  text-underline-offset: 5px;
 }
 .quote-layout {
   display: grid;

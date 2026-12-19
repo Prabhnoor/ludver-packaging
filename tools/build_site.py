@@ -7,13 +7,14 @@ import json
 import re
 from resources import build_resources, related_formats, LUDVER_PROJECTS
 import seo
+from offices import OFFICES
 from legal_pages import build_legal_pages
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'catalogue-data.json').read_text())
 CATEGORIES = DATA['categories']
 PRODUCTS = [(c, p) for c in CATEGORIES for p in c['products']]
-VERSION = 'ludver-search-20261218b'
+VERSION = 'ludver-offices-20261218'
 PAGES = []
 CONFIG_SOURCE = (ROOT / 'site-config.js').read_text()
 ENQUIRY_ADDRESS = re.search(r'enquiryAddress:\s*"([^"]+)"', CONFIG_SOURCE).group(1)
@@ -86,8 +87,20 @@ def header(active, path):
 <nav class="page-nav" id="page-navigation" aria-label="Main navigation">{items}<a class="nav-quote" href="/quote/"{quote_current}>Request a quote <span class="request-count" hidden>0</span>{arrow()}</a></nav>
 </div></header>'''
 
+def office_email(office):
+    email = e(office.email)
+    return f'<a class="office-email" href="mailto:{email}">{email}</a>'
+
+def office_card(office):
+    lines = '<br>'.join(e(line) for line in office.mailing_lines)
+    return (f'<article id="{office.anchor}"><h2>{e(office.city)}</h2>'
+            f'<address><span>{lines}</span>{office_email(office)}</address></article>')
+
 def footer():
-    return '''<footer class="global-footer"><div class="wrap footer-grid"><div><a class="site-brand" href="/" aria-label="Ludver Packaging home"><img src="/assets/ludver-logo.png" alt="Ludver Packaging" width="1010" height="410" loading="lazy"></a><p>Trusted supply. Brighter tomorrow.</p></div><div><strong>Explore</strong><a href="/packaging/">Packaging catalogue</a><a href="/quote/?mode=match">Match my packaging</a><a href="/industries/">Industries</a><a href="/portfolio/">Portfolio</a><a href="/how-we-work/">How we work</a><a href="/quote/?family=Equipment%20project">Equipment projects</a></div><div><strong>Resources</strong><a href="/minimums-by-product/">Minimums by Product</a><a href="/faq/">FAQ</a><a href="/china-vs-usa-manufacturing/">China vs USA manufacturing</a><a href="/articles/">Articles</a></div><div><strong>One global company</strong><p>San Francisco, USA<br>Vancouver, Canada<br>Linyi, Shandong, China</p><a href="/about/">About Ludver</a></div></div><div class="wrap footer-base"><div class="footer-legal"><small>© <span id="year">2026</span> Ludver Packaging</small><nav aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-and-conditions/">Terms &amp; Conditions</a><button type="button" data-privacy-settings hidden>Cookie settings</button></nav></div><p>Photos and illustrations show packaging examples. Materials, specifications and delivery terms are confirmed for each project.</p></div></footer><div class="selection-status" role="status" aria-live="polite"></div>'''
+    contacts = ''.join(
+        f'<div class="footer-office"><a href="/about/#{office.anchor}">{e(office.city)}, {e(office.country)}</a>'
+        f'{office_email(office)}</div>' for office in OFFICES)
+    return f'''<footer class="global-footer"><div class="wrap footer-grid"><div><a class="site-brand" href="/" aria-label="Ludver Packaging home"><img src="/assets/ludver-logo.png" alt="Ludver Packaging" width="1010" height="410" loading="lazy"></a><p>Trusted supply. Brighter tomorrow.</p></div><div><strong>Explore</strong><a href="/packaging/">Packaging catalogue</a><a href="/quote/?mode=match">Match my packaging</a><a href="/industries/">Industries</a><a href="/portfolio/">Portfolio</a><a href="/how-we-work/">How we work</a><a href="/about/">About Ludver</a><a href="/quote/?family=Equipment%20project">Equipment projects</a></div><div><strong>Resources</strong><a href="/minimums-by-product/">Minimums by Product</a><a href="/faq/">FAQ</a><a href="/china-vs-usa-manufacturing/">China vs USA manufacturing</a><a href="/articles/">Articles</a></div><div class="footer-offices"><strong>Our offices</strong>{contacts}</div></div><div class="wrap footer-base"><div class="footer-legal"><small>© <span id="year">2026</span> Ludver Packaging</small><nav aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-and-conditions/">Terms &amp; Conditions</a><button type="button" data-privacy-settings hidden>Cookie settings</button></nav></div><p>Photos and illustrations show packaging examples. Materials, specifications and delivery terms are confirmed for each project.</p></div></footer><div class="selection-status" role="status" aria-live="polite"></div>'''
 
 CONSENT = '''<aside class="privacy-choice" aria-label="Analytics choices" hidden>
     <div class="wrap"><p>May we use Google Analytics cookies to measure page visits and quote activity? <a href="/privacy-policy/#analytics">Privacy details</a></p>
@@ -215,7 +228,8 @@ def featured_packaging():
     </div></section>'''
 
 def build():
-    hero = (ROOT/'site-source/home-hero.html').read_text()
+    locations = ' · '.join(e(office.city) for office in OFFICES)
+    hero = (ROOT/'site-source/home-hero.html').read_text().replace('__OFFICE_CITIES__', locations)
     body = hero + featured_packaging()
     body += '<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The packaging catalogue</p><h2>Browse by category.</h2></div><p>Explore glass, plastic and tin containers, flexible packs, cartons and the components that bring them together.</p></div><div class="category-grid home-families">'+''.join(category_card(c) for c in CATEGORIES)+'</div></div></section>'
     body += '<section class="section dark"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Packaging for your industry</p><h2>Built around<br>the way you work.</h2></div><p>From the filling line to the finished parcel, begin with the requirements that matter to your product and operation.</p></div>'+industry_cards()+'</div></section>'
@@ -268,10 +282,12 @@ def build():
     body+=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)+'</div></div></section>'+cta()
     layout('/how-we-work/','Custom Packaging Design, Samples and Production','From packaging brief and sample review to agreed specifications, direct delivery and repeat production.',body,'process')
 
-    body=crumbs([('About',None)])+page_intro('About Ludver','One company.<br>Connected across borders.','We manufacture custom packaging and coordinate the components that go with it. Our teams in San Francisco, Vancouver and Linyi work with you from first sample to repeat order.')
+    body=crumbs([('About',None)])+page_intro('About Ludver','One company.<br>Connected across borders.','We manufacture custom packaging and coordinate the components that go with it. Our teams in San Francisco, Surrey and Linyi work with you from first sample to repeat order.')
     body+='<section class="section rule"><div class="wrap two-column"><div><p class="eyebrow">Packaging, considered together</p><h2>Your product.<br>Your process.<br>Your next run.</h2></div><div class="body-copy"><p>We coordinate glass, plastic and tin containers, closures, flexible packaging, labels, cartons and protective supplies around the requirements of your business.</p><p>Start with one component or a connected packaging program. We work through the fit, material options and commercial details with you, then agree the production and direct-delivery plan.</p><p>Our catalogue shows example formats to start that conversation. The final packaging specification is built around your product and application.</p></div></div></section>'
-    body+='<section class="section muted-section" id="offices"><div class="wrap"><p class="eyebrow">Our offices</p><div class="office-grid">'+''.join(f'<article><span class="eyebrow">{country}</span><h2>{city}</h2><p>{region}</p></article>' for country,city,region in [('United States','San Francisco','California, USA'),('Canada','Vancouver','British Columbia, Canada'),('China','Linyi','Shandong, China')])+'</div></div></section>'+cta()
-    layout('/about/','About Our Global Packaging Team','One global packaging company with offices in San Francisco, Vancouver and Linyi, Shandong.',body,'about')
+    body+=('<section class="section muted-section" id="offices"><div class="wrap">'
+           '<p class="eyebrow">Our offices</p><div class="office-grid">'
+           + ''.join(office_card(office) for office in OFFICES) + '</div></div></section>' + cta())
+    layout('/about/','About Our Global Packaging Team','One global packaging company with offices in San Francisco, Surrey and Linyi, Shandong.',body,'about')
 
     family_options=''.join(f'<option>{e(c["title"])}</option>' for c in CATEGORIES)
     body=crumbs([('Request a quote',None)])+(ROOT/'site-source/quote.html').read_text().replace('__FAMILIES__',family_options)

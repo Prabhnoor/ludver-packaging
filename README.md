@@ -1,6 +1,6 @@
 # Ludver Packaging
 
-The global company website at [ludver.com](https://ludver.com/), hosted on GitHub Pages as requested. One site serves all markets, with offices in San Francisco, Vancouver and Linyi, Shandong.
+The global company website at [ludver.com](https://ludver.com/), hosted on GitHub Pages as requested. One site serves all markets, with offices in San Francisco, Surrey and Linyi, Shandong.
 
 ## Structure and publishing
 
@@ -48,6 +48,10 @@ The private client machinery proposal remains separate in `Prabhnoor/ludver-mach
 ## Editing resources
 
 The 2026 collection uses editorial dates only. Edit the ten records in `tools/articles.py` with a full-size WebP and a 600px thumbnail per scene under `assets/articles`. Brands are illustrative concepts.
+
+## Regional contacts
+
+Edit office cards, regional mail links and the addresses in the organization markup in `tools/offices.py`. The quote and policy contact in `site-config.js` is separate.
 
 ## Website policies
 

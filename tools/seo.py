@@ -1,6 +1,7 @@
 """Page metadata and editorial links. Format IDs are the stable catalogue keys."""
 import json
 from html import escape
+from offices import OFFICES
 
 ORIGIN = 'https://ludver.com'
 
@@ -9,7 +10,15 @@ def structured(data):
     return '<script type="application/ld+json">' + payload.replace('<', '\\u003c') + '</script>'
 
 def company():
+    addresses = [{
+        '@type': 'PostalAddress',
+        'streetAddress': ', '.join(filter(None, (office.street, office.district))),
+        'addressLocality': office.city, 'addressRegion': office.region,
+        'postalCode': office.postal_code, 'addressCountry': office.code,
+        'email': office.email,
+    } for office in OFFICES]
     return structured({'@type': 'Organization', 'name': 'Ludver Packaging',
+                       'address': addresses,
                        'legalName': 'Ludver Packaging LLC', 'url': ORIGIN + '/',
                        'logo': ORIGIN + '/assets/ludver-logo.png'})
 
