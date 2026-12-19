@@ -38,7 +38,7 @@ const assert = require("node:assert/strict");
       assert.match(await page.innerText("output"), /15,000/);
       await page.click(".planner a");
       await page.reload();
-      assert.equal(await page.inputValue("[name=family]"), "Pouches and rollstock");
+      assert.equal(await page.inputValue("[name=family]"), "Pouches & Bags");
       assert.match(await page.inputValue("[name=quantity]"), /15000/);
       await page.fill("[name=quantity]", "16000");
       await page.goto("/articles/coffee-packaging-degassing-valves/");

@@ -51,6 +51,11 @@ QUESTIONS = [
     ('Can you quote a format I don’t see?', 'Yes. Include a reference, target quantity and delivery location in a <a href="/quote/">custom request</a>. We’ll review what’s possible, including alternatives that can use an existing tool.'),
 ]
 PAIRS = {
+    'S':'L05 P04 S04','S04':'C02 G01 L03','S03':'P04 L05 S01',
+    'L01':'L06 L07 G01','L06':'L09 L10 P04','L07':'L06 G01 F05','L08':'L04 B04 R05','L09':'L02 L06 P04','L10':'L06 L07 T01','L11':'P03 C03 S02',
+    'F04':'F15 F16 F17','F10':'F01 F06 F14','F11':'F03 F17 B04','F12':'F08 F03 F04','F13':'L01 L04 B04',
+    'F14':'F17 F04 F16','F15':'F09 F04 F14','F16':'F04 F09 F08','F17':'F14 F01 F04',
+
     'G':'C02 L01 R03','P':'C01 L01 B04','T':'L03 F03 B04',
     'C':'P04 G01 L01','F':'L01 B04 F02','B':'L03 R04 W02',
     'L':'P04 G01 B01','R':'B02 R01 W02','W':'B04 W01 W04',
@@ -111,7 +116,7 @@ def render_portfolio():
 
 def minimums():
     rows=''.join(f'<tr><th scope="row">{name}</th><td>{n:,}</td><td>~{days} days</td><td>{drivers}</td></tr>' for name,n,days,drivers in MINIMUMS)
-    families = ['Cartons and boxes']*3 + ['Pouches and rollstock'] + ['Plastic containers']*3 + ['Several components / not sure yet']
+    families = ['Cartons and boxes']*3 + ['Pouches & Bags'] + ['Plastic containers']*3 + ['Several components / not sure yet']
     options=''.join(f'<option data-units="{n}" data-family="{family}">{name}</option>' for (name,n,_,_),family in zip(MINIMUMS,families))
     return f'''<div class="wrap rule guide-area">
     <p class="guide-note">Use these industry benchmarks for early budgeting. Ludver confirms your minimum and schedule in a project quote.</p>

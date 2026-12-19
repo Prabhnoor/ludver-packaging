@@ -78,7 +78,7 @@ for file,p in pages.items():
   assert target.is_file(),('Missing local link/asset',str(file),value,str(target))
   if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,('Missing anchor',str(file),value)
 urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==97 and len(set(urls))==97,('Sitemap',len(urls))
+assert len(urls)==118 and len(set(urls))==118,('Sitemap',len(urls))
 for file, parsed in pages.items():
  if file.name=='404.html':
   assert '/assets/analytics.js' not in file.read_text()
@@ -99,19 +99,19 @@ for file, parsed in pages.items():
   assert len(entries)>=2 and [x['position'] for x in entries]==list(range(1,len(entries)+1))
   assert all(x['item'].startswith('https://ludver.com/') for x in entries[:-1])
 for field in ['description','og:title']:
- assert len({p.meta[field][0] for f,p in pages.items() if f.name!='404.html'})==97
-assert len(pages)==98,('Generated pages',len(pages))
+ assert len({p.meta[field][0] for f,p in pages.items() if f.name!='404.html'})==118
+assert len(pages)==119,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
-assert len(data['categories'])==9 and len(products)==62
-assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==71
+assert len(data['categories'])==11 and len(products)==80
+assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==91
 container_urls=['/packaging/'+slug+'/' for slug in ('glass-containers','plastic-containers','tin-containers','closures-seals')]
-expected_menu=['/packaging/']+container_urls+['/packaging/'+slug+'/' for slug in ('pouches-rollstock','cartons-boxes','labels','protective-packaging')]
+expected_menu=['/packaging/']+container_urls+['/packaging/'+slug+'/' for slug in ('flexible-packaging-labels','labels','sleeves-bands','pouches-rollstock','films-rollstock','cartons-boxes','protective-packaging')]
 assert 'https://ludver.com/packaging/warehouse-supplies/' in urls
 for file,page in pages.items():
  assert 'containers-heading' in page.ids and page.container_links==container_urls,('Containers group',file)
  assert page.menu_links==expected_menu,('Packaging menu',file)
-assert [len(c['products']) for c in data['categories']]==[10,7,7,7,9,6,5,7,4]
-assert len({p['sampleCheck'] for p in products if p.get('sampleCheck')})==62
+assert [len(c['products']) for c in data['categories']]==[10,7,7,7,11,4,12,5,6,7,4]
+assert len({p['sampleCheck'] for p in products if p.get('sampleCheck')})==80
 for product in products:
  content=(ROOT/'formats'/product['slug']/'index.html').read_text()
  assert re.search(r'<div class="buyer-links"><p><a href="/articles/',content)
@@ -178,4 +178,4 @@ featured=re.findall(r'class="spotlight-item" href="/formats/([^/]+)/"',home)
 assert len(set(featured))==len(featured)==6
 assert len({c['id'] for c in data['categories'] for item in c['products'] if item['slug'] in featured})==6
 assert home.index('class="rule principles"') < home.index('id="featured"') < home.index('category-grid home-families')
-print('PASS: 98 pages, 97 sitemap entries, legal links, grouped menus with eight links plus full catalogue, 62 formats, 71 catalogue images, local links, brand cards and Pages files.')
+print('PASS: 119 pages, 118 sitemap entries, legal links, grouped menus with flexible division, 80 formats, 91 catalogue images, local links, brand cards and Pages files.')

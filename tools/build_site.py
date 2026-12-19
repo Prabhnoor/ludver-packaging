@@ -7,6 +7,7 @@ import json
 import re
 from resources import build_resources, related_formats, LUDVER_PROJECTS
 import seo
+import flexible as flex
 from offices import OFFICES
 from legal_pages import build_legal_pages
 
@@ -14,7 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / 'catalogue-data.json').read_text())
 CATEGORIES = DATA['categories']
 PRODUCTS = [(c, p) for c in CATEGORIES for p in c['products']]
-VERSION = 'ludver-logo-20261219'
+VERSION = 'flex-20261219'
+FLEX = [c for c in CATEGORIES if c['id'] in flex.IDS]
 PAGES = []
 CONFIG_SOURCE = (ROOT / 'site-config.js').read_text()
 ENQUIRY_ADDRESS = re.search(r'enquiryAddress:\s*"([^"]+)"', CONFIG_SOURCE).group(1)
@@ -49,7 +51,7 @@ def packaging_menu(path, active):
         'tin-containers': 'Tin',
         'closures-seals': 'Closures and seals',
     }
-    containers, standalone = [], []
+    containers, flexible, standalone = [], [], []
     for c in CATEGORIES:
         if c['id'] == 'warehouse-supplies':
             continue
@@ -60,7 +62,7 @@ def packaging_menu(path, active):
             current = ' aria-current="true"'
         thumbnail = image_slug(c['products'][0])
         label = container_labels.get(c['id'], c['title'])
-        entries = containers if c['id'] in container_labels else standalone
+        entries = containers if c['id'] in container_labels else flexible if c in FLEX else standalone
         entries.append(f'<a href="{cat_url(c)}"{current}><img src="/assets/catalogue/{e(thumbnail)}.webp" width="48" height="48" loading="lazy" alt="">{e(label)}</a>')
     current = ' aria-current="page"' if path == '/packaging/' else ''
     state = ' is-current' if active == 'packaging' else ''
@@ -71,6 +73,9 @@ def packaging_menu(path, active):
 <div class="packaging-links">
 <div class="container-families" role="group" aria-labelledby="containers-heading">
 <span id="containers-heading">Containers</span>{''.join(containers)}
+</div>
+<div class="container-families" role="group" aria-labelledby="flex-heading">
+<a id="flex-heading" href="{flex.HUB}">Flexible Packaging &amp; Labels {arrow()}</a>{''.join(flexible)}
 </div>
 <div class="standalone-families">{''.join(standalone)}</div>
 </div>
@@ -120,7 +125,7 @@ def layout(path, title, description, body, active='packaging', image=None, noind
     resource_version = VERSION + '-portfolio-10' if path == '/portfolio/' else VERSION
     home_styles = '<link rel="stylesheet" href="/assets/featured.css?v=1">' if path == '/' else ''
     analytics = '' if noindex else f'<script src="/assets/analytics.js?v={VERSION}" defer></script>'
-    html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin">{seo.company() if path == '/' else ''}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F5F1E8"><meta name="color-scheme" content="light"><title>{e(title)} | Ludver Packaging</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)} | Ludver Packaging"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Ludver Packaging"><meta property="og:image" content="https://ludver.com{image}"><meta property="og:image:secure_url" content="https://ludver.com{image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ludver Packaging logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ludver.com{image}"><meta name="twitter:image:alt" content="Ludver Packaging logo"><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/styles.css?v={VERSION}"><link rel="stylesheet" href="/assets/catalogue.css?v={VERSION}"><link rel="stylesheet" href="/assets/resources.css?v={resource_version}">{home_styles}<script src="/site-config.js?v={VERSION}" defer></script><script src="/assets/catalogue-data.js?v={VERSION}" defer></script><script src="/assets/request-core.js?v={VERSION}" defer></script>{analytics}<script src="/assets/site.js?v={VERSION}" defer></script>{'<meta name="robots" content="noindex,follow">' if noindex else ''}</head><body id="top">{header(active, path)}{'' if noindex else CONSENT}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
+    html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin">{seo.company() if path == '/' else ''}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#F5F1E8"><meta name="color-scheme" content="light"><title>{e(title)} | Ludver Packaging</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)} | Ludver Packaging"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="Ludver Packaging"><meta property="og:image" content="https://ludver.com{image}"><meta property="og:image:secure_url" content="https://ludver.com{image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ludver Packaging logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ludver.com{image}"><meta name="twitter:image:alt" content="Ludver Packaging logo"><link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/assets/styles.css?v={VERSION}"><link rel="stylesheet" href="/assets/catalogue.css?v={VERSION}"><link rel="stylesheet" href="/assets/resources.css?v={resource_version}">{home_styles}<link rel="stylesheet" href="/assets/flexible.css?v={VERSION}"><script src="/site-config.js?v={VERSION}" defer></script><script src="/assets/catalogue-data.js?v={VERSION}" defer></script><script src="/assets/request-core.js?v={VERSION}" defer></script>{analytics}<script src="/assets/site.js?v={VERSION}" defer></script>{'<meta name="robots" content="noindex,follow">' if noindex else ''}</head><body id="top">{header(active, path)}{'' if noindex else CONSENT}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
     dest = ROOT / ('404.html' if path == '/404.html' else path.lstrip('/') + 'index.html')
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html + '\n')
@@ -174,7 +179,7 @@ def product_intro(c,p):
         <p class="eyebrow">{e(c["title"])} / {ref}</p>
         <h1>{e(p["name"])}</h1>
         <p class="page-lede">{e(p["summary"])}</p>
-        <div class="fit-check"><h3>What to check on a sample</h3><p>{e(p['sampleCheck'])}</p></div>
+        {flex.planner(p)}<div class="fit-check"><h3>What to check on a sample</h3><p>{e(p['sampleCheck'])}</p></div>
         <div class="actions">
           <a class="btn" href="/quote/?product={ref}&amp;mode=new">Request a quote {arrow()}</a>
           <a class="btn secondary" href="/quote/?product={ref}&amp;mode=match">Match my packaging {arrow()}</a>
@@ -186,7 +191,10 @@ def product_intro(c,p):
 def product_card(c, p):
     short = p['summary'].split('. ')[0].rstrip('.') + '.'
     search = ' '.join([p['id'],p['name'],p['summary'],p['material'],c['title'],c['shortTitle'],*c.get('searchTerms', []),*p['applications']]).lower()
-    return f'''<article class="product-card" data-catalogue-card data-category="{c['id']}" data-name="{e(p['name'])}" data-aliases="{e(p['aliases'])}" data-search="{e(search)}"><a class="product-image" href="{product_url(p)}">{photo(c,p)}</a><div class="product-card-content"><div class="tile-meta"><span>{e(c['shortTitle'])}</span><span>{e(p['id'])}</span></div><h3><a href="{product_url(p)}">{e(p['name'])}</a></h3><p>{e(short)}</p><div class="product-card-actions"><a class="project-link" href="{product_url(p)}">View format{arrow()}</a><button class="add-to-request" type="button" data-add-product="{e(p['id'])}" hidden>Add to request <span aria-hidden="true">+</span></button></div></div></article>'''
+    if 'measures' in p:
+        search += ' flexible packaging ' + ' '.join(p['materials'] + [flex.FEATURES[v] for v in p['features']]).lower()
+    details = '<div class="card-spec">' + e(' · '.join(p['materials'][:3])) + (' + more' if len(p['materials'])>3 else '') + '</div>' if 'measures' in p else ''
+    return f'''<article class="product-card" data-catalogue-card data-category="{c['id']}" data-materials="{e("|".join(p.get('materials',[])))}" data-features="{e("|".join(p.get('features',[])))}" data-name="{e(p['name'])}" data-aliases="{e(p['aliases'])}" data-search="{e(search)}"><a class="product-image" href="{product_url(p)}">{photo(c,p)}</a><div class="product-card-content"><div class="tile-meta"><span>{e(c['shortTitle'])}</span><span>{e(p['id'])}</span></div><h3><a href="{product_url(p)}">{e(p['name'])}</a></h3><p>{e(short)}</p>{details}<div class="product-card-actions"><a class="project-link" href="{product_url(p)}">View format{arrow()}</a><button class="add-to-request" type="button" data-add-product="{e(p['id'])}" hidden>Add to request <span aria-hidden="true">+</span></button></div></div></article>'''
 
 def cta(title='A packaging need in mind?', copy='Start with a product, an existing pack or a few formats from the catalogue.'):
     return f'<div class="wrap cta-strip"><div><h2>{title}</h2><p>{copy}</p></div><a class="btn" href="/quote/">Request a factory-direct quote{arrow()}</a></div>'
@@ -195,8 +203,8 @@ def bullet_list(values, cls='detail-list'):
     return f'<ul class="{cls}">' + ''.join('<li>'+e(v)+'</li>' for v in values) + '</ul>'
 
 INDUSTRIES = [
-    {'id':'food-beverage','name':'Food & beverage','headline':'Custom food packaging for brands and co-packers','description':'Containers, closures, pouches and labels considered together for your product, filling process and next production run.','categories':['glass-containers','plastic-containers','tin-containers','closures-seals','pouches-rollstock','labels','cartons-boxes'],'examples':['Food manufacturers and co-packers','Dry foods, ingredients and pantry products','Sauces, spreads and packaged-food brands'],'questions':['Product composition and required shelf life','Fill temperatures, line format and closure requirements','Required food-contact documentation and approval trials','Artwork versions, production quantities and receiving plan']},
-    {'id':'beauty-home','name':'Beauty & home','headline':'Packaging for beauty and home fragrance','description':'Matched packaging components for personal care, candles, home fragrance and gift programs, with formulation compatibility and presentation in view.','categories':['glass-containers','plastic-containers','tin-containers','closures-seals','labels','cartons-boxes'],'examples':['Personal care and beauty brands','Candles and home fragrance','Home products and gifting programs'],'questions':['Formulation, intended use and compatibility testing','Container, closure and liner fit','Colour, decoration, label and carton requirements','Product protection and delivery quantities']},
+    {'id':'food-beverage','name':'Food & beverage','headline':'Custom food packaging for brands and co-packers','description':'Containers, closures, pouches and labels considered together for your product, filling process and next production run.','categories':['glass-containers','plastic-containers','tin-containers','closures-seals',*flex.IDS,'cartons-boxes'],'examples':['Food manufacturers and co-packers','Dry foods, ingredients and pantry products','Sauces, spreads and packaged-food brands'],'questions':['Product composition and required shelf life','Fill temperatures, line format and closure requirements','Required food-contact documentation and approval trials','Artwork versions, production quantities and receiving plan']},
+    {'id':'beauty-home','name':'Beauty & home','headline':'Packaging for beauty and home fragrance','description':'Matched packaging components for personal care, candles, home fragrance and gift programs, with formulation compatibility and presentation in view.','categories':['glass-containers','plastic-containers','tin-containers','closures-seals','labels','sleeves-bands','pouches-rollstock','cartons-boxes'],'examples':['Personal care and beauty brands','Candles and home fragrance','Home products and gifting programs'],'questions':['Formulation, intended use and compatibility testing','Container, closure and liner fit','Colour, decoration, label and carton requirements','Product protection and delivery quantities']},
     {'id':'products-fulfillment','name':'Products & fulfillment','headline':'Protective packaging for shipping and fulfillment','description':'Cartons, inserts, protective bags and packing supplies coordinated for the way you pack and ship consumer goods, parts and valuable items.','categories':['cartons-boxes','protective-packaging','warehouse-supplies','labels'],'examples':['Consumer products and ecommerce fulfillment','Industrial parts and component suppliers','Collectibles, gifts and valuable-item shipping'],'questions':['Product size, weight and vulnerable surfaces','Packing sequence, handling and shipping environment','Required protection trials and acceptance criteria','Order quantities, receiving space and replenishment timing']},
 ]
 
@@ -236,26 +244,37 @@ def build():
     locations = ' · '.join(e(office.city) for office in OFFICES)
     hero = (ROOT/'site-source/home-hero.html').read_text().replace('__OFFICE_CITIES__', locations)
     body = hero + featured_packaging()
-    body += '<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The packaging catalogue</p><h2>Browse by category.</h2></div><p>Explore glass, plastic and tin containers, flexible packs, cartons and the components that bring them together.</p></div><div class="category-grid home-families">'+''.join(category_card(c) for c in CATEGORIES)+'</div></div></section>'
+    home_tiles = ''.join(category_card(c) for c in CATEGORIES[:CATEGORIES.index(FLEX[0])])
+    home_tiles += f'<article class="category-tile"><a class="tile-image" href="{flex.HUB}">{photo(FLEX[0])}</a><div class="tile-meta"><span>{sum(len(c["products"]) for c in FLEX)} example formats</span>{arrow()}</div><h3><a href="{flex.HUB}">{e(flex.TITLE)}</a></h3><div class="flex-home">'+''.join(f'<a href="{cat_url(c)}">{e(c["title"])}</a>' for c in FLEX)+'</div></article>'
+    home_tiles += ''.join(category_card(c) for c in CATEGORIES[CATEGORIES.index(FLEX[-1])+1:])
+    body += '<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">The packaging catalogue</p><h2>Browse by category.</h2></div><p>Explore glass, plastic and tin containers, flexible packs, cartons and the components that bring them together.</p></div><div class="category-grid home-families">'+home_tiles+'</div></div></section>'
     body += '<section class="section dark"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Packaging for your industry</p><h2>Built around<br>the way you work.</h2></div><p>From the filling line to the finished parcel, begin with the requirements that matter to your product and operation.</p></div>'+industry_cards()+'</div></section>'
     body += '<section class="section"><div class="wrap section-head"><div><p class="eyebrow">From brief to repeat supply</p><h2>Clear before<br>production begins.</h2></div><div><p>Browse <a href="/portfolio/">recent packaging projects</a> for examples of printed labels, pouches and boxes. We’ll work through samples and specifications with you before production.</p><a class="project-link" href="/how-we-work/">See how we work'+arrow()+'</a></div></div></section>'+cta()
     layout('/', 'Custom Packaging for Food and Consumer Brands', 'Request a factory-direct quote for custom glass, plastic and tin containers, printed pouches, cartons, labels and protective packaging.', body, 'home')
 
     options=''.join(f'<option value="{c["id"]}">{e(c["title"])}</option>' for c in CATEGORIES)
     body=crumbs([('Packaging',None)])+page_intro('The packaging catalogue','Find your next<br>packaging format.','Browse by family or search for a format. Add your selections to a request, then tell us about your quantities, product and delivery plan.', '<a class="project-link" href="/quote/?mode=match">Match my packaging '+arrow()+'</a>')
-    body += '<div class="wrap"><div class="category-pills" aria-label="Packaging families">'+''.join(f'<a href="{cat_url(c)}">{e(c["shortTitle"])}</a>' for c in CATEGORIES)+'</div><p class="catalogue-note">Illustrative format library · Specifications, material suitability and order details are confirmed for your project.</p><form class="catalogue-filters" role="search" aria-label="Filter packaging formats" hidden><label>Search formats<input type="search" name="search" placeholder="Try jars, tins or mailers" autocomplete="off"></label><label>Packaging family<select name="category"><option value="">All packaging families</option>'+options+'</select></label><button class="filter-reset" type="reset">Clear filters</button></form><div class="search-examples" hidden>Try <a href="?search=coffee+bag">coffee bags</a><a href="?search=spice+jar">spice jars</a><a href="?search=graded+card">graded cards</a><a href="?search=zipper+pouch">zipper pouches</a></div><p class="result-count" aria-live="polite">'+str(len(PRODUCTS))+' example formats</p><h2 class="visually-hidden">Packaging formats</h2><div class="product-grid">'+''.join(product_card(c,p) for c,p in PRODUCTS)+'</div><p class="empty-results" hidden>No exact match. <a class="project-link" data-custom-search href="/quote/">Ask us about a custom format ↗</a> or clear your filters.</p></div>'+cta('Can’t see the format you need?','Share a sample, drawing or reference. The catalogue is a starting point for your packaging discussion.')
+    pills=''.join(f'<a href="{cat_url(c)}">{e(c["title"] if c in FLEX else c["shortTitle"])}</a>' for c in CATEGORIES)
+    body += f'<div class="wrap"><div class="category-pills">{pills}</div><p class="catalogue-note"><a href="{flex.HUB}">Filter Flexible Packaging &amp; Labels by material and attribute ↗</a></p><h2 class="visually-hidden">Packaging formats</h2>'+flex.directory(CATEGORIES,product_card,options)+'</div>'+cta()
+    layout(flex.HUB,flex.TITLE,'Compare custom labels, sleeves, bands, pouches, bags and rollstock by material, finish and application. Find measurement examples for each format.',crumbs([('Packaging','/packaging/'),(flex.TITLE,None)])+flex.landing(FLEX,product_card)+cta())
     layout('/packaging/','Custom Packaging Catalogue',f'Explore {len(PRODUCTS)} example formats across glass, plastic, tin, closures, flexible packaging, cartons, labels and protective supplies.',body)
 
     for c in CATEGORIES:
-        body=crumbs([('Packaging','/packaging/'),(c['title'],None)])
-        body+=f'<div class="wrap category-hero"><div><p class="eyebrow">Packaging / {e(c["shortTitle"])}</p><h1>{e(c["title"])}</h1><p class="page-lede">{e(c["description"])}</p><div class="actions"><a class="btn" href="/quote/?family={quote(c["title"])}">Discuss your requirements{arrow()}</a><a class="btn secondary" href="/quote/?mode=match&amp;family={quote(c["title"])}">Match my packaging {arrow()}</a></div><p class="micro">Illustrative formats. Your specification and quotation are confirmed for the application.</p></div><div class="category-hero-image">{family_photo(c)}</div></div>'
-        heading = e(c['formatsHeading']) if c.get('formatsHeading') else 'A starting point<br>for your product.'
-        intro = e(c['intro']) if c.get('formatsHeading') else 'Choose a format to explore the options and questions that shape a useful quotation.'
-        body+='<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Explore the formats</p><h2>'+heading+'</h2></div><p>'+intro+'</p></div><div class="product-grid">'+''.join(product_card(c,p) for p in c['products'])+'</div></div></section>'
-        body+='<section class="section muted-section"><div class="wrap two-column"><div><p class="eyebrow">Plan the specification</p><h2>Work through<br>the details.</h2><p class="body-copy">Confirm materials, product fit, samples and any application testing before production.</p>'+seo.advice(seo.FAMILIES[c['id']])+'</div><div><h3>Useful information to share</h3>'+bullet_list(c['questions'])+'<h3>Materials & components to discuss</h3>'+bullet_list(c['materials'])+'</div></div></section>'+cta()
+        trail=[('Packaging','/packaging/')]
+        if c in FLEX:
+            trail.append((flex.TITLE,flex.HUB))
+        body=crumbs(trail+[(c['title'],None)])
+        if c in FLEX:
+            body+=flex.family(c,FLEX,product_card,family_photo)+cta()
+        else:
+            body+=f'<div class="wrap category-hero"><div><p class="eyebrow">Packaging / {e(c["shortTitle"])}</p><h1>{e(c["title"])}</h1><p class="page-lede">{e(c["description"])}</p><div class="actions"><a class="btn" href="/quote/?family={quote(c["title"])}">Discuss your requirements{arrow()}</a><a class="btn secondary" href="/quote/?mode=match&amp;family={quote(c["title"])}">Match my packaging {arrow()}</a></div><p class="micro">Illustrative formats. Your specification and quotation are confirmed for the application.</p></div><div class="category-hero-image">{family_photo(c)}</div></div>'
+            heading = e(c['formatsHeading']) if c.get('formatsHeading') else 'A starting point<br>for your product.'
+            intro = e(c['intro']) if c.get('formatsHeading') else 'Choose a format to explore the options and questions that shape a useful quotation.'
+            body+='<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Explore the formats</p><h2>'+heading+'</h2></div><p>'+intro+'</p></div><div class="product-grid">'+''.join(product_card(c,p) for p in c['products'])+'</div></div></section>'
+            body+='<section class="section muted-section"><div class="wrap two-column"><div><p class="eyebrow">Plan the specification</p><h2>Work through<br>the details.</h2><p class="body-copy">Confirm materials, product fit, samples and any application testing before production.</p>'+seo.advice(seo.FAMILIES[c['id']])+'</div><div><h3>Useful information to share</h3>'+bullet_list(c['questions'])+'<h3>Materials & components to discuss</h3>'+bullet_list(c['materials'])+'</div></div></section>'+cta()
         layout(cat_url(c),*seo.FAMILIES[c['id']][:2],body,image='/assets/catalogue/category-'+c['id']+'.webp')
         for p in c['products']:
-            body=crumbs([('Packaging','/packaging/'),(c['title'],cat_url(c)),(p['name'],None)])
+            body=crumbs(trail+[(c['title'],cat_url(c)),(p['name'],None)])
             body+=product_intro(c,p)
             body+=f'''<section class="section muted-section"><div class="wrap detail-columns">
               <div><p class="eyebrow">Specification</p><h2>Choose the details.</h2>
@@ -268,7 +287,8 @@ def build():
             </div></section>'''
             related=related_formats(c,p,PRODUCTS)
             body+='<section class="section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Pairings & alternatives</p><h2>Build your packaging set.</h2></div><div><p>Explore these formats together. We’ll check dimensions, fit and materials with you before production.</p><a class="project-link" href="'+cat_url(c)+'">All '+e(c['title'].lower())+arrow()+'</a></div></div><div class="product-grid related-grid">'+''.join(product_card(k,x) for k,x in related)+'</div></div></section>'
-            layout(product_url(p),*seo.FORMAT_COPY[p['id'][3:]],body,image='/assets/catalogue/'+image_slug(p)+'.webp')
+            metadata = seo.FORMAT_COPY.get(p['id'][3:]) or ('Custom ' + p['name'],p['summary'])
+            layout(product_url(p),*metadata,body,image='/assets/catalogue/'+image_slug(p)+'.webp')
 
     body=crumbs([('Industries',None)])+page_intro('Packaging for your industry','Start with<br>your application.','Packaging works best when product, process and delivery requirements are considered together.')+'<section class="section rule"><div class="wrap"><h2 class="visually-hidden">Explore applications</h2>'+industry_cards()+'</div></section>'+cta()
     layout('/industries/','Packaging by industry','Packaging for food manufacturers, co-packers, beauty and home brands, consumer products and fulfillment operations.',body,'industries')

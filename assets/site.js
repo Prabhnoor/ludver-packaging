@@ -155,6 +155,97 @@
       globalStatus.append(a);
     }
   }
+  // Quote details stay in this tab, never in a link or analytics event.
+  const plan = document.querySelector("[data-plan]");
+  let savePlan = () => {};
+  if (plan && storageAvailable) {
+    const id = plan.dataset.plan;
+    const input = plan.querySelector("input");
+    const material = plan.querySelector("select");
+    const saved = request.find(row => row.id === id);
+    const message = plan.querySelector(".plan-status");
+    // Preserve free-form specifications edited on the quote page.
+    const previous = saved?.spec || "";
+    const choice = [...material.options].find(o => o.value && (previous === o.value || previous.endsWith(" · " + o.value)));
+    input.value = choice ? previous.slice(0, Math.max(0, previous.length - choice.value.length - 3)) : previous;
+    if (choice) material.value = choice.value;
+    plan.querySelector(".buyer-input").hidden = false;
+    const validate = () => {
+      const spec = [input.value.trim(), material.value].filter(Boolean).join(" · ");
+      message.textContent = spec.length > 180 ? "Shorten your notes by " + (spec.length - 180) + " characters to include the material." : "";
+      input.setCustomValidity(message.textContent);
+      return spec;
+    };
+    let changed = false;
+    const fields = plan.querySelector(".buyer-input");
+    fields.addEventListener("input", () => { changed = true; validate(); });
+    const calculator = plan.querySelector(".wrap-calc");
+    if (calculator) {
+      calculator.hidden = false;
+      if (location.hash === "#calculator") calculator.open = true;
+      const result = calculator.querySelector("output");
+      const apply = calculator.querySelector("button");
+      const [diameter, height, gap] = calculator.querySelectorAll("input");
+      const units = calculator.querySelector("select");
+      let size = "";
+      function calculate() {
+        const d = diameter.valueAsNumber, h = height.valueAsNumber, g = gap.valueAsNumber;
+        const width = Math.PI * d - g;
+        const round = x => Number(x.toFixed(units.value === "mm" ? 2 : 3));
+        const valid = d > 0 && h > 0 && g >= 0 && isFinite(width) && round(width) > 0 && round(h) > 0;
+        size = valid ? round(width) + " × " + round(h) + " " + units.value : "";
+        result.textContent = valid ? "Estimated size • " + size :
+          width <= 0 && d > 0 ? "The gap must be smaller than the circumference." : "Enter positive dimensions and a gap of zero or more.";
+        apply.disabled = !valid;
+      }
+      units.addEventListener("change", () => {
+        const scale = units.value === "mm" ? 25.4 : 1 / 25.4;
+        for (const field of [diameter, height, gap]) {
+          if (field.value) field.value = Number((field.valueAsNumber * scale).toFixed(6));
+          field.placeholder = "";
+        }
+        calculate();
+      });
+      calculator.addEventListener("input", event => { if (event.target !== units) calculate(); });
+      apply.addEventListener("click", () => {
+        if (!size) return;
+        const notes = input.value.trim();
+        const remainder = notes.replace(/^[0-9.]+ × [0-9.]+ (mm|in)(, |$)/, "");
+        const combined = [size, remainder].filter(Boolean).join(", ");
+        if (combined.length > input.maxLength) {
+          message.textContent = "Shorten your notes to make room for the size.";
+          return;
+        }
+        input.value = combined;
+        input.dispatchEvent(new Event("input", {bubbles:true}));
+        input.dispatchEvent(new Event("change", {bubbles:true}));
+        calculator.open = false;
+        input.focus();
+      });
+    }
+    savePlan = () => {
+      const spec = validate();
+      if (!input.reportValidity()) return false;
+      const item = request.find(row => row.id === id);
+      if (item && (changed || !item.spec)) {
+        item.spec = spec;
+        if (!persist()) message.textContent = "Your browser could not save this size. Include it in the quote notes.";
+      }
+      return true;
+    };
+    for (const link of plan.closest(".product-detail-hero").parentElement.querySelectorAll('a[href*="?product=' + id + '"]')) {
+      link.addEventListener("click", event => {
+        if (!input.reportValidity()) { event.preventDefault(); return; }
+        if (!request.some(row => row.id === id)) window.ludverEvent?.("quote_item_added");
+        request = core.add(request, id, validIDs);
+        savePlan();
+        updateCounts();
+      });
+    }
+    fields.addEventListener("change", () => {
+      if (request.some(row => row.id === id)) savePlan();
+    });
+  }
   function updateCounts() {
     document.querySelectorAll(".request-count").forEach((el) => {
       el.textContent = String(request.length);
@@ -182,7 +273,9 @@
     button.addEventListener("click", () => {
       const id = button.dataset.addProduct;
       if (!validIDs.has(id)) return;
+      if (id === plan?.dataset.plan && !plan.querySelector("input").reportValidity()) return;
       request = core.add(request, id, validIDs);
+      if (id === plan?.dataset.plan) savePlan();
       if (!persist()) {
         location.href = "/quote/?product=" + encodeURIComponent(id);
         return;
@@ -244,14 +337,13 @@
     const empty = document.querySelector(".empty-results");
     filters.hidden = false;
     filters.elements.search.value = (params.get("search") || "").slice(0, 100);
-    const category = params.get("category") || "";
-    if (
-      [...filters.elements.category.options].some(
-        (option) => option.value === category,
-      )
-    )
-      filters.elements.category.value = category;
-    document.querySelector(".search-examples").hidden = false;
+    const facets = [...filters.querySelectorAll("select")];
+    for (const control of facets) {
+      const value = params.get(control.name);
+      if ([...control.options].some(o => o.value === value)) control.value = value;
+    }
+    const examples = document.querySelector(".search-examples");
+    if (examples) examples.hidden = false;
     const grid = cards[0].parentElement;
     const tokens = (value) => (value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])
       .map(word => word.replace(/ies$/, "y").replace(/(box|pouch|brush)es$/, "$1")
@@ -271,24 +363,29 @@
     }));
     const apply = () => {
       const search = filters.elements.search.value.trim().toLowerCase();
-      const terms = tokens(search).filter(t => !["custom", "packaging", "for", "with", "and"].includes(t));
-      const family = filters.elements.category.value;
+      const terms = tokens(search.replace(/aluminium/g, "aluminum").replace(/in[ -]mould/g, "in mold")).filter(t => !["custom", "packaging", "for", "with", "and"].includes(t));
+      const family = filters.elements.category?.value || "";
+      const material = filters.elements.material?.value;
+      const feature = filters.elements.feature?.value;
       let visible = 0;
       const accessory = terms.some(t =>
         ["label", "cap", "lid", "divider", "sticker", "seal", "closure", "insert", "sleeve"].includes(t)
       );
       const labelsOnly = terms.some(t => t === "label" || t === "sticker");
-      const hint = !family && (labelsOnly ? ["labels"] :
+      const hint = filters.elements.category && !family && (labelsOnly ? ["labels", "sleeves-bands"] :
         !accessory && primaryTypes.get(terms.find(t => primaryTypes.has(t))));
       const ranked = index.map(({card, name, aliases, text}) => {
         let score = 0;
         const show = (!family || card.dataset.category === family) &&
           (!hint || hint.includes(card.dataset.category)) &&
+          (!material || card.dataset.materials.split("|").includes(material)) &&
+          (!feature || card.dataset.features.split("|").includes(feature)) &&
           terms.every(term => {
             if (name.includes(term)) score += 10;
             else if (aliases.includes(term)) score += 6;
-            else if (term === "pouch" && !family) return false;
+            else if (term === "pouch" && filters.elements.category && !family) return false;
             else if (text.includes(term)) score += 3;
+            else if (term === "stick") return false;
             else if (term.length > 1 && [...name, ...aliases, ...text].some(w => w.startsWith(term))) score++;
             else return false;
             return true;
@@ -308,9 +405,10 @@
       search
         ? url.searchParams.set("search", filters.elements.search.value.trim())
         : url.searchParams.delete("search");
-      family
-        ? url.searchParams.set("category", family)
-        : url.searchParams.delete("category");
+      for (const {name, value} of facets) {
+        if (value) url.searchParams.set(name, value);
+        else url.searchParams.delete(name);
+      }
       history.replaceState(null, "", url);
     };
     filters.addEventListener("input", apply);
@@ -371,7 +469,7 @@
   } catch {
     /* The brief still works without saved form fields. */
   }
-  const familyParam = params.get("family");
+  const familyParam = params.get("family") === "Pouches and rollstock" ? "Pouches & Bags" : params.get("family");
   if (
     familyParam &&
     [...form.elements.family.options].some(

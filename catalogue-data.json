@@ -478,13 +478,690 @@
       ]
     },
     {
+      "id": "labels",
+      "title": "Labels",
+      "shortTitle": "Labels",
+      "description": "Start with the surface and where the pack will be used. Compare paper, clear film, metallic finishes and more.",
+      "intro": "A label needs more than the right artwork. Confirm the face material, adhesive, liner, roll format and service conditions on the actual pack. The examples below describe applications; they do not establish adhesion, security, print or environmental performance.",
+      "materials": [
+        "Application-specific paper facestocks",
+        "Application-specific film facestocks",
+        "Matched adhesives and release liners"
+      ],
+      "applications": [
+        "Food and beverage packs",
+        "Ordinary personal care products",
+        "Cases and warehouse identification"
+      ],
+      "questions": [
+        "What surface and application conditions must the label suit?",
+        "Which printer or applicator, roll direction, core and roll dimensions are used?",
+        "What artwork versions, codes and approval checks are required?"
+      ],
+      "products": [
+        {
+          "id": "LD-L01",
+          "aliases": "sticker bottle jar wrap pressure sensitive adhesive product roll labels self adhesive peel stick ps pressure sensitive self adhesive pressure sensitive",
+          "slug": "product-roll-labels",
+          "name": "Pressure-sensitive roll labels",
+          "summary": "Peel the backing and press the label onto a jar, bottle or carton. Choose paper for dry shelves or film for frequent handling.",
+          "material": "Paper or film facestock with a qualified adhesive and liner",
+          "applications": [
+            "Food product branding",
+            "Ordinary personal care branding"
+          ],
+          "options": [
+            "Round, oval, rectangular or custom die-cut shapes",
+            "Coated paper or white, clear or silver BOPP with varnish or lamination",
+            "Permanent, removable or high-tack adhesive matched to the surface"
+          ],
+          "quoteQuestions": [
+            "Is the surface dry, cold or exposed to moisture when labelled?",
+            "What core diameter, roll diameter and unwind direction fit your machine?",
+            "How many labels do you need per roll and per artwork version?"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "sampleCheck": "Load a short roll on your applicator. Check that the correct edge leads, the label lands squarely and the barcode scans on the filled pack.",
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            139.7,
+            76.2
+          ],
+          "measureTip": "Measure the finished face, excluding liner and gaps. For a round jar, wrap a paper strip around the straight wall and mark where the ends should meet.",
+          "materials": [
+            "Paper",
+            "BOPP",
+            "PE"
+          ],
+          "features": [
+            "Print",
+            "Matte",
+            "Gloss"
+          ]
+        },
+        {
+          "id": "LD-L06",
+          "slug": "bopp-labels",
+          "name": "BOPP labels",
+          "summary": "Choose a clear film to show the product through the label, or white film for solid colour. BOPP is a biaxially oriented polypropylene film.",
+          "aliases": "sticker transparent no look jar bottle biaxially oriented polypropylene roll white adhesive self adhesive pressure sensitive",
+          "applications": [
+            "Sauce jars",
+            "Clear drink bottles"
+          ],
+          "options": [
+            "Clear, white or pearlescent film",
+            "White ink under selected colours on clear film",
+            "Matte or gloss laminate for rub protection"
+          ],
+          "quoteQuestions": [
+            "What colour is the filled container?",
+            "Which areas should stay transparent?",
+            "How is the label applied and how many designs will run?"
+          ],
+          "sampleCheck": "Apply a clear proof to a filled bottle. Compare small type with and without a white ink layer on the darkest part of the product.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            139.7,
+            76.2
+          ],
+          "measureTip": "Mark the label outline on the straight wall. For clear labels, mark which areas need opaque white ink beneath the colours.",
+          "materials": [
+            "BOPP"
+          ],
+          "features": [
+            "Print",
+            "Matte",
+            "Gloss",
+            "White"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "material": "BOPP face with adhesive and release liner"
+        },
+        {
+          "id": "LD-L07",
+          "slug": "paper-labels",
+          "name": "Paper labels",
+          "summary": "Choose coated paper for fine print or uncoated kraft for a natural texture on dry goods. Check how absorbent stock affects colour.",
+          "aliases": "kraft textured semi gloss coated uncoated paper roll wine jar sticker self adhesive pressure sensitive",
+          "applications": [
+            "Coffee bags",
+            "Dry pantry jars",
+            "Cartons"
+          ],
+          "options": [
+            "Coated white, uncoated or kraft paper",
+            "Varnish for handling or an uncoated writing area",
+            "Permanent or removable adhesive"
+          ],
+          "quoteQuestions": [
+            "Will the label touch oil or condensation?",
+            "Do you need to write or print dates on it?",
+            "How many designs share the same cut shape?"
+          ],
+          "sampleCheck": "Rub the printed area after handling. Try the date stamp on the chosen coating and inspect the edges after storage.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            50,
+            50
+          ],
+          "measureTip": "Cut the outline from paper and fit it to the panel. For a circle, give the diameter instead of two sides.",
+          "materials": [
+            "Paper"
+          ],
+          "features": [
+            "Print",
+            "Matte",
+            "Gloss"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "material": "Coated or uncoated paper, including kraft"
+        },
+        {
+          "id": "LD-L08",
+          "slug": "thermal-labels",
+          "name": "Thermal labels",
+          "summary": "Direct thermal uses heat-sensitive stock without a ribbon. Thermal transfer uses a ribbon and can suit longer-lived codes.",
+          "aliases": "direct thermal transfer ribbon barcode shipping printer logistics sticker roll self adhesive pressure sensitive",
+          "applications": [
+            "Shipping cases",
+            "Inventory labels"
+          ],
+          "options": [
+            "Direct thermal paper for short-lived print",
+            "Ribbon-compatible paper or synthetic stock",
+            "Gap, notch or black mark for the printer sensor"
+          ],
+          "quoteQuestions": [
+            "Which printer model and ribbon do you use?",
+            "What core, roll diameter and sensor position fit?",
+            "How long must the barcode remain readable?"
+          ],
+          "sampleCheck": "Print with the intended settings, then scan after handling and exposure to the heat or light expected in transit.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Feed length"
+          ],
+          "example": [
+            101.6,
+            152.4
+          ],
+          "measureTip": "Give the label width across the web and the length in the feed direction. Measure the gap and liner width separately.",
+          "materials": [
+            "Paper",
+            "PP",
+            "PET"
+          ],
+          "features": [
+            "Variable"
+          ],
+          "specLabel": "Width × Feed length, units and specifications",
+          "material": "Heat-sensitive paper or a ribbon-compatible film or paper"
+        },
+        {
+          "id": "LD-L09",
+          "slug": "waterproof-labels",
+          "name": "Waterproof labels",
+          "summary": "For wet packs, specify how long the label meets water. Splash exposure, ice buckets and repeated washing call for different tests.",
+          "aliases": "water resistant moisture proof waterproof bath oil condensation wet bottle sticker film jar self adhesive pressure sensitive",
+          "applications": [
+            "Bath products",
+            "Chilled beverages"
+          ],
+          "options": [
+            "Film face with protected print",
+            "Adhesive selected for the actual container",
+            "Splash, immersion or wipe-down test"
+          ],
+          "quoteQuestions": [
+            "Is the surface dry at application?",
+            "What liquid, temperature and contact time should we test?",
+            "Can you send a filled container for trials?"
+          ],
+          "sampleCheck": "Wet the pack for the expected time, then rub the print and check the edges. Approve water resistance only after testing the complete label.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            90,
+            60
+          ],
+          "measureTip": "Measure the panel with the bottle full. Avoid the curves where water can get under the edges.",
+          "materials": [
+            "BOPP",
+            "PE",
+            "PET"
+          ],
+          "features": [
+            "Print",
+            "Matte",
+            "Gloss"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "material": "BOPP, PET or PE with moisture-resistant adhesive and protected print"
+        },
+        {
+          "id": "LD-L10",
+          "slug": "metallic-labels",
+          "name": "Metallic labels",
+          "summary": "Use metallized film for a reflective background or foil for a small accent. Opaque white ink can mask the shine behind fine type.",
+          "aliases": "metalized metallised metallized silver gold foil shiny bopp sticker wine cosmetic self adhesive pressure sensitive",
+          "applications": [
+            "Gift jars",
+            "Cosmetic bottles"
+          ],
+          "options": [
+            "Silver film or foil accents on paper",
+            "Selective white ink for opaque areas",
+            "Gloss or matte top layer"
+          ],
+          "quoteQuestions": [
+            "Which areas should reflect light?",
+            "Do you have a separate artwork layer for foil or white?",
+            "Where are the barcode and date code?"
+          ],
+          "sampleCheck": "Tilt the sample under shelf lighting. Check reflections around the barcode and compare the metallic panel with the approved colour proof.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            75,
+            50
+          ],
+          "measureTip": "Mark the finished outline first. Supply the foil or metallic areas as a separate artwork layer within that outline.",
+          "materials": [
+            "BOPP",
+            "Paper",
+            "PET"
+          ],
+          "features": [
+            "Print",
+            "White",
+            "Metallic",
+            "Matte"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "material": "Metallized BOPP or PET, or foil accents on paper"
+        },
+        {
+          "id": "LD-L11",
+          "slug": "in-mold-labels",
+          "name": "In-mold labels",
+          "summary": "A printed insert bonds with a container during molding. Plan this format with the molder before the tub or lid goes into production.",
+          "aliases": "in mould in mold inmold inmould iml injection tub lid polypropylene",
+          "applications": [
+            "Molded tubs",
+            "Lids and side panels"
+          ],
+          "options": [
+            "Mold-specific insert outline",
+            "Film matched to the resin and molding process",
+            "Stacking and pickup orientation"
+          ],
+          "quoteQuestions": [
+            "Which resin and molding process are used?",
+            "Can the molder share the cavity drawing and approved die line?",
+            "What pickup system places the inserts?"
+          ],
+          "sampleCheck": "Run a molding trial. Check pickup, wrinkles and edge position on every cavity, then stack the finished parts.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            160,
+            64
+          ],
+          "measureTip": "Use the molder’s flat die line and mark the finished bounds. Tapered tubs need a shaped insert, so include the drawing.",
+          "materials": [
+            "PP",
+            "BOPP"
+          ],
+          "features": [
+            "Print",
+            "Matte",
+            "Gloss"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "material": "PP film matched to the molded part"
+        },
+        {
+          "id": "LD-L02",
+          "aliases": "sticker chilled freezer refrigerated self adhesive pressure sensitive",
+          "slug": "cold-application-roll-labels",
+          "name": "Cold-application roll labels",
+          "summary": "A label application to qualify for cold or refrigerated packs. Test the adhesive and facestock under actual application temperature, condensation, storage and handling conditions rather than assuming a standard label will work.",
+          "material": "Choose BOPP, PE or paper with an adhesive rated for your application and storage temperatures.",
+          "applications": [
+            "Refrigerated food containers",
+            "Chilled beverage packs"
+          ],
+          "options": [
+            "Face material and finish",
+            "Adhesive construction",
+            "Roll and applicator format"
+          ],
+          "quoteQuestions": [
+            "What are the application and storage temperatures?",
+            "Will the surface be dry, damp or exposed to condensation?",
+            "What dwell, rub and adhesion tests define approval?"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "sampleCheck": "Apply labels to packs at the actual line temperature. Check corners, wrinkles and lifting after the normal cold storage cycle.",
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            80,
+            50
+          ],
+          "measureTip": "Measure the straight panel clear of the shoulder. Record the temperature when the label goes on and the coldest storage temperature separately.",
+          "materials": [
+            "BOPP",
+            "PE",
+            "Paper"
+          ],
+          "features": [
+            "Print",
+            "Cold"
+          ]
+        },
+        {
+          "id": "LD-L03",
+          "aliases": "sticker security tamper seal self adhesive pressure sensitive",
+          "slug": "tamper-evident-seal-label",
+          "name": "Tamper-evident seal label",
+          "summary": "A seal-label format for applications requiring visible evidence of opening. Agree the intended indication and test removal behaviour, adhesion and code readability on the actual pack; no tamper-proof claim is made.",
+          "material": "Compare tearable paper with scored BOPP or PET film. Test the adhesive on both the lid and the container.",
+          "applications": [
+            "Carton opening seals",
+            "Qualified container closure seals"
+          ],
+          "options": [
+            "Seal shape and placement",
+            "Indication and removal construction",
+            "Printed or variable information"
+          ],
+          "quoteQuestions": [
+            "Which surfaces and opening action must the label bridge?",
+            "What visible change constitutes an accepted indication?",
+            "What application, storage and scanning checks are required?"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "sampleCheck": "Bridge the opening with the intended label. Open the pack and confirm the change is visible even after an attempt to reclose it.",
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            20,
+            65
+          ],
+          "measureTip": "Measure the full path across the opening, including the bend. Leave enough adhesive on both sides of the break.",
+          "materials": [
+            "Paper",
+            "BOPP",
+            "PET"
+          ],
+          "features": [
+            "Print",
+            "Security"
+          ]
+        },
+        {
+          "id": "LD-L04",
+          "aliases": "sticker barcode lot code thermal self adhesive pressure sensitive",
+          "slug": "variable-information-labels",
+          "name": "Variable-information labels",
+          "summary": "Label formats for lot, product or case information printed during operations. Select the label and any print consumable against the actual printer, data layout, surface and scanning requirements.",
+          "material": "Printer-compatible facestock, adhesive and liner to be confirmed",
+          "applications": [
+            "Case and carton identification",
+            "Lot and product identification"
+          ],
+          "options": [
+            "Label dimensions and layout",
+            "Printer-compatible construction",
+            "Preprint and variable-data areas"
+          ],
+          "quoteQuestions": [
+            "Which printer and print method will produce the variable information?",
+            "What surface and storage conditions must the label suit?",
+            "What barcode, text and verification requirements apply?"
+          ],
+          "specLabel": "Width × Feed length, units and specifications",
+          "sampleCheck": "Print the longest code on the intended printer. Scan it after handling and verify the sequence across a roll change.",
+          "measures": [
+            "Width",
+            "Feed length"
+          ],
+          "example": [
+            101.6,
+            152.4
+          ],
+          "measureTip": "Measure across the printer first and along the feed second. Include the gap between labels separately for the sensor.",
+          "materials": [
+            "Paper",
+            "PP",
+            "PET"
+          ],
+          "features": [
+            "Variable"
+          ]
+        },
+        {
+          "id": "LD-L05",
+          "aliases": "wrap around bottle jar cylindrical film plastic clear transparent roll water beverage laminated",
+          "slug": "wraparound-film-label",
+          "name": "Wraparound film label",
+          "summary": "A film label that carries artwork around a cylindrical bottle or jar. Set the seam position with the label panel and applicator in view.",
+          "material": "Clear or opaque film with an application-specific adhesive system",
+          "applications": [
+            "Beverage bottles",
+            "Cylindrical pantry jars"
+          ],
+          "options": [
+            "Clear or opaque film and print backing",
+            "Overlap or gap at the seam",
+            "Roll direction, core and web width"
+          ],
+          "quoteQuestions": [
+            "What is the circumference at the label panel?",
+            "Which applicator and adhesive method do you use?",
+            "Will the pack encounter condensation or rubbing?"
+          ],
+          "sampleCheck": "Apply a full-size proof to a filled container. Check the seam from the front, scan the barcode and look for edge lift after handling at the expected temperature.",
+          "specLabel": "Width × Height, units and specifications",
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            190,
+            65
+          ],
+          "measureTip": "Wrap a strip around the panel to measure circumference. Mark the gap or overlap required by the application method.",
+          "materials": [
+            "BOPP",
+            "PP"
+          ],
+          "features": [
+            "Print",
+            "Gloss",
+            "Matte"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sleeves-bands",
+      "title": "Sleeves & Bands",
+      "shortTitle": "Sleeves",
+      "description": "Choose full coverage, a partial wrap or a seal across the cap. Check the widest point the sleeve must pass over.",
+      "products": [
+        {
+          "id": "LD-S01",
+          "slug": "full-body-shrink-sleeves",
+          "name": "Full-body shrink sleeves",
+          "summary": "Heat shrinks a printed tube around the body and shoulders of a shaped bottle. A distortion proof helps keep artwork in proportion.",
+          "aliases": "shrink wrap label heat bottle full body petg contour 360 shrink sleeve label",
+          "applications": [
+            "Contoured beverage bottles",
+            "Personal care bottles"
+          ],
+          "options": [
+            "Shrink film and shrink curve for the tunnel",
+            "Clear windows or opaque backing",
+            "Seam and perforation placement"
+          ],
+          "quoteQuestions": [
+            "What are the widest and narrowest circumferences?",
+            "Which tunnel and line speed will you use?",
+            "Where should the sleeve stop at the shoulder and base?"
+          ],
+          "sampleCheck": "Run a printed grid through the tunnel on a filled bottle. Review the shoulder, seam and barcode before adjusting the artwork.",
+          "illustration": true,
+          "measures": [
+            "Layflat width",
+            "Cut length"
+          ],
+          "example": [
+            110,
+            165
+          ],
+          "measureTip": "Measure the unshrunk tube flat, then its cut length along the container. Include a bottle drawing so we can check shrink and clearance.",
+          "materials": [
+            "PETG"
+          ],
+          "features": [
+            "Print",
+            "White",
+            "Gloss",
+            "Matte"
+          ],
+          "specLabel": "Layflat width × Cut length, units and specifications",
+          "material": "PETG shrink film with a welded seam"
+        },
+        {
+          "id": "LD-S02",
+          "slug": "partial-shrink-sleeves",
+          "name": "Partial shrink sleeves",
+          "summary": "Wrap one section of a container with heat-shrink film. Leave the neck or lower panel clear to show the product.",
+          "aliases": "partial body shrink label half sleeve bottle jar neck heat shrink sleeve label",
+          "applications": [
+            "Jars with a viewing area",
+            "Short bottle panels"
+          ],
+          "options": [
+            "Body or neck placement",
+            "Cut length and seam position",
+            "Roll-fed or individually cut sleeves"
+          ],
+          "quoteQuestions": [
+            "What height should remain clear?",
+            "Which features must the sleeve pass over?",
+            "Where is the heat concentrated in your tunnel?"
+          ],
+          "sampleCheck": "Mark the target top and bottom edges on a container. Compare their position after shrinking and cooling.",
+          "illustration": true,
+          "measures": [
+            "Layflat width",
+            "Cut length"
+          ],
+          "example": [
+            105,
+            70
+          ],
+          "measureTip": "Measure the unshrunk tube from fold to fold. Mark the desired top and bottom edges on the bottle as separate reference points.",
+          "materials": [
+            "PETG"
+          ],
+          "features": [
+            "Print",
+            "White",
+            "Gloss"
+          ],
+          "specLabel": "Layflat width × Cut length, units and specifications",
+          "material": "PETG shrink film, cut to the chosen coverage"
+        },
+        {
+          "id": "LD-S03",
+          "slug": "stretch-sleeves",
+          "name": "Stretch sleeves",
+          "summary": "An elastic sleeve stretches over the container and grips it without a heat tunnel. Check recovery on the narrowest panel.",
+          "aliases": "stretch sleeve label elastic band lldpe jug glue free",
+          "applications": [
+            "Straight-sided bottles",
+            "Household product jugs"
+          ],
+          "options": [
+            "Elastic polyethylene film",
+            "Opening stretch and recovery",
+            "Artwork orientation at working stretch"
+          ],
+          "quoteQuestions": [
+            "What are the maximum and resting circumferences?",
+            "How will the sleeve be opened and applied?",
+            "Does the container flex during use?"
+          ],
+          "sampleCheck": "Stretch the sleeve over the widest section and let it recover. Squeeze the bottle and check for slipping or distorted type.",
+          "illustration": true,
+          "measures": [
+            "Layflat width",
+            "Cut length"
+          ],
+          "example": [
+            125,
+            95
+          ],
+          "measureTip": "Record the relaxed tube width and cut length. Measure the largest circumference and the resting panel independently to check stretch.",
+          "materials": [
+            "PE"
+          ],
+          "features": [
+            "Print",
+            "Gloss"
+          ],
+          "specLabel": "Layflat width × Cut length, units and specifications",
+          "material": "Stretchable PE film, such as LLDPE"
+        },
+        {
+          "id": "LD-S04",
+          "slug": "tamper-evident-bands",
+          "name": "Tamper-evident bands",
+          "summary": "A shrink band bridges the cap and neck to show that a pack has been opened. Add a perforation to guide removal.",
+          "aliases": "tamper proof safety neck seal cap band shrink wrap sleeve heat bottle jar perforated",
+          "applications": [
+            "Jar lids",
+            "Bottle caps"
+          ],
+          "options": [
+            "Clear or printed band",
+            "Single or twin tear perforations",
+            "Cut bands or continuous tubing"
+          ],
+          "quoteQuestions": [
+            "What are the cap and neck diameters?",
+            "How far below the closure should the band reach?",
+            "What heat source and opening method are planned?"
+          ],
+          "sampleCheck": "Shrink the band over the capped pack. Open several samples to check that the band breaks visibly and the tear strip is easy to grip.",
+          "illustration": true,
+          "measures": [
+            "Layflat width",
+            "Cut length"
+          ],
+          "example": [
+            55,
+            30
+          ],
+          "measureTip": "Measure an unused band flat. Include the widest cap diameter and the height down to the neck so the band can clear the closure.",
+          "materials": [
+            "PETG"
+          ],
+          "features": [
+            "Print",
+            "Security"
+          ],
+          "specLabel": "Layflat width × Cut length, units and specifications",
+          "material": "Shrinkable PETG tubing with optional perforations"
+        }
+      ]
+    },
+    {
       "id": "pouches-rollstock",
-      "title": "Pouches and rollstock",
+      "title": "Pouches & Bags",
       "shortTitle": "Pouches",
-      "description": "Flexible formats specified around product protection, print versions and the filling line.",
+      "description": "Choose a bag by how it stands, opens and fills. Compare premade packs with shapes formed on your line.",
       "intro": "These are starting formats for a specification discussion. Film construction, barrier, seal window and intended-use documentation need application-specific confirmation. Compare print method and release quantities using real quotes rather than assuming one process is always cheaper.",
-      "materials": ["Application-specific PE or PP film structures", "Qualified multilayer laminates", "Printed film webs"],
-      "applications": ["Dry foods and ingredients", "Coffee and tea", "Qualified dry pet products"],
+      "materials": [
+        "Application-specific PE or PP film structures",
+        "Qualified multilayer laminates",
+        "Printed film webs"
+      ],
+      "applications": [
+        "Dry foods and ingredients",
+        "Coffee and tea",
+        "Qualified dry pet products"
+      ],
       "questions": [
         "What product, shelf life and storage conditions must the film support?",
         "Will you fill premade pouches or run film on form-fill-seal equipment?",
@@ -493,120 +1170,776 @@
       "products": [
         {
           "id": "LD-F01",
-          "aliases": "doypack snack food printed bag gusset standup granola",
+          "aliases": "doypack snack food printed bag gusset standup granola stand up  flexible packaging bag",
           "slug": "stand-up-pouch",
           "name": "Stand-up pouch",
-          "summary": "A bottom-gusset pouch format to evaluate for retail dry products. Film, seals and optional closure features must be matched to the contents, shelf life and filling operation.",
-          "material": "Application-specific flexible film or laminate",
-          "applications": ["Snacks and pantry products", "Qualified dry pet treats"],
-          "options": ["Pouch dimensions and gusset", "Closure and opening features", "Print method and surface finish"],
-          "quoteQuestions": ["What product and shelf-life requirement define the barrier specification?", "How will the pouch be filled and sealed?", "What pack dimensions, artwork versions and release quantities are needed?"],
-          "specLabel": "Fill weight and pouch dimensions",
-          "sampleCheck": "Stand a filled pouch on a shelf. Check that the gusset opens evenly and the top seal stays clear of product."
+          "summary": "A bottom gusset opens as the pouch fills, giving snacks and dry ingredients a base on the shelf. Add a zipper for repeat use.",
+          "material": "Possible layers include PET, PE, BOPP, Aluminum foil, Paper laminate. Confirm the combination, thickness and seal surface on your line.",
+          "applications": [
+            "Snacks and pantry products",
+            "Qualified dry pet treats"
+          ],
+          "options": [
+            "Pouch dimensions and gusset",
+            "Closure and opening features",
+            "Print method and surface finish"
+          ],
+          "quoteQuestions": [
+            "What product and shelf-life requirement define the barrier specification?",
+            "How will the pouch be filled and sealed?",
+            "What pack dimensions, artwork versions and release quantities are needed?"
+          ],
+          "specLabel": "Width × Height × Gusset depth, units and specifications",
+          "sampleCheck": "Stand a filled pouch on a shelf. Check that the gusset opens evenly and the top seal stays clear of product.",
+          "measures": [
+            "Width",
+            "Height",
+            "Gusset depth"
+          ],
+          "example": [
+            160,
+            230,
+            80
+          ],
+          "measureTip": "Measure seam to seam and top to bottom. Open the bottom fold fully to measure its total depth. Note the fill weight separately.",
+          "materials": [
+            "PET",
+            "PE",
+            "BOPP",
+            "Aluminum foil",
+            "Paper laminate"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Matte",
+            "Gloss"
+          ]
         },
         {
           "id": "LD-F02",
-          "aliases": "box bottom bag side gusset coffee beans",
+          "aliases": "box bottom bag side gusset coffee beans flat bottom  flexible packaging bag",
           "slug": "flat-bottom-pouch",
           "name": "Flat-bottom pouch",
-          "summary": "A pouch format with a rectangular base and several printable panels. Check the proposed geometry, film and any valve or reclosure feature against the actual product and packing equipment.",
-          "material": "Application-specific flexible film or laminate",
-          "applications": ["Coffee and tea", "Dry food products"],
-          "options": ["Base and side-panel dimensions", "Reclosure or valve requirements", "Panel artwork and print process"],
-          "quoteQuestions": ["What product, storage and shelf-life conditions apply?", "Are a valve or reclosure feature required?", "Which filling and case-packing dimensions must be matched?"],
-          "specLabel": "Base dimensions and packed height",
-          "sampleCheck": "Fill the bag, square the base and check that both side panels open evenly. Compare the finished footprint with the shelf depth."
+          "summary": "A flat base and two side panels give coffee and tea more room for artwork and a rectangular footprint.",
+          "material": "Possible layers include PET, PE, BOPP, Aluminum foil, Paper laminate. Confirm the combination, thickness and seal surface on your line.",
+          "applications": [
+            "Coffee and tea",
+            "Dry food products"
+          ],
+          "options": [
+            "Base and side-panel dimensions",
+            "Reclosure or valve requirements",
+            "Panel artwork and print process"
+          ],
+          "quoteQuestions": [
+            "What product, storage and shelf-life conditions apply?",
+            "Are a valve or reclosure feature required?",
+            "Which filling and case-packing dimensions must be matched?"
+          ],
+          "specLabel": "Width × Height × Base depth, units and specifications",
+          "sampleCheck": "Fill the bag, square the base and check that both side panels open evenly. Compare the finished footprint with the shelf depth.",
+          "measures": [
+            "Width",
+            "Height",
+            "Base depth"
+          ],
+          "example": [
+            130,
+            240,
+            75
+          ],
+          "measureTip": "Measure the front width, base to top and front to back at the base. Check the filled footprint against shelf depth.",
+          "materials": [
+            "PET",
+            "PE",
+            "BOPP",
+            "Aluminum foil",
+            "Paper laminate"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Matte"
+          ]
         },
         {
-          "id": "LD-F03",
-          "aliases": "sachet flat packet sample",
-          "slug": "three-side-seal-pouch",
-          "name": "Three-side-seal pouch",
-          "summary": "A lay-flat pouch format supplied with an opening for filling. Agree the film construction, usable dimensions, seal allowance and opening method before sample approval.",
-          "material": "Application-specific flexible film or laminate",
-          "applications": ["Dry food portions", "Ingredient sample packs"],
-          "options": ["Usable width and length", "Seal and tear-opening layout", "Print coverage and finish"],
-          "quoteQuestions": ["What product and portion amount will be packed?", "Which side remains open, and how will the final seal be made?", "What barrier, artwork and transport checks are required?"],
-          "specLabel": "Usable width and open edge",
-          "sampleCheck": "Insert the product through the filling edge. Check that the seal area stays clean and the tear notch opens below the seal."
+          "id": "LD-F10",
+          "slug": "spouted-pouches",
+          "name": "Spouted pouch",
+          "summary": "A capped spout makes liquids easier to pour and close again. Match its opening to the product thickness and filling nozzle.",
+          "aliases": "spout refill cap pour liquid bag fitment stand up  flexible packaging bag",
+          "applications": [
+            "Refill packs",
+            "Liquid concentrates"
+          ],
+          "options": [
+            "Corner or centre spout",
+            "Bore size, cap and fitment material",
+            "Fill through the spout or an open edge"
+          ],
+          "quoteQuestions": [
+            "What is the liquid viscosity and fill temperature?",
+            "How large is the filling nozzle?",
+            "How will the pouch be transported and dispensed?"
+          ],
+          "sampleCheck": "Fill using the planned nozzle. Check the spout weld for leaks, pour a serving and retighten the cap before repeating the test.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height",
+            "Gusset depth"
+          ],
+          "example": [
+            155,
+            245,
+            75
+          ],
+          "measureTip": "Measure the body without the cap, then the opened base. Give total height with cap and the spout opening separately.",
+          "materials": [
+            "PET",
+            "PE",
+            "Aluminum foil"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Gloss"
+          ],
+          "specLabel": "Width × Height × Gusset depth, units and specifications",
+          "material": "Possible layers include PET, PE, Aluminum foil. Confirm the combination, thickness and seal surface on your line."
         },
         {
-          "id": "LD-F04",
-          "aliases": "film roll stock form fill seal ffs",
-          "slug": "printed-rollstock",
-          "name": "Printed rollstock",
-          "summary": "A printed film web for a qualified form-fill-seal application. Web direction, repeat, core, roll dimensions and sealing behaviour must be approved against the actual machine and product.",
-          "material": "Application-specific printed film or laminate web",
-          "applications": ["Dry food form-fill-seal lines", "Ingredient portioning lines"],
-          "options": ["Film structure and web width", "Print repeat and artwork versions", "Roll winding and core format"],
-          "quoteQuestions": ["Can you share the machine specification and current film sample?", "What seal window, barrier and product-contact requirements apply?", "What repeat, unwind direction and roll dimensions are approved?"],
-          "specLabel": "Web width, repeat and core size",
-          "sampleCheck": "Run a trial reel at the intended line speed. Check print registration, tracking and seal positions over several repeats."
+          "id": "LD-F11",
+          "slug": "vacuum-bags",
+          "name": "Vacuum bags",
+          "summary": "Match smooth or textured bags to the vacuum sealer. External suction machines often need an embossed air path.",
+          "aliases": "vacuum pouch chamber smooth embossed textured nylon pa food  flexible packaging bag",
+          "applications": [
+            "Portioned foods",
+            "Bulk ingredients"
+          ],
+          "options": [
+            "Smooth chamber pouch or embossed channel film",
+            "Puncture resistance and seal thickness",
+            "Open edge and extra loading length"
+          ],
+          "quoteQuestions": [
+            "Which vacuum machine and seal bar do you use?",
+            "Does the product have hard corners?",
+            "What storage conditions and vacuum level are required?"
+          ],
+          "sampleCheck": "Load the thickest portion and evacuate the bag. Check for wrinkles at the seal, pinholes at corners and loss of vacuum over time.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            200,
+            300
+          ],
+          "measureTip": "Measure the outside of an empty bag and indicate the open edge. Check loading clearance and the length available for sealing.",
+          "materials": [
+            "PA",
+            "PE"
+          ],
+          "features": [
+            "Barrier"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "material": "Polyamide (PA) and polyethylene (PE) laminate"
         },
         {
-          "id": "LD-F05",
-          "aliases": "valve coffee bean roast pouch bag one way degas",
-          "slug": "valve-coffee-bag",
-          "name": "Coffee bag with degassing valve",
-          "summary": "An upright coffee pack with a one-way valve for freshly roasted beans. Position the valve away from the sealer and check the filled profile in your shipping case.",
-          "material": "Flexible laminate and a matched valve",
-          "applications": ["Whole bean coffee", "Ground coffee"],
-          "options": ["Gusset and base style", "Valve position and zipper", "Barrier film and print finish"],
-          "quoteQuestions": ["How long after roasting do you pack?", "What are your fill weight and sealer dimensions?", "How many units do you need per roast?"],
-          "specLabel": "Roast weight and valve position",
-          "sampleCheck": "Pack a normal batch and check that the valve clears the fold, label and sealing jaws. Test valve performance with the roaster."
+          "id": "LD-F12",
+          "slug": "sachets",
+          "name": "Sachets",
+          "summary": "A compact flat packet holds one measured dose. Choose a premade sachet or supply film for a multi-lane packing line.",
+          "aliases": "packet sample single dose powder small flat pouch bag four side seal portion  flexible packaging bag",
+          "applications": [
+            "Powder portions",
+            "Personal care samples"
+          ],
+          "options": [
+            "Three or four sealed edges",
+            "Tear notch or easy-open film",
+            "Plain or printed reverse panel"
+          ],
+          "quoteQuestions": [
+            "What is the dose and bulk density?",
+            "How much room do the seals and tear notch need?",
+            "Will your line accept premade sachets or film?"
+          ],
+          "sampleCheck": "Check the actual fill against the seal area and tear the sample open. Confirm the dose empties without catching in a corner.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            65,
+            95
+          ],
+          "measureTip": "Include the seals in overall width and height. Mark the usable cavity separately to check the dose.",
+          "materials": [
+            "PET",
+            "PE",
+            "Aluminum foil",
+            "Paper laminate"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Matte"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "material": "Possible layers include PET, PE, Aluminum foil, Paper laminate. Confirm the combination, thickness and seal surface on your line."
+        },
+        {
+          "id": "LD-F13",
+          "slug": "wicketed-bags",
+          "name": "Wicketed bags",
+          "summary": "Bags hang from two holes on an extended lip, ready for fast loading by hand or machine. Match the hole spacing to the bagger.",
+          "aliases": "wicket bread bakery produce poly bag wicketed lip perforated  flexible packaging bag",
+          "applications": [
+            "Bread and bakery lines",
+            "Fresh produce"
+          ],
+          "options": [
+            "Lip length and tear slits",
+            "Hole spacing and diameter",
+            "Vent holes and bags per wicket"
+          ],
+          "quoteQuestions": [
+            "What are the pin centres and pin diameter?",
+            "Which end opens on your bagger?",
+            "How many bags fit on each wicket?"
+          ],
+          "sampleCheck": "Fit a stack to the actual pins. Open, load and release several bags in sequence to check tearing at the lip.",
+          "illustration": true,
+          "measures": [
+            "Width",
+            "Body length",
+            "Lip"
+          ],
+          "example": [
+            200,
+            340,
+            40
+          ],
+          "measureTip": "Measure width and body length up to the opening. Add the lip separately and give the distance between hole centres.",
+          "materials": [
+            "PE",
+            "PP"
+          ],
+          "features": [
+            "Print"
+          ],
+          "specLabel": "Width × Body length × Lip, units and specifications",
+          "material": "PE or PP selected for stiffness, opening and slip"
         },
         {
           "id": "LD-F06",
-          "aliases": "zip lock ziplock zippered zipper resealable reclosable standup doypack food bag printed snack",
+          "aliases": "zip lock ziplock zippered zipper resealable reclosable standup doypack food bag printed snack  flexible packaging bag",
           "slug": "zipper-pouch",
           "name": "Resealable zipper pouch",
           "summary": "A stand-up pouch with a press-to-close zipper for multi-serve products. Allow space above the fill for the zipper, tear notch and final seal.",
           "material": "Printed or plain flexible film with a zipper profile",
-          "applications": ["Dried fruit and nuts", "Powders and dry mixes"],
-          "options": ["Opening width and bottom gusset", "Zipper and tear notch position", "Finish and clear window"],
-          "quoteQuestions": ["How wide is the filling nozzle?", "Will the contents leave crumbs or dust near the zipper?", "Which flavours share one pouch size?"],
-          "specLabel": "Pouch dimensions and zipper position",
-          "sampleCheck": "Open the first seal and check the zipper is easy to grip. Repeat with the actual fill to see whether particles interfere with closing."
+          "applications": [
+            "Dried fruit and nuts",
+            "Powders and dry mixes"
+          ],
+          "options": [
+            "Opening width and bottom gusset",
+            "Zipper and tear notch position",
+            "Finish and clear window"
+          ],
+          "quoteQuestions": [
+            "How wide is the filling nozzle?",
+            "Will the contents leave crumbs or dust near the zipper?",
+            "Which flavours share one pouch size?"
+          ],
+          "specLabel": "Width × Height × Gusset depth, units and specifications",
+          "sampleCheck": "Open the first seal and check the zipper is easy to grip. Repeat with the actual fill to see whether particles interfere with closing.",
+          "measures": [
+            "Width",
+            "Height",
+            "Gusset depth"
+          ],
+          "example": [
+            150,
+            220,
+            70
+          ],
+          "measureTip": "Measure the outside face and opened base. Record the usable height below the zipper as well as the full height.",
+          "materials": [
+            "PET",
+            "PE",
+            "BOPP",
+            "Aluminum foil"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Matte",
+            "Gloss"
+          ]
+        },
+        {
+          "id": "LD-F03",
+          "aliases": "sachet flat packet sample  flexible packaging bag",
+          "slug": "three-side-seal-pouch",
+          "name": "Three-side-seal pouch",
+          "summary": "A lay-flat pouch format supplied with an opening for filling. Agree the film construction, usable dimensions, seal allowance and opening method before sample approval.",
+          "material": "Possible layers include PET, PE, CPP, Aluminum foil. Confirm the combination, thickness and seal surface on your line.",
+          "applications": [
+            "Dry food portions",
+            "Ingredient sample packs"
+          ],
+          "options": [
+            "Usable width and length",
+            "Seal and tear-opening layout",
+            "Print coverage and finish"
+          ],
+          "quoteQuestions": [
+            "What product and portion amount will be packed?",
+            "Which side remains open, and how will the final seal be made?",
+            "What barrier, artwork and transport checks are required?"
+          ],
+          "specLabel": "Width × Height, units and specifications",
+          "sampleCheck": "Insert the product through the filling edge. Check that the seal area stays clean and the tear notch opens below the seal.",
+          "measures": [
+            "Width",
+            "Height"
+          ],
+          "example": [
+            120,
+            180
+          ],
+          "measureTip": "Measure the outside rectangle including seals. Mark the edge left open and give the usable inside dimensions separately.",
+          "materials": [
+            "PET",
+            "PE",
+            "CPP",
+            "Aluminum foil"
+          ],
+          "features": [
+            "Print",
+            "Barrier"
+          ]
+        },
+        {
+          "id": "LD-F05",
+          "aliases": "valve coffee bean roast pouch bag one way degas  flexible packaging bag",
+          "slug": "valve-coffee-bag",
+          "name": "Coffee bag with degassing valve",
+          "summary": "An upright coffee pack with a one-way valve for freshly roasted beans. Position the valve away from the sealer and check the filled profile in your shipping case.",
+          "material": "Flexible laminate and a matched valve",
+          "applications": [
+            "Whole bean coffee",
+            "Ground coffee"
+          ],
+          "options": [
+            "Gusset and base style",
+            "Valve position and zipper",
+            "Barrier film and print finish"
+          ],
+          "quoteQuestions": [
+            "How long after roasting do you pack?",
+            "What are your fill weight and sealer dimensions?",
+            "How many units do you need per roast?"
+          ],
+          "specLabel": "Width × Height × Gusset depth, units and specifications",
+          "sampleCheck": "Pack a normal batch and check that the valve clears the fold, label and sealing jaws. Test valve performance with the roaster.",
+          "measures": [
+            "Width",
+            "Height",
+            "Gusset depth"
+          ],
+          "example": [
+            140,
+            260,
+            80
+          ],
+          "measureTip": "Measure across the face and down the bag, then open the gusset to its full depth. Give the valve centre from the top and side.",
+          "materials": [
+            "PET",
+            "PE",
+            "Aluminum foil",
+            "Paper laminate"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Matte"
+          ]
         },
         {
           "id": "LD-F07",
-          "aliases": "side gusseted coffee bean roast pouch bag kraft foil beans ground bag",
+          "aliases": "side gusseted coffee bean roast pouch bag kraft foil beans ground bag  flexible packaging bag",
           "slug": "side-gusset-coffee-bag",
           "name": "Side-gusset coffee bag",
           "summary": "A tall coffee bag with folded side panels that expand as you fill it. Compare the filled width and top fold with your shelf space and shipping case.",
           "material": "Flexible laminate with an optional paper outer layer",
-          "applications": ["Whole bean coffee", "Ground coffee"],
-          "options": ["Gusset depth and bag length", "Valve location and top fold", "Film structure and print panels"],
-          "quoteQuestions": ["What are your roast weights and packing interval?", "How is the top sealed and folded?", "Which faces are visible on the shelf?"],
+          "applications": [
+            "Whole bean coffee",
+            "Ground coffee"
+          ],
+          "options": [
+            "Gusset depth and bag length",
+            "Valve location and top fold",
+            "Film structure and print panels"
+          ],
+          "quoteQuestions": [
+            "What are your roast weights and packing interval?",
+            "How is the top sealed and folded?",
+            "Which faces are visible on the shelf?"
+          ],
           "sampleCheck": "Fill the bag, seal it and make the final fold. Check whether the gussets open evenly and whether the roast name stays visible from the front and side.",
-          "specLabel": "Fill weight and folded height"
+          "specLabel": "Width × Height × Gusset depth, units and specifications",
+          "measures": [
+            "Width",
+            "Height",
+            "Gusset depth"
+          ],
+          "example": [
+            115,
+            300,
+            65
+          ],
+          "measureTip": "Measure the front face and overall height. Unfold one side and measure its full depth from front to back.",
+          "materials": [
+            "PET",
+            "PE",
+            "Aluminum foil",
+            "Paper laminate"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Matte"
+          ]
         },
         {
           "id": "LD-F08",
-          "aliases": "single serve slim packet sachet powder narrow stickpack sugar hydration portion instant coffee",
+          "aliases": "single serve slim packet sachet powder narrow stickpack sugar hydration portion instant coffee  flexible packaging",
           "slug": "stick-pack",
           "name": "Stick pack",
           "summary": "A narrow, single-serve pack for powders or granules. Set the width with your packing line and the container customers pour into.",
           "material": "Printed film or laminate formed and sealed on a stick pack line",
-          "applications": ["Instant drink mixes", "Sugar and seasoning portions"],
-          "options": ["Stick width and cut length", "Tear position and end seals", "Film roll width and print repeat"],
-          "quoteQuestions": ["How many grams go in one serving?", "Which machine and lane width will run the film?", "How many sticks go in a retail carton?"],
+          "applications": [
+            "Instant drink mixes",
+            "Sugar and seasoning portions"
+          ],
+          "options": [
+            "Stick width and cut length",
+            "Tear position and end seals",
+            "Film roll width and print repeat"
+          ],
+          "quoteQuestions": [
+            "How many grams go in one serving?",
+            "Which machine and lane width will run the film?",
+            "How many sticks go in a retail carton?"
+          ],
           "sampleCheck": "Make a short run at the target fill weight. Tear the pack and pour into the narrowest intended opening. Check for trapped powder in the end seal and residue after emptying.",
-          "specLabel": "Dose and stick width"
+          "specLabel": "Width × Pack length, units and specifications",
+          "measures": [
+            "Width",
+            "Pack length"
+          ],
+          "example": [
+            32,
+            130
+          ],
+          "measureTip": "Measure the finished stick including end seals. Send the lane count and dose so the converter can calculate the web width.",
+          "materials": [
+            "PET",
+            "PE",
+            "Aluminum foil"
+          ],
+          "features": [
+            "Print",
+            "Barrier"
+          ]
         },
         {
           "id": "LD-F09",
-          "aliases": "center seal centre back fin pillow pack snack chip packet flow wrap ffs vffs pouch",
+          "aliases": "center seal centre back fin pillow pack snack chip packet flow wrap ffs vffs pouch  flexible packaging bag",
           "slug": "centre-seal-pillow-bag",
           "name": "Centre-seal pillow bag",
           "summary": "A pillow-shaped snack bag with a lengthwise seam on the back. Plan artwork and date coding around the seam and the two end seals.",
           "material": "Flexible film supplied as a printed web for form-fill-seal equipment",
-          "applications": ["Snacks and nuts", "Individually wrapped dry goods"],
-          "options": ["Film width and print repeat", "Back seam and end seal width", "Tear feature and code area"],
-          "quoteQuestions": ["What product and fill weight are you running?", "What forming tube or web width does the machine use?", "Where should the batch code appear?"],
+          "applications": [
+            "Snacks and nuts",
+            "Individually wrapped dry goods"
+          ],
+          "options": [
+            "Film width and print repeat",
+            "Back seam and end seal width",
+            "Tear feature and code area"
+          ],
+          "quoteQuestions": [
+            "What product and fill weight are you running?",
+            "What forming tube or web width does the machine use?",
+            "Where should the batch code appear?"
+          ],
           "sampleCheck": "Wrap the artwork around a filled sample and trace the folded seam. Check the back panel and barcode from both sides, then verify the cut position across several packs.",
-          "specLabel": "Pack length and seal position"
+          "specLabel": "Width × Pack length, units and specifications",
+          "measures": [
+            "Width",
+            "Pack length"
+          ],
+          "example": [
+            125,
+            185
+          ],
+          "measureTip": "Measure a finished bag flat including its end seals. Record the back seam separately to calculate film use.",
+          "materials": [
+            "BOPP",
+            "CPP",
+            "PE"
+          ],
+          "features": [
+            "Print",
+            "Gloss"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "films-rollstock",
+      "title": "Films & Rollstock",
+      "shortTitle": "Films",
+      "description": "Start with the machine that forms your pack. Compare printed webs, layered films and barriers for your product.",
+      "products": [
+        {
+          "id": "LD-F04",
+          "aliases": "film roll stock form fill seal ffs printed rollstock film roll stock flow wrapper  flexible packaging",
+          "slug": "printed-rollstock",
+          "name": "Printed rollstock",
+          "summary": "A continuous printed web lets your machine form and seal packs in line. Match the artwork repeat to the machine cut.",
+          "material": "Possible layers include PET, PE, BOPP, CPP, Aluminum foil, Paper laminate. Confirm the combination, thickness and seal surface on your line.",
+          "applications": [
+            "Dry food form-fill-seal lines",
+            "Ingredient portioning lines"
+          ],
+          "options": [
+            "Film structure and web width",
+            "Print repeat and artwork versions",
+            "Roll winding and core format"
+          ],
+          "quoteQuestions": [
+            "Can you share the machine specification and current film sample?",
+            "What seal window, barrier and product-contact requirements apply?",
+            "What repeat, unwind direction and roll dimensions are approved?"
+          ],
+          "specLabel": "Web width × Print repeat, units and specifications",
+          "sampleCheck": "Run a trial reel at the intended line speed. Check print registration, tracking and seal positions over several repeats.",
+          "measures": [
+            "Web width",
+            "Print repeat"
+          ],
+          "example": [
+            320,
+            210
+          ],
+          "measureTip": "Measure across the full web including trim. Along the feed, measure from a registration mark to the same mark on the next design.",
+          "materials": [
+            "PET",
+            "PE",
+            "BOPP",
+            "CPP",
+            "Aluminum foil",
+            "Paper laminate"
+          ],
+          "features": [
+            "Print",
+            "Matte",
+            "Gloss",
+            "Barrier"
+          ]
+        },
+        {
+          "id": "LD-F14",
+          "slug": "laminated-films",
+          "name": "Laminated films",
+          "summary": "Combine a printable outer layer with a sealant and, if needed, a barrier layer. Each layer has a separate job.",
+          "aliases": "laminate multi layer multilayer film roll stock rollstock foil cpp  flexible packaging",
+          "applications": [
+            "Printed refill packs",
+            "Portion packs"
+          ],
+          "options": [
+            "Outer print web and inner sealant",
+            "Foil or transparent middle layer",
+            "Total thickness and bond strength"
+          ],
+          "quoteQuestions": [
+            "What structure or thickness runs today?",
+            "Which layer contacts the product?",
+            "What heat, oils or flexing will the pack see?"
+          ],
+          "sampleCheck": "Flex and seal a web sample. Check the edges and folds for layer separation and compare seal strength after storage.",
+          "illustration": true,
+          "measures": [
+            "Web width",
+            "Print repeat"
+          ],
+          "example": [
+            350,
+            220
+          ],
+          "measureTip": "Measure the full web. For plain film leave repeat blank and include the total laminate thickness in microns.",
+          "materials": [
+            "PET",
+            "PE",
+            "BOPP",
+            "CPP",
+            "Aluminum foil",
+            "Paper laminate"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Matte",
+            "Gloss"
+          ],
+          "specLabel": "Web width × Print repeat, units and specifications",
+          "material": "Possible layers include PET, PE, BOPP, CPP, Aluminum foil, Paper laminate. Confirm the combination, thickness and seal surface on your line."
+        },
+        {
+          "id": "LD-F15",
+          "slug": "flow-wrap-films",
+          "name": "Flow-wrap films",
+          "summary": "Wrap individual items on a horizontal line with a back seam and two end seals. Check that the print stays centred as speed changes.",
+          "aliases": "flowwrap flow wrap film roll stock rollstock horizontal hffs snack wrapper bakery bar pillow  flexible packaging",
+          "applications": [
+            "Snack bars",
+            "Bakery portions"
+          ],
+          "options": [
+            "Fin or lap seam",
+            "Heat seal or cold seal pattern",
+            "Registration marks and cut position"
+          ],
+          "quoteQuestions": [
+            "What are the dimensions of the largest item?",
+            "What jaw pitch and line speed do you run?",
+            "Is the product heat sensitive?"
+          ],
+          "sampleCheck": "Run samples at normal speed. Check both end seals for trapped product and confirm the knife cuts between printed panels.",
+          "illustration": true,
+          "measures": [
+            "Web width",
+            "Print repeat"
+          ],
+          "example": [
+            245,
+            175
+          ],
+          "measureTip": "Measure across the film and between consecutive cut positions along the feed. Check the allowance for the back seam.",
+          "materials": [
+            "BOPP",
+            "CPP",
+            "PE"
+          ],
+          "features": [
+            "Print",
+            "Gloss",
+            "Matte"
+          ],
+          "specLabel": "Web width × Print repeat, units and specifications",
+          "material": "Possible layers include BOPP, CPP, PE. Confirm the combination, thickness and seal surface on your line."
+        },
+        {
+          "id": "LD-F16",
+          "slug": "form-fill-seal-films",
+          "name": "Form-fill-seal films",
+          "summary": "A forming collar or forming box shapes film into a pack on the filling line. Specify the machine before choosing thickness and slip.",
+          "aliases": "ffs vffs hffs form fill seal film roll stock rollstock vertical horizontal pillow  flexible packaging",
+          "applications": [
+            "Vertical snack baggers",
+            "Multi-lane portion lines"
+          ],
+          "options": [
+            "Vertical or horizontal feed",
+            "Film stiffness and friction",
+            "Seal range and print registration"
+          ],
+          "quoteQuestions": [
+            "Which model and forming set will run the film?",
+            "What web width and repeat are approved?",
+            "How quickly must the seal support the fill weight?"
+          ],
+          "sampleCheck": "Trial the web through the forming set at working speed. Check tracking, hot seals and cut position on consecutive packs.",
+          "illustration": true,
+          "measures": [
+            "Web width",
+            "Print repeat"
+          ],
+          "example": [
+            380,
+            260
+          ],
+          "measureTip": "Use your machine drawing for web width. Mark the repeat along the feed and the sensor side on a printed sample.",
+          "materials": [
+            "PET",
+            "PE",
+            "BOPP",
+            "CPP"
+          ],
+          "features": [
+            "Print",
+            "Barrier",
+            "Gloss"
+          ],
+          "specLabel": "Web width × Print repeat, units and specifications",
+          "material": "Possible layers include PET, PE, BOPP, CPP. Confirm the combination, thickness and seal surface on your line."
+        },
+        {
+          "id": "LD-F17",
+          "slug": "barrier-films",
+          "name": "Barrier films",
+          "summary": "Decide whether oxygen, moisture, light or aroma loss limits shelf life. Compare transmission data under the same test conditions.",
+          "aliases": "barrier films high oxygen moisture vapor vapour otr mvtr wvtr foil metallized clear rollstock  flexible packaging",
+          "applications": [
+            "Roasted coffee",
+            "Dry powders"
+          ],
+          "options": [
+            "Transparent barrier or opaque foil",
+            "Oxygen transmission rate (OTR)",
+            "Water vapour transmission rate (WVTR)"
+          ],
+          "quoteQuestions": [
+            "What fails first and at what shelf life?",
+            "Which temperature and humidity apply to your targets?",
+            "Do you need a clear window or light protection?"
+          ],
+          "sampleCheck": "Compare OTR and WVTR reports at matching temperature and humidity. Trial filled packs through the intended shelf life, including the seams.",
+          "illustration": true,
+          "measures": [
+            "Web width",
+            "Print repeat"
+          ],
+          "example": [
+            300,
+            195
+          ],
+          "measureTip": "Measure the full roll width. If the film is printed, include the repeat. List the barrier target and test conditions separately.",
+          "materials": [
+            "PET",
+            "PE",
+            "BOPP",
+            "Aluminum foil"
+          ],
+          "features": [
+            "Barrier",
+            "Print",
+            "Matte"
+          ],
+          "specLabel": "Web width × Print repeat, units and specifications",
+          "material": "Possible layers include PET, PE, BOPP, Aluminum foil. Confirm the combination, thickness and seal surface on your line."
         }
       ]
     },
@@ -702,87 +2035,6 @@
           "quoteQuestions": ["What is the filled weight and footprint?", "Will a person or machine open the cartons?", "How many packs must the line assemble per minute?"],
           "sampleCheck": "Open ten flat cartons at your normal pace. Load each one and check that the base sits square, stays closed during handling and clears the conveyor guides.",
           "specLabel": "Packed weight and base dimensions"
-        }
-      ]
-    },
-    {
-      "id": "labels",
-      "title": "Labels",
-      "shortTitle": "Labels",
-      "description": "Label constructions considered with the surface, application equipment and artwork workflow.",
-      "intro": "A label needs more than the right artwork. Confirm the face material, adhesive, liner, roll format and service conditions on the actual pack. The examples below describe applications; they do not establish adhesion, security, print or environmental performance.",
-      "materials": ["Application-specific paper facestocks", "Application-specific film facestocks", "Matched adhesives and release liners"],
-      "applications": ["Food and beverage packs", "Ordinary personal care products", "Cases and warehouse identification"],
-      "questions": [
-        "What surface and application conditions must the label suit?",
-        "Which printer or applicator, roll direction, core and roll dimensions are used?",
-        "What artwork versions, codes and approval checks are required?"
-      ],
-      "products": [
-        {
-          "id": "LD-L01",
-          "aliases": "sticker bottle jar wrap pressure sensitive adhesive",
-          "slug": "product-roll-labels",
-          "name": "Product roll labels",
-          "summary": "Match each roll to the surface of your pack and the way your labeller feeds it. A photo of the current roll on the machine helps establish which edge leads.",
-          "material": "Paper or film facestock with a qualified adhesive and liner",
-          "applications": ["Food product branding", "Ordinary personal care branding"],
-          "options": ["Label shape and dimensions", "Facestock and finish", "Roll direction and print versions"],
-          "quoteQuestions": ["Is the surface dry, cold or exposed to moisture when labelled?", "What core diameter, roll diameter and unwind direction fit your machine?", "How many labels do you need per roll and per artwork version?"],
-          "specLabel": "Label size, core and unwind direction",
-          "sampleCheck": "Load a short roll on your applicator. Check that the correct edge leads, the label lands squarely and the barcode scans on the filled pack."
-        },
-        {
-          "id": "LD-L02",
-          "aliases": "sticker chilled freezer refrigerated",
-          "slug": "cold-application-roll-labels",
-          "name": "Cold-application roll labels",
-          "summary": "A label application to qualify for cold or refrigerated packs. Test the adhesive and facestock under actual application temperature, condensation, storage and handling conditions rather than assuming a standard label will work.",
-          "material": "Application-specific facestock, adhesive and liner",
-          "applications": ["Refrigerated food containers", "Chilled beverage packs"],
-          "options": ["Face material and finish", "Adhesive construction", "Roll and applicator format"],
-          "quoteQuestions": ["What are the application and storage temperatures?", "Will the surface be dry, damp or exposed to condensation?", "What dwell, rub and adhesion tests define approval?"],
-          "specLabel": "Application temperature and surface",
-          "sampleCheck": "Apply labels to packs at the actual line temperature. Check corners, wrinkles and lifting after the normal cold storage cycle."
-        },
-        {
-          "id": "LD-L03",
-          "aliases": "sticker security tamper seal",
-          "slug": "tamper-evident-seal-label",
-          "name": "Tamper-evident seal label",
-          "summary": "A seal-label format for applications requiring visible evidence of opening. Agree the intended indication and test removal behaviour, adhesion and code readability on the actual pack; no tamper-proof claim is made.",
-          "material": "Application-specific paper or film seal-label construction",
-          "applications": ["Carton opening seals", "Qualified container closure seals"],
-          "options": ["Seal shape and placement", "Indication and removal construction", "Printed or variable information"],
-          "quoteQuestions": ["Which surfaces and opening action must the label bridge?", "What visible change constitutes an accepted indication?", "What application, storage and scanning checks are required?"],
-          "specLabel": "Seal position and opening method",
-          "sampleCheck": "Bridge the opening with the intended label. Open the pack and confirm the change is visible even after an attempt to reclose it."
-        },
-        {
-          "id": "LD-L04",
-          "aliases": "sticker barcode lot code thermal",
-          "slug": "variable-information-labels",
-          "name": "Variable-information labels",
-          "summary": "Label formats for lot, product or case information printed during operations. Select the label and any print consumable against the actual printer, data layout, surface and scanning requirements.",
-          "material": "Printer-compatible facestock, adhesive and liner to be confirmed",
-          "applications": ["Case and carton identification", "Lot and product identification"],
-          "options": ["Label dimensions and layout", "Printer-compatible construction", "Preprint and variable-data areas"],
-          "quoteQuestions": ["Which printer and print method will produce the variable information?", "What surface and storage conditions must the label suit?", "What barcode, text and verification requirements apply?"],
-          "specLabel": "Printer model and label dimensions",
-          "sampleCheck": "Print the longest code on the intended printer. Scan it after handling and verify the sequence across a roll change."
-        },
-        {
-          "id": "LD-L05",
-          "aliases": "wrap around bottle jar cylindrical film plastic clear transparent roll water beverage laminated",
-          "slug": "wraparound-film-label",
-          "name": "Wraparound film label",
-          "summary": "A film label that carries artwork around a cylindrical bottle or jar. Set the seam position with the label panel and applicator in view.",
-          "material": "Clear or opaque film with an application-specific adhesive system",
-          "applications": ["Beverage bottles", "Cylindrical pantry jars"],
-          "options": ["Clear or opaque film and print backing", "Overlap or gap at the seam", "Roll direction, core and web width"],
-          "quoteQuestions": ["What is the circumference at the label panel?", "Which applicator and adhesive method do you use?", "Will the pack encounter condensation or rubbing?"],
-          "sampleCheck": "Apply a full-size proof to a filled container. Check the seam from the front, scan the barcode and look for edge lift after handling at the expected temperature.",
-          "specLabel": "Panel circumference and overlap"
         }
       ]
     },
