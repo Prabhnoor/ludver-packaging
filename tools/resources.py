@@ -1,5 +1,6 @@
 """Static resources, portfolio and format recommendations."""
 from html import escape as e
+from pathlib import Path
 from urllib.parse import urlencode
 from articles import ARTICLES
 from seo import PROJECTS
@@ -181,7 +182,9 @@ def build_resources(layout, crumbs, intro, product_card, products):
         body+=advice(*example)+(link(*extra) if extra else '')
         if image == 'food-production':
             body+='<h2>Prepare a brief for your co-packer</h2><p>Use the fillable worksheet to record line limits, assign each component and plan the trial. Save a copy on your device before sharing it with your filler.</p>'
-            body+=link('/assets/ludver-co-packer-packaging-brief.pdf', 'Download the packaging brief (fillable PDF, 502 KB)')
+            brief = 'assets/ludver-co-packer-packaging-brief.pdf'
+            size_kb = round((Path(__file__).resolve().parents[1] / brief).stat().st_size / 1024)
+            body+=link('/' + brief, f'Download the packaging brief (fillable PDF, {size_kb} KB)')
             body+='<p>Compare <a href="/industries/food-beverage/">food packaging formats for your filling line</a>.</p>'
         body+='</div></article>'
         cards=''.join(product_card(*by_id[key]) for key in ids.split())

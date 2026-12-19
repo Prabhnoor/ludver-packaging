@@ -4,6 +4,7 @@ from html import escape
 from offices import OFFICES
 
 ORIGIN = 'https://ludver.com'
+LOGO = '/assets/ludver-logo.svg'
 
 def structured(data):
     payload = json.dumps({'@context': 'https://schema.org', **data}, ensure_ascii=False, separators=(',', ':'))
@@ -20,7 +21,7 @@ def company():
     return structured({'@type': 'Organization', 'name': 'Ludver Packaging',
                        'address': addresses,
                        'legalName': 'Ludver Packaging LLC', 'url': ORIGIN + '/',
-                       'logo': ORIGIN + '/assets/ludver-logo.png'})
+                       'logo': ORIGIN + LOGO})
 
 def hierarchy(items):
     return structured({'@type': 'BreadcrumbList', 'itemListElement': [

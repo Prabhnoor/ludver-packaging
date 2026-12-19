@@ -26,7 +26,7 @@ class Page(HTMLParser):
   if tag in ['img','script'] and 'src' in a:self.assets.append(a['src'])
   if tag=='link':
    if a.get('rel')=='canonical':self.canonical.append(a['href'])
-   elif a.get('rel') in ['stylesheet','icon']:self.assets.append(a['href'])
+   elif a.get('rel') in ['stylesheet','icon','apple-touch-icon']:self.assets.append(a['href'])
  def handle_endtag(self,tag):
   if tag=='div':self.in_group=False
   if tag=='details':self.in_panel=False
@@ -37,10 +37,12 @@ for file in ROOT.rglob('*.html'):
  assert p.h1==1,(str(file),'H1 count',p.h1)
  assert all(n==1 for n in Counter(p.ids).values()),('Duplicate IDs',str(file))
  assert len(p.canonical)==1,('Canonical missing',str(file))
- assert p.meta.get('og:image')==['https://ludver.com/assets/ludver-share-logo-v1.png'],('Share logo missing or duplicated',str(file))
- assert p.meta.get('twitter:image')==p.meta['og:image'],('Share images disagree',str(file))
+ assert p.meta.get('og:image')==['https://ludver.com/assets/ludver-share-logo-v2.png'],('Share logo missing or duplicated',str(file))
+ assert p.meta.get('twitter:image')==p.meta.get('og:image:secure_url')==p.meta['og:image'],('Share images disagree',str(file))
  assert p.meta.get('og:image:type')==['image/png'] and p.meta.get('og:image:width')==['1200'] and p.meta.get('og:image:height')==['630'],('Share image metadata',str(file))
- assert p.meta.get('og:image:alt') and 'logo' in p.meta['og:image:alt'][0].lower(),('Share image alt',str(file))
+ assert p.meta.get('og:image:alt')==p.meta.get('twitter:image:alt')==['Ludver Packaging logo'],('Share image alt',file)
+ assert p.assets.count('/assets/ludver-logo.svg')==2,('Missing header or footer logo',file)
+ assert '/assets/apple-touch-icon.png' in p.assets and any(urlsplit(a).path=='/assets/favicon.svg' for a in p.assets),('Site icons',file)
 config=(ROOT/'site-config.js').read_text()
 email=re.search(r'enquiryAddress:\s*"([^"]+)"',config).group(1)
 for slug in ('privacy-policy','terms-and-conditions'):
@@ -88,6 +90,7 @@ for file, parsed in pages.items():
  assert 'data-decision="allow"' in content and 'data-decision="deny"' in content
  markup=[json.loads(block) for block in re.findall('<script type="application/ld\\+json">(.*?)</script>',content)]
  if file==ROOT/'index.html':
+  assert markup[0]['logo']=='https://ludver.com/assets/ludver-logo.svg'
   assert markup[0]['@type']=='Organization' and markup[0]['url']=='https://ludver.com/'
   assert {(a['addressCountry'],a['postalCode'],a['email']) for a in markup[0]['address']}=={(o.code,o.postal_code,o.email) for o in OFFICES}
  elif 'breadcrumbs' in content:
@@ -129,7 +132,11 @@ assert len({p['id'] for p in products})==len(products)
 assert len({p['slug'] for p in products})==len(products)
 assert set(urls)=={p.canonical[0] for f,p in pages.items() if f.name!='404.html'}
 assert (ROOT/'CNAME').read_text().strip()=='ludver.com' and (ROOT/'.nojekyll').is_file()
-share_image=(ROOT/'assets/ludver-share-logo-v1.png').read_bytes()
+logo=ET.parse(ROOT/'assets/ludver-logo.svg').getroot()
+assert (logo.get('width'),logo.get('height'))==('980','340'), 'Logo dimensions'
+touch_icon=(ROOT/'assets/apple-touch-icon.png').read_bytes()
+assert touch_icon.startswith(b'\x89PNG\r\n\x1a\n') and touch_icon[16:24]==(180).to_bytes(4,'big')*2, 'Touch icon dimensions'
+share_image=(ROOT/'assets/ludver-share-logo-v2.png').read_bytes()
 assert share_image[:8]==b'\x89PNG\r\n\x1a\n' and int.from_bytes(share_image[16:20],'big')==1200 and int.from_bytes(share_image[20:24],'big')==630,'Share logo dimensions'
 assert not any('Triumph' in f.read_text() or '$500k' in f.read_text() for f in pages)
 assert len(list((ROOT/'assets/articles').glob('*.webp'))) == 20

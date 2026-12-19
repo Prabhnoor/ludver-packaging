@@ -173,6 +173,24 @@ h1 em {
   border: 1px solid #d8d9cc;
   background: #efe4d3;
 }
+/* Both 5:4 hero sizes use the same carton face. Keep the label scalable. */
+.hero-photo.carton-label {
+  position: relative;
+}
+.hero-photo.carton-label::after {
+  content: "";
+  position: absolute;
+  left: 13.45%;
+  top: 70.65%;
+  width: 19%;
+  aspect-ratio: 2.36;
+  transform: skewY(15.9deg);
+  background:
+    url("ludver-logo.svg") center / 84% auto no-repeat,
+    linear-gradient(115deg, #f7eedf, #e7d5bd);
+  box-shadow: 0 0.4px 0.8px #4f260a55;
+  pointer-events: none;
+}
 .rule {
   border-top: 1px solid var(--line);
 }
