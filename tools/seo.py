@@ -143,6 +143,7 @@ INDUSTRIES = {
 
 # These are related formats for comparison, not specifications for a client's project.
 PROJECTS = {
+    'rune-hair-oil': 'folding-carton', 'rune-scalp-serum': 'dropper-bottle',
     'boleon': 'product-roll-labels', 'royal': 'rigid-gift-box', 'artika': 'folding-carton',
     'fedon': 'printed-rollstock', 'orika-pouch': 'stand-up-pouch', 'orika-jars': 'spice-jar',
     'the-better-flour': 'zipper-pouch',

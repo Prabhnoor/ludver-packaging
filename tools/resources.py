@@ -27,6 +27,10 @@ LUDVER_PROJECTS = [
      'A chocolate brown dessert label showing a jar of tiramisu surrounded by biscuit crumbs.'),
     ('pinaq', 'Piñaq', 'Printed Sheets', (1600, 1200),
      'A fan of white sheets printed with pink pineapples, cocktail glasses and palm trees.'),
+    ('rune-hair-oil', 'Rune', 'Hair Oil Bottle & Cardboard Box', (1440, 1080),
+     'Frosted Rune hair oil bottle with a cream cap beside its matching cardboard box.'),
+    ('rune-scalp-serum', 'Rune', 'Scalp Serum Dropper Bottle & Cardboard Box', (1440, 1080),
+     'Cream Rune scalp serum dropper bottle and matching cardboard box with white lettering.'),
 ]
 
 MINIMUMS = [
