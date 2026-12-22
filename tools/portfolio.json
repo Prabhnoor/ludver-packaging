@@ -1,0 +1,721 @@
+{
+  "Cartons & boxes": [
+    "artika",
+    [
+      "rigid-gift-box-eclatchocolate",
+      "Éclat Chocolate",
+      "Rigid Gift Box"
+    ],
+    [
+      "rigid-gift-box-noto-botanics",
+      "NOTO botanics",
+      "Rigid Gift Box"
+    ],
+    [
+      "rigid-gift-box-reviveskincare",
+      "RéVive Skincare",
+      "Rigid Gift Box"
+    ],
+    [
+      "girlmeetsdirt",
+      "Girl Meets Dirt",
+      "Rigid Gift Box"
+    ],
+    [
+      "waxbuffalo",
+      "Wax Buffalo",
+      "Rigid Gift Box"
+    ],
+    [
+      "castronovochocolate",
+      "Castronovo Chocolate",
+      "Folding Carton"
+    ],
+    [
+      "cvskinlabs",
+      "CV Skinlabs",
+      "Folding Carton"
+    ],
+    [
+      "larkfinefoods",
+      "Lark Fine Foods",
+      "Folding Carton"
+    ],
+    [
+      "monasterymade",
+      "Monastery",
+      "Folding Carton"
+    ],
+    [
+      "softservices",
+      "Soft Services",
+      "Folding Carton"
+    ],
+    [
+      "dicktaylorchocolate",
+      "Dick Taylor Craft Chocolate",
+      "Chocolate Packaging"
+    ],
+    [
+      "fruitionchocolate",
+      "Fruition Chocolate Works",
+      "Chocolate Packaging"
+    ],
+    [
+      "goodnowfarms",
+      "Goodnow Farms Chocolate",
+      "Chocolate Packaging"
+    ],
+    [
+      "manoachocolate",
+      "Mānoa Chocolate Hawaii",
+      "Chocolate Packaging"
+    ],
+    [
+      "mapchocolate",
+      "Map Chocolate",
+      "Chocolate Packaging"
+    ],
+    [
+      "spinnakerchocolate",
+      "Spinnaker Chocolate",
+      "Chocolate Packaging"
+    ],
+    [
+      "effieshomemade",
+      "Effie’s Homemade",
+      "Printed Box"
+    ],
+    [
+      "goldengalcandles",
+      "Golden Gal Candle Co.",
+      "Printed Box"
+    ],
+    [
+      "snowandgraham",
+      "Snow & Graham",
+      "Printed Box"
+    ],
+    [
+      "valdebeauty",
+      "Valdé Beauty",
+      "Printed Box"
+    ],
+    [
+      "incausa",
+      "Incausa",
+      "Candle Box & Vessel"
+    ]
+  ],
+  "Bottles & tubes": [
+    "rune-hair-oil",
+    "rune-scalp-serum",
+    [
+      "absorb-skincare",
+      "Absorb Skincare",
+      "Dropper Bottle"
+    ],
+    [
+      "kahinagivingbeauty",
+      "Kahina Giving Beauty",
+      "Dropper Bottle"
+    ],
+    [
+      "livebotanical",
+      "Live Botanical",
+      "Dropper Bottle"
+    ],
+    [
+      "reimibotanicals",
+      "REIMI Botanicals",
+      "Dropper Bottle"
+    ],
+    [
+      "corpusnaturals",
+      "CORPUS Naturals",
+      "Pump Bottle"
+    ],
+    [
+      "erinsfaces",
+      "Erin’s Faces",
+      "Pump Bottle"
+    ],
+    [
+      "soapwalla",
+      "Soapwalla",
+      "Pump Bottle"
+    ],
+    [
+      "stratiaskin",
+      "Stratia",
+      "Pump Bottle"
+    ],
+    [
+      "cloverbyclove",
+      "Clover by Clove + Hallow",
+      "Spray Bottle"
+    ],
+    [
+      "soultanicals",
+      "Soultanicals",
+      "Spray Bottle"
+    ],
+    [
+      "erbaviva",
+      "Erbaviva",
+      "Printed Bottle"
+    ],
+    [
+      "herbpharm",
+      "Herb Pharm",
+      "Printed Bottle"
+    ],
+    [
+      "biogroom-pets",
+      "Bio-Groom",
+      "Printed Bottle"
+    ],
+    [
+      "butterflybakeryvt",
+      "Butterfly Bakery of Vermont",
+      "Printed Bottle"
+    ],
+    [
+      "crownmaple",
+      "Crown Maple",
+      "Printed Bottle"
+    ],
+    [
+      "haskhair",
+      "HASK",
+      "Printed Bottle"
+    ],
+    [
+      "honeysharvestfarm",
+      "Honey's Harvest Farm",
+      "Printed Bottle"
+    ],
+    [
+      "johnmastersorganics",
+      "John Masters Organics",
+      "Printed Bottle"
+    ],
+    [
+      "maryruthorganics",
+      "MaryRuth’s",
+      "Printed Bottle"
+    ],
+    [
+      "mimiscurlz",
+      "Mimis Curlz",
+      "Printed Bottle"
+    ],
+    [
+      "petsilk",
+      "Pet Silk",
+      "Printed Bottle"
+    ],
+    [
+      "plaineproducts",
+      "Plaine Products",
+      "Printed Bottle"
+    ],
+    [
+      "portlandsyrups",
+      "Portland Syrups",
+      "Printed Bottle"
+    ],
+    [
+      "cultandking",
+      "CULT+KING",
+      "Bottle & Carton"
+    ],
+    [
+      "aptoskincare",
+      "APTO Skincare",
+      "Squeeze Tube"
+    ],
+    [
+      "davidsoralcare",
+      "Davids Premium Oral Care",
+      "Squeeze Tube"
+    ],
+    [
+      "theodent",
+      "Theodent Oral Care",
+      "Squeeze Tube"
+    ],
+    [
+      "andalounaturals",
+      "Andalou Naturals",
+      "Tube & Sachet"
+    ],
+    [
+      "apoterra",
+      "Apoterra",
+      "Sample Vials"
+    ],
+    [
+      "prosperitycandle",
+      "Prosperity Candle",
+      "Diffuser Bottles"
+    ],
+    [
+      "henneorganics",
+      "HENNÉ Organics",
+      "Cosmetic Tubes"
+    ]
+  ],
+  "Pouches & bags": [
+    "orika-pouch",
+    "the-better-flour",
+    "fedon",
+    [
+      "44northcoffee",
+      "44 North Coffee",
+      "Coffee Bag"
+    ],
+    [
+      "bardcoffee",
+      "Bard Coffee",
+      "Coffee Bag"
+    ],
+    [
+      "canyoncoffee",
+      "Canyon Coffee",
+      "Coffee Bag"
+    ],
+    [
+      "catcloudcoffee",
+      "Cat & Cloud",
+      "Coffee Bag"
+    ],
+    [
+      "littleriverroasting",
+      "Little River Roasting Co.",
+      "Coffee Bag"
+    ],
+    [
+      "madcapcoffee",
+      "Madcap Coffee",
+      "Coffee Bag"
+    ],
+    [
+      "partnerscoffee",
+      "Partners Coffee",
+      "Coffee Bag"
+    ],
+    [
+      "bienasnacks",
+      "Biena Snacks",
+      "Stand-Up Pouch"
+    ],
+    [
+      "farmtopet",
+      "Farm to Pet",
+      "Stand-Up Pouch"
+    ],
+    [
+      "ferapets",
+      "Fera Pets",
+      "Stand-Up Pouch"
+    ],
+    [
+      "getfinleys",
+      "Finley's",
+      "Stand-Up Pouch"
+    ],
+    [
+      "nanajoesgranola",
+      "Nana Joes Granola",
+      "Stand-Up Pouch"
+    ],
+    [
+      "parutea",
+      "PARU",
+      "Stand-Up Pouch"
+    ],
+    [
+      "polkadog",
+      "Polkadog",
+      "Stand-Up Pouch"
+    ],
+    [
+      "truenorthgranola",
+      "True North Granola Company",
+      "Stand-Up Pouch"
+    ],
+    [
+      "wholesomespetfood",
+      "Wholesomes Pet Food",
+      "Stand-Up Pouch"
+    ],
+    [
+      "spouted-pouch-earthsbest",
+      "Earth's Best",
+      "Spouted Pouch"
+    ],
+    [
+      "spouted-pouch-eatcerebelly",
+      "Cerebelly",
+      "Spouted Pouch"
+    ],
+    [
+      "spouted-pouch-mammachia",
+      "Mamma Chia",
+      "Spouted Pouch"
+    ],
+    [
+      "pipsnacks",
+      "Pip's Heirloom Snacks",
+      "Snack Bag"
+    ],
+    [
+      "poly-mailer-bluecoveboutique",
+      "Blue Cove Boutique",
+      "Printed Mailer"
+    ],
+    [
+      "poly-mailer-magicalmailers",
+      "Magical Mailers",
+      "Printed Mailer"
+    ],
+    [
+      "poly-mailer-shophouseoffrank",
+      "House of Frank",
+      "Printed Mailer"
+    ],
+    [
+      "sachet-stickpack-guenergylabs",
+      "GU Energy Labs",
+      "Sachet"
+    ],
+    [
+      "sachet-stickpack-jollie-glow",
+      "Jollie Nutrition",
+      "Sachet"
+    ],
+    [
+      "sachet-stickpack-wearedoingwell",
+      "Doingwell",
+      "Stick Pack"
+    ],
+    [
+      "crimsonlotustea",
+      "Crimson Lotus Tea",
+      "Tea Wrapper"
+    ]
+  ],
+  "Jars & vessels": [
+    "orika-jars",
+    [
+      "joyfulhomecandleco",
+      "Joyful Home Candle Co.",
+      "Candle Jar"
+    ],
+    [
+      "1803candles",
+      "1803 Candles",
+      "Candle Jar"
+    ],
+    [
+      "anecdotecandles",
+      "Anecdote Candles",
+      "Candle Jar"
+    ],
+    [
+      "apothekeco",
+      "APOTHEKE CO",
+      "Candle Jar"
+    ],
+    [
+      "myhcandleco",
+      "MYH Soy Candle Co",
+      "Candle Jar"
+    ],
+    [
+      "shopcandlefish",
+      "Candlefish",
+      "Candle Jar"
+    ],
+    [
+      "sydneyhaleco",
+      "Sydney Hale Co.",
+      "Candle Jar"
+    ],
+    [
+      "the-candier",
+      "Candier",
+      "Candle Jar"
+    ],
+    [
+      "therewickco",
+      "ReWick",
+      "Candle Jar"
+    ],
+    [
+      "alimapure",
+      "Alima Pure",
+      "Cosmetic Jar"
+    ],
+    [
+      "bubbleandbee",
+      "Bubble & Bee Organic",
+      "Cosmetic Jar"
+    ],
+    [
+      "siennanaturals",
+      "Sienna Naturals",
+      "Cosmetic Jar"
+    ],
+    [
+      "curiospice",
+      "Curio Spice Co",
+      "Spice Jar"
+    ],
+    [
+      "mahalo-care",
+      "MAHALO Skin Care",
+      "Jar & Carton"
+    ],
+    [
+      "oyinhandmade",
+      "Oyin Handmade",
+      "Jar & Carton"
+    ]
+  ],
+  "Tins & cans": [
+    [
+      "tin-bellocq",
+      "Bellocq",
+      "Tea Tin"
+    ],
+    [
+      "tin-palomateacompany",
+      "Paloma Tea Company",
+      "Tea Tin"
+    ],
+    [
+      "tin-republicoftea",
+      "The Republic of Tea",
+      "Tea Tin"
+    ],
+    [
+      "tin-smithteamaker",
+      "Smith Teamaker",
+      "Tea Tin"
+    ],
+    [
+      "bigdipperwaxworks",
+      "Big Dipper Wax Works",
+      "Candle Tin"
+    ],
+    [
+      "drinkaurabora",
+      "Aura Bora",
+      "Beverage Can"
+    ]
+  ],
+  "Packaging sets": [
+    [
+      "bonuderm",
+      "Bonuderm",
+      "Skincare Set"
+    ],
+    [
+      "botniaskincare",
+      "Botnia Skincare",
+      "Skincare Set"
+    ],
+    [
+      "laurelskin",
+      "Laurel Skin",
+      "Skincare Set"
+    ],
+    [
+      "wildcarrotherbals",
+      "Wild Carrot Herbals",
+      "Skincare Set"
+    ],
+    [
+      "rangebeauty",
+      "Range Beauty",
+      "Cosmetic Packaging"
+    ],
+    [
+      "frenchbroadchocolate",
+      "French Broad Chocolates",
+      "Chocolate Gift Set"
+    ],
+    [
+      "poesieperfume",
+      "Poesie Perfume",
+      "Fragrance Packaging"
+    ]
+  ],
+  "Closures & shakers": [
+    [
+      "closure-hornbarbecue",
+      "Horn Barbecue",
+      "Bottle Closure"
+    ],
+    [
+      "closure-oaksteakbbqsauce",
+      "Oaksteak BBQ Sauce",
+      "Bottle Closure"
+    ],
+    [
+      "closure-poiriersauce",
+      "Poirier's Louisiana Style",
+      "Bottle Closure"
+    ],
+    [
+      "spice-shaker-squeeze-caribeque",
+      "Caribeque",
+      "Spice Shaker"
+    ],
+    [
+      "spice-shaker-squeeze-singletreebbq",
+      "Single Tree BBQ",
+      "Spice Shaker"
+    ],
+    [
+      "spice-shaker-squeeze-smokingunsbbqcatering",
+      "Smokin Guns BBQ & Catering",
+      "Spice Shaker"
+    ],
+    [
+      "spice-shaker-squeeze-williamsonbrosbarbq",
+      "Williamson Bros. BBQ",
+      "Spice Shaker"
+    ]
+  ],
+  "Labels & sleeves": [
+    "tiramisu",
+    [
+      "shrink-sleeve-boochcraft",
+      "Boochcraft",
+      "Shrink Sleeve"
+    ],
+    [
+      "shrink-sleeve-rebbl",
+      "REBBL",
+      "Shrink Sleeve"
+    ],
+    [
+      "shrink-sleeve-risekombucha",
+      "RISE Kombucha",
+      "Shrink Sleeve"
+    ],
+    [
+      "shrink-sleeve-yellowbirdsauce",
+      "Yellowbird",
+      "Shrink Sleeve"
+    ],
+    [
+      "blakehillpreserves",
+      "Blake Hill Preserves",
+      "Jar Label"
+    ],
+    [
+      "avery",
+      "Avery",
+      "Roll Labels"
+    ],
+    [
+      "beastickersco",
+      "Bea-Stickers Co.",
+      "Sticker Sheets"
+    ],
+    [
+      "bohicketapothecary",
+      "Bohicket Apothecary",
+      "Bottle Label"
+    ],
+    [
+      "brokenpeppers",
+      "Broken Peppers Hot Sauce",
+      "Bottle Label"
+    ],
+    [
+      "byersranchapothecary",
+      "Byers Ranch Apothecary",
+      "Bottle Label"
+    ],
+    [
+      "fireflyfarmburkehollow",
+      "Firefly Farm at Burke Hollow",
+      "Bottle Label"
+    ],
+    [
+      "gritcoffee",
+      "Grit Coffee (Bitchin' Boucha)",
+      "Bottle Label"
+    ],
+    [
+      "hillcountryheat",
+      "Hill County Heat Hot Sauce",
+      "Bottle Label"
+    ],
+    [
+      "hollowoakfarm-ky",
+      "Hollow Oak Farm",
+      "Bottle Label"
+    ],
+    [
+      "islapothecary",
+      "Island Apothecary",
+      "Bottle Label"
+    ],
+    [
+      "lovecorkscrew",
+      "Love Cork Screw",
+      "Bottle Label"
+    ],
+    [
+      "mojavemoonapothecary",
+      "Mojave Moon Apothecary",
+      "Bottle Label"
+    ],
+    [
+      "monarch-heat",
+      "Monarch Heat",
+      "Bottle Label"
+    ],
+    [
+      "ojosrojos-hotsauce",
+      "Ojos Rojos Hot Sauce",
+      "Bottle Label"
+    ],
+    [
+      "oxalisapothecary",
+      "OXALIS",
+      "Bottle Label"
+    ],
+    [
+      "privatepressbrewing",
+      "Private Press Brewing",
+      "Bottle Label"
+    ],
+    [
+      "renaissanceapothecary",
+      "Renaissance Apothecary Pgh",
+      "Bottle Label"
+    ],
+    [
+      "roseandthistleapothecary",
+      "Rose and Thistle Apothecary",
+      "Bottle Label"
+    ],
+    [
+      "sizzzle-funk",
+      "Sizzzle Funk",
+      "Bottle Label"
+    ],
+    [
+      "waterloogin",
+      "Waterloo Gin Company",
+      "Bottle Label"
+    ]
+  ]
+}

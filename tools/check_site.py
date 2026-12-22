@@ -164,9 +164,11 @@ assert 'id="projects"' in portfolio and '>Ludver Projects</h1>' in portfolio
 assert 'id="partners"' not in portfolio and 'partner showcase' not in portfolio.lower()
 assert 'href="/quote/?mode=match"' in portfolio
 images=re.findall(r'src="/assets/portfolio/([^"?]+\.webp)(?:\?[^"]+)?"',portfolio)
-captions=re.findall(r'<figcaption><strong>[^<]+</strong><span><a href="/(?:formats|packaging)/[a-z0-9-]+/">[^<]+</a></span></figcaption>',portfolio)
+captions=re.findall(r'<figcaption><strong>[^<]+</strong><span>[^<]+</span></figcaption>',portfolio)
 assert len(captions)==len(images)==len(set(images))==portfolio.count('<figure id="')>0
-for anchor,slug in re.findall(r'<figure id="([a-z-]+)">(?:(?!</figure>).)*?<a href="/formats/([a-z-]+)/">',portfolio,re.S):
+from seo import PROJECTS
+for anchor,slug in PROJECTS.items():
+ assert f'<figure id="{anchor}">' in portfolio
  assert '/portfolio/#'+anchor in (ROOT/'formats'/slug/'index.html').read_text()
 assert set(images)=={f.name for f in (ROOT/'assets/portfolio').glob('*.webp')}
 assert '.jpg' not in portfolio.lower() and 'download' not in portfolio

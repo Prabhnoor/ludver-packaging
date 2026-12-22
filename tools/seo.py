@@ -144,11 +144,10 @@ INDUSTRIES = {
 # These are related formats for comparison, not specifications for a client's project.
 PROJECTS = {
     'rune-hair-oil': 'folding-carton', 'rune-scalp-serum': 'dropper-bottle',
-    'boleon': 'product-roll-labels', 'royal': 'rigid-gift-box', 'artika': 'folding-carton',
+    'artika': 'folding-carton',
     'fedon': 'printed-rollstock', 'orika-pouch': 'stand-up-pouch', 'orika-jars': 'spice-jar',
     'the-better-flour': 'zipper-pouch',
-    'dd': 'wraparound-film-label', 'tiramisu': 'product-roll-labels',
-    'pinaq': None,  # No equivalent sheet format in the catalogue.
+    'tiramisu': 'product-roll-labels',
 }
 
 def guide(key):

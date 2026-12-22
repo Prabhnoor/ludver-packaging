@@ -3,14 +3,10 @@ from html import escape as e
 from pathlib import Path
 from urllib.parse import urlencode
 from articles import ARTICLES
-from seo import PROJECTS
+import json
 
 # Asset key, brand, format, intrinsic image dimensions and alt text, in display order.
 LUDVER_PROJECTS = [
-    ('boleon', 'Boleon', 'Wine Label', (1600, 1200),
-     'A curved wine label with a black upper panel and a bright vermilion band.'),
-    ('royal', 'Royal', 'Presentation Box', (1440, 1080),
-     'A cosmetics box with a faceted peach pattern and a crowned monogram on the lid.'),
     ('artika', 'Artika', 'Printed Retail Box', (1200, 900),
      'Black retail box for an Artika Sonolok four-pack of acoustic wall panels.'),
     ('fedon', 'Fedon', 'Pancake Flow Wrap', (560, 420),
@@ -19,14 +15,10 @@ LUDVER_PROJECTS = [
      'Red Orika Meat Masala pouch with a white slider closure across the top.'),
     ('orika-jars', 'Orika', 'Seasoning Jars', (1600, 1200),
      'Three Mexican seasoning jars with lime-green caps and illustrated labels.'),
-    ('dd', 'DD Juice', 'Juice Labels', (1380, 1035),
-     'Two juice label designs shown side by side with illustrations of hibiscus and ginger.'),
     ('the-better-flour', 'The Better Flour', 'Resealable Zipper Pouch', (1344, 1008),
      'Lime-green 1 kg Lean Green Blend flour pouch with a resealable zipper and two tear notches.'),
     ('tiramisu', 'Tiramisu Factory', 'Dessert Label', (1600, 1200),
      'A chocolate brown dessert label showing a jar of tiramisu surrounded by biscuit crumbs.'),
-    ('pinaq', 'Piñaq', 'Printed Sheets', (1600, 1200),
-     'A fan of white sheets printed with pink pineapples, cocktail glasses and palm trees.'),
     ('rune-hair-oil', 'Rune', 'Hair Oil Bottle & Cardboard Box', (1440, 1080),
      'Frosted Rune hair oil bottle with a cream cap beside its matching cardboard box.'),
     ('rune-scalp-serum', 'Rune', 'Scalp Serum Dropper Bottle & Cardboard Box', (1440, 1080),
@@ -99,23 +91,37 @@ def advice(title, text):
     return f'<div class="advice"><h2>{e(title)}</h2><p>{e(text)}</p></div>'
 
 def render_portfolio():
-    cards = []
-    for key, brand, product, (width, height), description in LUDVER_PROJECTS:
-        loading = 'eager' if len(cards) < 3 else 'lazy'
-        slug = PROJECTS[key]
-        href = '/formats/' + slug + '/' if slug else '/packaging/labels/'
-        cards.append(f"""<figure id="{e(key)}">
-          <img class="work-photo" src="/assets/portfolio/{e(key)}.webp?v=studio1" width="{width}" height="{height}"
-               loading="{loading}" alt="{e(description)}">
-          <figcaption><strong>{e(brand)}</strong><span><a href="{href}">{e(product)}</a></span></figcaption>
-        </figure>""")
+    groups = json.loads(Path(__file__).with_name('portfolio.json').read_text())
+    originals = {row[0]: row for row in LUDVER_PROJECTS}
+    links, sections = [], []
+    for category, entries in groups.items():
+        anchor = category.lower().replace(' & ', '-').replace(' ', '-')
+        links.append(f'<a href="#{anchor}">{e(category)}</a>')
+        cards = []
+        for entry in entries:
+            if isinstance(entry, str):
+                key, brand, product, (width, height), description = originals[entry]
+            else:
+                key, brand, product = entry
+                width, height = 1600, 1200
+                description = f'{brand} {product}'
+            loading = 'lazy' if sections or len(cards) >= 3 else 'eager'
+            cards.append(f"""<figure id="{e(key)}">
+              <img class="work-photo" src="/assets/portfolio/{e(key)}.webp?v=studio1" width="{width}" height="{height}"
+                   loading="{loading}" alt="{e(description)}">
+              <figcaption><strong>{e(brand)}</strong><span>{e(product)}</span></figcaption>
+            </figure>""")
+        sections.append(f"""<section class="work-group" id="{anchor}">
+            <h2>{e(category)}</h2><a href="#projects">All categories ↑</a>
+            <div class="portfolio-grid">{''.join(cards)}</div></section>""")
     return f"""
     <section class="wrap work" id="projects" aria-labelledby="project-title">
         <div class="portfolio-head">
             <h1 id="project-title">Ludver Projects</h1>
             <a class="btn" href="/quote/?mode=match">Match my packaging</a>
         </div>
-        <div class="portfolio-grid">{''.join(cards)}</div>
+        <nav class="work-index" aria-label="Packaging categories">{''.join(links)}</nav>
+        {''.join(sections)}
     </section>"""
 
 def minimums():
