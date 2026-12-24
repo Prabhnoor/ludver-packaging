@@ -1,0 +1,14 @@
+#tin-designs { scroll-margin-top:100px }
+.tin-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px }
+.tin-filters button, #tin-designs dialog button { font:inherit; font-size:14px; color:var(--forest); border:1px solid var(--line); border-radius:24px; padding:9px 16px; background:transparent; cursor:pointer; min-height:44px }
+.tin-filters button:is(:hover,[aria-pressed=true]), #tin-designs dialog button:hover { background:var(--forest); color:var(--ivory) }
+.tin-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:28px 20px }
+.tin-grid a { text-decoration:none; color:var(--forest); border-bottom:1px solid var(--line); cursor:zoom-in }
+.tin-grid img { width:100%; height:auto; display:block }
+.tin-grid span { display:block; padding:14px 0; font:22px/1.2 Georgia,serif }
+#tin-designs dialog { border:none; padding:0; margin:auto; width:min(94vw,104dvh); max-width:1100px; background:var(--ivory); color:var(--forest) }
+#tin-designs dialog::backdrop { background:#081e19cc }
+#tin-designs dialog img { display:block; width:100%; height:auto; aspect-ratio:4/3 }
+#tin-designs dialog div { display:flex; align-items:center; padding:10px; gap:8px }
+#tin-designs dialog span { flex:1; text-align:center }
+#tin-designs dialog button { font-size:20px; padding:0; width:44px }
