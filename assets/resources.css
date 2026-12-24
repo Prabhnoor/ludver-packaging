@@ -228,3 +228,12 @@
 .work-group .portfolio-grid { grid-column:1/-1; min-width:0; }
 .work-group figure { min-width:0; }
 .work-group figcaption { overflow-wrap:anywhere; }
+
+.work-gallery { position:relative; min-width:0; }
+.work-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.work-track::-webkit-scrollbar { display:none; }
+.work-track .work-photo { flex:0 0 100%; min-width:0; scroll-snap-align:start; }
+.work-controls { position:absolute; top:10px; right:10px; display:flex; align-items:center; border-radius:24px; background:#14271fe6; color:white; font:13px/1 Arial,sans-serif; font-variant-numeric:tabular-nums; }
+.work-controls button { width:40px; height:40px; background:none; border:0; color:inherit; cursor:pointer; font:22px/1 Arial,sans-serif; border-radius:50%; }
+.work-controls button:hover { background:#ffffff24; }
+.work-controls button:focus-visible { outline:2px solid white; outline-offset:-4px; }

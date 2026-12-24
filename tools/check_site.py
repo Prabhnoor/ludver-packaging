@@ -165,7 +165,10 @@ assert 'id="partners"' not in portfolio and 'partner showcase' not in portfolio.
 assert 'href="/quote/?mode=match"' in portfolio
 images=re.findall(r'src="/assets/portfolio/([^"?]+\.webp)(?:\?[^"]+)?"',portfolio)
 captions=re.findall(r'<figcaption><strong>[^<]+</strong><span>[^<]+</span></figcaption>',portfolio)
-assert len(captions)==len(images)==len(set(images))==portfolio.count('<figure id="')>0
+assert len(images)==len(set(images))
+for card in re.findall(r'<figure id=".*?</figure>',portfolio,re.S):
+ assert card.count('class="work-photo"') >= (2 if 'work-gallery' in card else 1)
+assert len(captions)==portfolio.count('<figure id="')>0
 from seo import PROJECTS
 for anchor,slug in PROJECTS.items():
  assert f'<figure id="{anchor}">' in portfolio

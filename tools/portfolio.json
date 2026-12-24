@@ -1,6 +1,16 @@
 {
   "Cartons & boxes": [
     "artika",
+    {
+      "id": "texture",
+      "brand": "Texture",
+      "format": "Rigid Sample Box",
+      "slides": [
+        ["texture-open.webp", "Open black sample box filled with textured wood samples, lid in front"],
+        ["texture-top.webp", "Overhead view of the Texture lid beside rows of wood samples"],
+        ["texture-closed.webp", "Closed Texture box standing upright"]
+      ]
+    },
     [
       "rigid-gift-box-eclatchocolate",
       "Éclat Chocolate",

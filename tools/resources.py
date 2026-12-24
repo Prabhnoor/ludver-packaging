@@ -90,6 +90,28 @@ def request(title, copy, topic=''):
 def advice(title, text):
     return f'<div class="advice"><h2>{e(title)}</h2><p>{e(text)}</p></div>'
 
+def gallery_card(entry):
+    slides = []
+    for filename, description in entry['slides']:
+        src = '/assets/portfolio/' + e(filename)
+        if filename.endswith(('.mp4', '.webm')):
+            slides.append(f'<video class="work-photo" controls playsinline preload="metadata" src="{src}" aria-label="{e(description)}"></video>')
+        else:
+            slides.append(f'<img class="work-photo" src="{src}" loading="lazy" width="1600" height="1200" alt="{e(description)}">')
+    brand = e(entry['brand'])
+    return f"""<figure id="{e(entry['id'])}">
+      <div class="work-gallery" role="group" aria-roledescription="carousel" aria-label="{brand}">
+        <div class="work-track" tabindex="0">{''.join(slides)}</div>
+        <div class="work-controls" hidden>
+          <button type="button" aria-label="Previous view">‹</button>
+          <output>1 / {len(slides)}</output>
+          <button type="button" aria-label="Next view">›</button>
+        </div>
+      </div>
+      <figcaption><strong>{brand}</strong><span>{e(entry['format'])}</span></figcaption>
+    </figure>"""
+
+
 def render_portfolio():
     groups = json.loads(Path(__file__).with_name('portfolio.json').read_text())
     originals = {row[0]: row for row in LUDVER_PROJECTS}
@@ -99,6 +121,9 @@ def render_portfolio():
         links.append(f'<a href="#{anchor}">{e(category)}</a>')
         cards = []
         for entry in entries:
+            if isinstance(entry, dict):
+                cards.append(gallery_card(entry))
+                continue
             if isinstance(entry, str):
                 key, brand, product, (width, height), description = originals[entry]
             else:
@@ -122,6 +147,7 @@ def render_portfolio():
         </div>
         <nav class="work-index" aria-label="Packaging categories">{''.join(links)}</nav>
         {''.join(sections)}
+        <script src="/assets/portfolio.js?v=1" defer></script>
     </section>"""
 
 def minimums():
