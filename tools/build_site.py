@@ -8,6 +8,7 @@ import re
 from resources import build_resources, related_formats, LUDVER_PROJECTS
 import seo
 import tin_gallery
+import tin_guide
 import flexible as flex
 from offices import OFFICES
 from legal_pages import build_legal_pages
@@ -123,7 +124,7 @@ def layout(path, title, description, body, active='packaging', image=None, noind
     canonical = 'https://ludver.com' + path
     # Use one brand card for shared links, regardless of the on-page product image.
     image = '/assets/ludver-share-logo-v2.png'
-    tin_style = '<link rel="stylesheet" href="/assets/tins.css">' if path == '/packaging/tin-containers/' else ''
+    tin_style = '<link rel="stylesheet" href="/assets/tins.css?v=2">' if path == '/packaging/tin-containers/' else ''
     resource_version = VERSION + '-portfolio-14' if path == '/portfolio/' else VERSION
     home_styles = '<link rel="stylesheet" href="/assets/featured.css?v=1">' if path == '/' else ''
     analytics = '' if noindex else f'<script src="/assets/analytics.js?v={VERSION}" defer></script>'
@@ -271,12 +272,17 @@ def build():
         else:
             body+=f'<div class="wrap category-hero"><div><p class="eyebrow">Packaging / {e(c["shortTitle"])}</p><h1>{e(c["title"])}</h1><p class="page-lede">{e(c["description"])}</p><div class="actions"><a class="btn" href="/quote/?family={quote(c["title"])}">Discuss your requirements{arrow()}</a><a class="btn secondary" href="/quote/?mode=match&amp;family={quote(c["title"])}">Match my packaging {arrow()}</a></div><p class="micro">Illustrative formats. Your specification and quotation are confirmed for the application.</p></div><div class="category-hero-image">{family_photo(c)}</div></div>'
             if c['id'] == 'tin-containers':
-                body = body.replace('<div class="actions">', '<div class="actions"><a class="btn secondary" href="#tin-designs">Browse tin designs</a>', 1)
+                body += """<nav class="wrap tin-nav" aria-label="Tin guide">
+                  <a href="#tin-sizes">Size finder</a><a href="#tin-formats">Formats</a>
+                  <a href="#tin-designs">Design gallery</a><a href="#tin-finishes">Printing &amp; finishes</a>
+                  <a href="#tin-minimums">Order minimums</a><a href="#tin-faq">Tin FAQ</a>
+                </nav>""" + tin_guide.finder()
+            format_id = ' id="tin-formats"' if c['id'] == 'tin-containers' else ''
             heading = e(c['formatsHeading']) if c.get('formatsHeading') else 'A starting point<br>for your product.'
             intro = e(c['intro']) if c.get('formatsHeading') else 'Choose a format to explore the options and questions that shape a useful quotation.'
-            body+='<section class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Explore the formats</p><h2>'+heading+'</h2></div><p>'+intro+'</p></div><div class="product-grid">'+''.join(product_card(c,p) for p in c['products'])+'</div></div></section>'
+            body+='<section'+format_id+' class="section rule"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Explore the formats</p><h2>'+heading+'</h2></div><p>'+intro+'</p></div><div class="product-grid">'+''.join(product_card(c,p) for p in c['products'])+'</div></div></section>'
             if c['id'] == 'tin-containers':
-                body += tin_gallery.render()
+                body += tin_gallery.render() + tin_guide.guide()
             body+='<section class="section muted-section"><div class="wrap two-column"><div><p class="eyebrow">Plan the specification</p><h2>Work through<br>the details.</h2><p class="body-copy">Confirm materials, product fit, samples and any application testing before production.</p>'+seo.advice(seo.FAMILIES[c['id']])+'</div><div><h3>Useful information to share</h3>'+bullet_list(c['questions'])+'<h3>Materials & components to discuss</h3>'+bullet_list(c['materials'])+'</div></div></section>'+cta()
         layout(cat_url(c),*seo.FAMILIES[c['id']][:2],body,image='/assets/catalogue/category-'+c['id']+'.webp')
         for p in c['products']:

@@ -1,6 +1,7 @@
 """Static resources, portfolio and format recommendations."""
 from html import escape as e
 from pathlib import Path
+from tin_guide import MINIMUMS as TIN_MINIMUMS
 from urllib.parse import urlencode
 from articles import ARTICLES
 import json
@@ -39,6 +40,8 @@ QUESTIONS = [
     ('Where does Ludver manufacture packaging?', 'We manufacture in China, Vietnam, Malaysia, India, Canada and the USA. Different products come from different locations. Tell us if you have an origin preference and we’ll confirm the proposed location for each component in your quote.'),
     ('Can you design a pack from a sample?', 'Yes. Start with a photo or drawing, the dimensions that matter and one thing you want to improve. We can work through the shape, material, closure and artwork with you. Attach files to the email after you prepare your request.'),
     ('How many units should I order?', 'Start with expected use per design and your next reorder date. The material, tooling and print method all affect the smallest practical run. Use our <a href="/minimums-by-product/">minimums by product</a> to plan a first conversation.'),
+    ('Can I use a standard tin with custom printing?', 'Use the <a href="/packaging/tin-containers/#tin-sizes">tin size finder</a> to choose a starting size. We’ll check the tool, confirm lid clearance and review your artwork. See the <a href="/packaging/tin-containers/#tin-faq">tin FAQ</a> for samples, inserts and metal proofs.'),
+    ('What is the minimum order for printed tins?', TIN_MINIMUMS),
     ('Can I order a container, label and carton together?', 'Yes. Add each format to one request and tell us who fills and packs the product. We can check the closure fit, label panel, assembled size and delivery schedule together.'),
     ('What happens before production?', 'We agree the drawings, artwork, samples, quality checks and approval responsibilities with you. If your co-packer needs a line trial or supporting documents, share those requirements before we price the job.'),
     ('Can I compare samples before ordering?', 'Ask for a plain fit sample, a decorated sample or a production trial, depending on what you need to check. We’ll confirm availability, charges, freight and timing for the sample you choose.'),
@@ -159,6 +162,7 @@ def minimums():
     <table class="minimums"><caption class="visually-hidden">Planning figures per artwork after sample approval</caption>
     <thead><tr><th scope="col">Product</th><th scope="col">Per design</th><th scope="col">Production</th><th scope="col">What can change the run</th></tr></thead><tbody>{rows}</tbody></table>
     <p class="source-note">Figures from <a href="https://www.pakingduck.com/low-moq-custom-packaging">Paking Duck’s published minimums</a>. Allow roughly 10 days for samples as a planning reference. Production starts after sample approval. Add time for tooling, revisions and delivery as needed.</p>
+    <div class="reading"><h2>Printed tins</h2><p>{TIN_MINIMUMS} <a href="/packaging/tin-containers/#tin-sizes">Compare tin sizes</a></p></div>
     <form class="planner" data-planner hidden>
     <div><p class="eyebrow">Order planner</p><h2>How many designs?</h2><p>Assume each design runs separately at the starting quantity. If your quantities vary by design, include the split in your request.</p></div>
     <div><label>Product<select name="format" id="plan-format">{options}</select></label>

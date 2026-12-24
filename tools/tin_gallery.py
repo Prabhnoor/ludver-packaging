@@ -55,5 +55,5 @@ def render():
           <button type="button" aria-label="Close" autofocus>×</button>
         </div></dialog>
       </div>
-      <script src="/assets/tins.js" defer></script>
+      <script src="/assets/tins.js?v=2" defer></script>
     </section>"""

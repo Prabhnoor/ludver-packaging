@@ -12,3 +12,75 @@
 #tin-designs dialog div { display:flex; align-items:center; padding:10px; gap:8px }
 #tin-designs dialog span { flex:1; text-align:center }
 #tin-designs dialog button { font-size:20px; padding:0; width:44px }
+
+/* Tin catalogue navigation and size finder */
+.tin-nav { display:flex; flex-wrap:wrap; gap:12px 34px; padding-bottom:22px }
+.tin-nav a { color:var(--forest); font-weight:550; font-size:14px; text-underline-offset:6px; text-decoration-color:#a6b399 }
+.tin-nav a:hover { text-decoration-color:currentColor }
+section[id^="tin-"] { scroll-margin-top:82px }
+.tin-finder { display:grid; grid-template-columns:1fr 1.05fr; border:1px solid var(--line); background:var(--white); color:var(--forest) }
+.tin-input,.tin-output { padding:clamp(22px,3vw,44px); min-width:0 }
+.tin-input { background:#e7ebdf }
+.tin-control-line,.tin-size { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.tin-control-line div { display:flex; border:1px solid #adbaa8; border-radius:24px; padding:3px }
+.tin-finder button { background:none; border:0; color:inherit; cursor:pointer; font-size:14px }
+.tin-control-line button { padding:5px 14px; border-radius:20px }
+.tin-shapes { margin:20px 0; display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+.tin-shapes button { border:1px solid #acb9a6; display:grid; justify-items:center; gap:9px; padding:17px 0 12px }
+.tin-shapes button::before { content:""; display:block; width:28px; height:28px; border:1.5px solid currentColor; border-radius:4px; box-shadow:0 4px 0 -1px #e7ebdf,0 5px currentColor; margin-bottom:5px }
+.tin-shapes button:first-child::before { border-radius:50% }
+.tin-shapes button:nth-child(2)::before { width:42px }
+.tin-finder button[aria-pressed=true] { color:var(--ivory); background:var(--forest); border-color:var(--forest) }
+.tin-shapes button[aria-pressed=true]::before { box-shadow:0 4px 0 -1px var(--forest),0 5px currentColor }
+.tin-shapes button:hover { border-color:var(--forest) }
+.tin-finder p,.tin-finishes p { color:var(--quiet); font-size:15px; line-height:1.6; margin:10px 0 16px }
+#tin-fields { display:flex; gap:12px }
+#tin-fields label { flex:1; min-width:0; font-size:14px; font-weight:550 }
+#tin-fields input { display:block; width:100%; min-width:0; margin-top:6px; padding:10px; font-size:16px; background:var(--white); border:1px solid #a0af9b; color:var(--forest); border-radius:0 }
+#tin-fields input:invalid { border-color:#9d3924 }
+#tin-clear,#tin-more,.tin-custom a { padding:10px 0; text-decoration:underline; text-underline-offset:4px; font-size:14px }
+.tin-custom { border-top:1px solid #bfccb7; margin-top:18px; padding-top:24px }
+.tin-custom h3,.tin-finishes h3 { font:normal 26px/1.17 Georgia,serif; letter-spacing:-.025em; margin:0 }
+.tin-custom a { font-weight:600 }
+#tin-status { font-weight:600; color:var(--forest); margin-top:0 }
+.tin-size { text-decoration:none; border-top:1px solid var(--line); padding:14px 0 }
+.tin-size b { display:block; font:normal clamp(18px,1.7vw,24px)/1.25 Georgia,serif; font-variant-numeric:lining-nums }
+.tin-size small { display:block; font-size:12px; margin-top:4px; color:var(--quiet) }
+.tin-size span + span { font-size:13px; white-space:nowrap }
+.tin-size:hover span + span { text-decoration:underline; text-underline-offset:4px }
+.tin-output .tin-footnote { font-size:13px; margin:12px 0 0 }
+.tin-finishes { display:grid; grid-template-columns:repeat(3,1fr); gap:26px }
+.tin-finishes article div { overflow:hidden; aspect-ratio:1.9; margin-bottom:20px }
+.tin-finishes img { display:block; object-fit:cover; width:100%; height:100%; transform:scale(1.65) }
+.tin-finishes article:first-child img { transform:scale(2); object-position:50% 29% }
+.tin-finishes article:nth-child(2) img { transform:scale(4.7); object-position:50% 77% }
+.tin-finishes article:nth-child(3) img { transform:scale(2.4); object-position:50% 16% }
+.tin-finishes article:nth-child(4) img { transform:scale(1.3); object-position:50% 26% }
+.tin-finishes article:nth-child(5) img { object-position:50% 100% }
+.tin-finishes article:last-child img { object-position:50% 35%; transform-origin:0 50%; transform:scale(1.95) }
+.tin-volumes { margin-top:32px; display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:32px; align-items:center }
+.tin-volumes strong { display:block; font:normal clamp(30px,3.6vw,54px)/1.2 Georgia,serif; letter-spacing:-.04em; margin-bottom:5px }
+.tin-volumes p { font-size:15px; margin:0 }
+#tin-faq h2 { margin-bottom:32px }
+#tin-faq .questions { padding-bottom:0 }
+@media(max-width:920px) {
+  .tin-finder { grid-template-columns:1fr }
+  .tin-input { display:contents }
+  #tin-controls,.tin-custom { padding:22px; background:#e7ebdf }
+  .tin-custom { grid-row:3; margin:0; border:0 }
+  .tin-finishes,.tin-volumes { grid-template-columns:1fr 1fr }
+  .tin-volumes p { grid-column:1/-1 }
+  .tin-nav { gap:14px 24px }
+}
+@media(max-width:600px) {
+  .tin-finishes { grid-template-columns:1fr; gap:18px }
+  .tin-volumes { gap:20px 12px; font-size:14px }
+  .tin-volumes strong { font-size:clamp(21px,6.7vw,34px) }
+  .tin-shapes button,#tin-fields label { font-size:12px }
+  #tin-controls,.tin-custom,.tin-output { padding:18px 14px }
+  .tin-shapes { grid-template-columns:1fr 1.35fr 1fr; gap:5px }
+  #tin-fields { gap:6px }
+  .tin-size span + span { font-size:12px }
+  .tin-size b { font-size:17px }
+  .tin-control-line button { min-height:36px }
+}
