@@ -124,7 +124,7 @@ def layout(path, title, description, body, active='packaging', image=None, noind
     canonical = 'https://ludver.com' + path
     # Use one brand card for shared links, regardless of the on-page product image.
     image = '/assets/ludver-share-logo-v2.png'
-    studio_assets = ('<link rel="stylesheet" href="/assets/label-studio.css?v=1"><script defer src="/assets/label-studio.js?v=1"></script>'
+    studio_assets = ('<link rel="stylesheet" href="/assets/label-studio.css?v=1"><script defer src="/assets/label-studio.js?v=2"></script>'
                      if path == '/packaging/labels/studio/' else '')
     tin_style = '<link rel="stylesheet" href="/assets/tins.css?v=2">' if path == '/packaging/tin-containers/' else ''
     resource_version = VERSION + '-portfolio-14' if path == '/portfolio/' else VERSION

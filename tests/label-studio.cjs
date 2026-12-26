@@ -147,6 +147,16 @@ const { chromium } = require("playwright");
         /Spot gloss UV|Print-ready artwork|PDF proof/,
       );
       await page.waitForSelector("#modal .outputs button:enabled");
+      // A queued close event from a previous dialog must not cancel a new PDF.
+      await page.evaluate(() => {
+        document.getElementById("modal").close();
+        document.getElementById("summary").click();
+      });
+      await page.waitForSelector("#modal .outputs button:enabled");
+      assert.equal(
+        await page.locator("#modal .outputs button:enabled").count(),
+        2,
+      );
       assert.deepEqual(faults, []);
       console.log("PASS", width);
       await page.close();

@@ -796,6 +796,8 @@ function go(i) {
 }
 const modal = $("modal");
 modal.addEventListener("close", () => {
+  // The browser queues close events. A reopened summary owns its own PDF.
+  if (modal.open) return;
   revision++;
   pdfBytes = null;
 });
