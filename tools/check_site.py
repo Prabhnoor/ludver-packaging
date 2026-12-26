@@ -78,7 +78,7 @@ for file,p in pages.items():
   assert target.is_file(),('Missing local link/asset',str(file),value,str(target))
   if url.fragment and target in pages:assert unquote(url.fragment) in pages[target].ids,('Missing anchor',str(file),value)
 urls=[node.text for node in ET.parse(ROOT/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==118 and len(set(urls))==118,('Sitemap',len(urls))
+assert len(urls)==119 and len(set(urls))==119,('Sitemap',len(urls))
 for file, parsed in pages.items():
  if file.name=='404.html':
   assert '/assets/analytics.js' not in file.read_text()
@@ -99,8 +99,10 @@ for file, parsed in pages.items():
   assert len(entries)>=2 and [x['position'] for x in entries]==list(range(1,len(entries)+1))
   assert all(x['item'].startswith('https://ludver.com/') for x in entries[:-1])
 for field in ['description','og:title']:
- assert len({p.meta[field][0] for f,p in pages.items() if f.name!='404.html'})==118
-assert len(pages)==119,('Generated pages',len(pages))
+ assert len({p.meta[field][0] for f,p in pages.items() if f.name!='404.html'})==119
+assert '/packaging/labels/studio/' in pages[ROOT/'packaging/labels/index.html'].links
+assert 'https://ludver.com/packaging/labels/studio/' in urls
+assert len(pages)==120,('Generated pages',len(pages))
 data=json.loads((ROOT/'catalogue-data.json').read_text());products=[p for c in data['categories'] for p in c['products']]
 assert len(data['categories'])==11 and len(products)==80
 assert len(list((ROOT/'assets/catalogue').glob('*.webp')))==91
@@ -183,4 +185,4 @@ featured=re.findall(r'class="spotlight-item" href="/formats/([^/]+)/"',home)
 assert len(set(featured))==len(featured)==6
 assert len({c['id'] for c in data['categories'] for item in c['products'] if item['slug'] in featured})==6
 assert home.index('class="rule principles"') < home.index('id="featured"') < home.index('category-grid home-families')
-print('PASS: 119 pages, 118 sitemap entries, legal links, grouped menus with flexible division, 80 formats, 91 catalogue images, local links, brand cards and Pages files.')
+print('PASS: 120 pages, 119 sitemap entries, legal links, grouped menus with flexible division, 80 formats, 91 catalogue images, local links, brand cards and Pages files.')

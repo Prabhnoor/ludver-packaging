@@ -81,11 +81,11 @@ def landing(families,card):
 def family(c,families,card,photo):
     title=esc(c['title'])
     heading,_,_,guide=GUIDES[c['id']]
-    shortcut = '<a class="project-link" href="/formats/product-roll-labels/#calculator">Calculate wrap size ↗</a>' if c['id']=='labels' else ''
+    shortcut = '<a class="btn" href="/packaging/labels/studio/">Label Studio</a><a class="project-link" href="/formats/product-roll-labels/#calculator">Calculate wrap size ↗</a>' if c['id']=='labels' else ''
     rows=''.join(f'<li><h3>{k}</h3><p>{v}</p></li>' for k,v in guide)
     match='/quote/?mode=match&amp;family='+quote(c['title'])
     return f'''<div class="wrap flex-family">{tabs(families,c)}
-    <div class="category-hero flex-hero"><div><h1>{title}</h1><p class="page-lede">{esc(c['description'])}</p><div class="guide-links">{shortcut}<a class="project-link" href="{match}">Match my packaging ↗</a></div></div>{diagram(c)}</div>
+    <div class="category-hero flex-hero"><div><h1>{title}</h1><p class="page-lede">{esc(c['description'])}</p><div class="guide-links"{' style="align-items:center"' if shortcut else ''}>{shortcut}<a class="project-link" href="{match}">Match my packaging ↗</a></div></div>{diagram(c)}</div>
     <section aria-label="Available formats">{directory([c],card)}</section></div>
     <section id="measure" class="section muted-section"><div class="wrap flex-guide"><div><p class="eyebrow">Measuring guide</p><h2>{heading}</h2><div class="category-hero-image">{photo(c)}</div></div><div><ol>{rows}</ol><a class="project-link" href="{match}">Start from a photo or sample ↗</a></div></div></section>'''
 def wrap_calculator(p):

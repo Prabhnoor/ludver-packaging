@@ -1,0 +1,57 @@
+<div class="wrap label-studio">
+  <div class="studio-heading spread">
+    <div>
+      <h1>Label Studio</h1>
+      <p>Preview your label and prepare a PDF for a custom quote.</p>
+    </div>
+    <div class="row">
+      <button onclick="assist()">Help me choose</button
+      ><button onclick="review()" id="summary">Quote summary</button>
+    </div>
+  </div>
+  <noscript
+    >Enable JavaScript to customize your label or
+    <a href="/quote/?family=Labels">request a quote directly</a>.</noscript
+  >
+  <div
+    class="steps"
+    id="steps"
+    role="group"
+    aria-label="Label setup steps"
+  ></div>
+  <div class="layout">
+    <aside class="preview">
+      <div class="stage">
+        <div class="tabs" id="views"></div>
+        <div id="mock"></div>
+        <small id="caption"></small>
+      </div>
+      <div class="spread">
+        <div>
+          <strong id="artname">Sample artwork</strong
+          ><small id="artnote">Try your own design here.</small>
+        </div>
+        <input
+          id="file"
+          hidden
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+        /><button id="upload" onclick="pick()"></button>
+      </div>
+    </aside>
+    <div class="panel" id="panel" tabindex="-1"></div>
+  </div>
+  <div class="spread studio-end">
+    <span>Artwork stays in this browser. The PDF includes a preview.</span
+    ><button class="plain" onclick="resetAll()">Start over ↺</button>
+  </div>
+  <aside
+    id="windGuide"
+    hidden
+    role="dialog"
+    aria-label="Label unwind guide"
+    onpointerenter="clearTimeout(closeTimer)"
+    onpointerleave="leaveWind()"
+  ></aside>
+  <dialog id="modal"></dialog>
+</div>
